@@ -104,3 +104,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+## Modifications to the paths for ignoring Assets and textures
+/Assets/_LocalAssets/
+/Assets/_MarketplacePacks/
+/Assets/_HeavyTextures/
