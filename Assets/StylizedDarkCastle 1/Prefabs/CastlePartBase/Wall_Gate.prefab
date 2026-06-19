@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7991551313998297408}
   - component: {fileID: 8823119894205370058}
   - component: {fileID: 9194361444459171912}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}

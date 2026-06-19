@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8527888350214115407}
   - component: {fileID: 8220545200905467668}
   - component: {fileID: 4373719408447806898}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Battlement_Corner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
