@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 728960572485724211}
   - component: {fileID: 7575554371707485834}
   - component: {fileID: 52098244100916885}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor_Wood_Normal
   m_TagString: Untagged
   m_Icon: {fileID: 0}

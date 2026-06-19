@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2481192023907823894}
   - component: {fileID: 1937229159892864897}
   - component: {fileID: 7421261545645589894}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor_Wood_StairTop_X_Full
   m_TagString: Untagged
   m_Icon: {fileID: 0}

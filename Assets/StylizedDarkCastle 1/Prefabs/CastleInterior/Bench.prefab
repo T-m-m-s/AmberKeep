@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1398339965420213156}
   - component: {fileID: 6169801136668215861}
   - component: {fileID: 5112038776317700149}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bench
   m_TagString: Untagged
   m_Icon: {fileID: 0}

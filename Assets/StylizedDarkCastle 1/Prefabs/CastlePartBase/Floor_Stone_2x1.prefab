@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6658452593016054635}
   - component: {fileID: 8312879321229356464}
   - component: {fileID: 1913270061446967226}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor_Stone_2x1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

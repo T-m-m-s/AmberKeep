@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 172541123540942163}
   - component: {fileID: 1236900538496248853}
   - component: {fileID: 6824962663595906642}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: dirt_1x1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4676076618874969389}
   - component: {fileID: 1036230741496085518}
   - component: {fileID: 382304193640973251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor_Wood_MurderHole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
