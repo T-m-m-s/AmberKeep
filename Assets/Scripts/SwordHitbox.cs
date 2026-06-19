@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SwordHitbox : MonoBehaviour
+{
+    public int damage = 10;
+    private bool isCheckingHits = false;
+    
+    // Lista per ricordarsi chi abbiamo già colpito DURANTE QUESTA SPECIFICA HIT
+    private List<Collider> alreadyHit = new List<Collider>();
+
+    // Chiamato dall'Animation Event quando il fendente inizia a far danno
+    public void StartHitboxCheck(int damageForThisHit)
+    {
+        damage = damageForThisHit;
+        isCheckingHits = true;
+        alreadyHit.Clear(); // Resettiamo la lista dei bersagli per la nuova hit
+    }
+
+    // Chiamato dall'Animation Event quando il fendente finisce
+    public void StopHitboxCheck()
+    {
+        isCheckingHits = false;
+        alreadyHit.Clear();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!isCheckingHits) return;
+
+        // Se è un nemico e non lo abbiamo ancora colpito in questo fendente
+        if (other.CompareTag("Enemy") && !alreadyHit.Contains(other))
+        {
+            alreadyHit.Add(other);
+            
+            // --- DE-COMMENTATO E OTTIMIZZATO ---
+            // Cerca lo script della salute sul collider o sull'oggetto padre (se è un prefab complesso)
+            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+            if (enemyHealth == null)
+            {
+                enemyHealth = other.GetComponentInParent<EnemyHealth>();
+            }
+
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(damage); // Chiama la sottrazione dei punti vita
+            }
+            else
+            {
+                Debug.LogWarning($"Colpito {other.name}, ma non ho trovato il componente EnemyHealth!");
+            }
+            // ------------------------------------
+
+            Debug.Log($"Colpito {other.name} per {damage} danni!");
+        }
+    }
+}

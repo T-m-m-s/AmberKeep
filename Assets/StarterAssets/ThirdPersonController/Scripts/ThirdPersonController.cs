@@ -195,6 +195,31 @@ namespace StarterAssets
 
         private void CameraRotation()
         {
+            if (TryGetComponent<LockOnSystem>(out var lockOn) && lockOn.GetCurrentTarget() != null)
+            {
+                Transform target = lockOn.GetCurrentTarget();
+                
+                // Calcoliamo il vettore direzione dal perno della telecamera (CinemachineCameraTarget) al nemico
+                Vector3 targetDir = target.position - CinemachineCameraTarget.transform.position;
+                
+                // Calcoliamo l'angolo di rotazione Orizzontale (Yaw)
+                float targetYaw = Mathf.Atan2(targetDir.x, targetDir.z) * Mathf.Rad2Deg;
+                
+                // Calcoliamo l'angolo di rotazione Verticale (Pitch) puntando verso il petto del nemico
+                float distance2D = Mathf.Sqrt(targetDir.x * targetDir.x + targetDir.z * targetDir.z);
+                float targetPitch = -Mathf.Atan2(targetDir.y, distance2D) * Mathf.Rad2Deg;
+
+                // Interpolazione fluida dei valori per evitare scatti secchi della telecamera
+                _cinemachineTargetYaw = Mathf.LerpAngle(_cinemachineTargetYaw, targetYaw, 10f * Time.deltaTime);
+                _cinemachineTargetPitch = Mathf.LerpAngle(_cinemachineTargetPitch, targetPitch, 10f * Time.deltaTime);
+                
+                // Applichiamo i limiti di sicurezza dello Starter Assets per il Pitch
+                _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
+
+                // Forziamo la rotazione finale sul perno reale seguito da Cinemachine
+                CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch + CameraAngleOverride, _cinemachineTargetYaw, 0.0f);
+                return; // Usciamo subito per bloccare l'input del mouse a favore del lock-on
+            }
             // if there is an input and camera position is not fixed
             if (_input.look.sqrMagnitude >= _threshold && !LockCameraPosition)
             {
@@ -223,7 +248,10 @@ namespace StarterAssets
 
             // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is no input, set the target speed to 0
-            if (_input.move == Vector2.zero) targetSpeed = 0.0f;
+            Attack attackScript = GetComponent<Attack>();
+            bool attacking = attackScript != null && attackScript.IsAttacking;
+
+            if (_input.move == Vector2.zero || attacking) targetSpeed = 0.0f;
 
             // a reference to the players current horizontal velocity
             float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
