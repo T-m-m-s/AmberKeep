@@ -6,6 +6,8 @@ public class Attack : MonoBehaviour
 {
     private Animator animator;
     private StarterAssets.ThirdPersonController movementScript;
+    private PlayerRoll rollScript; // AGGIUNTO: Riferimento al sistema di roll
+    
     public Collider swordCollider; 
     public Transform lockedTarget; 
     public float homingSpeed = 15f;
@@ -18,17 +20,24 @@ public class Attack : MonoBehaviour
         animator = GetComponent<Animator>();
         if (swordCollider != null) swordCollider.enabled = false;
         movementScript = GetComponent<StarterAssets.ThirdPersonController>();
+        rollScript = GetComponent<PlayerRoll>(); // AGGIUNTO: Cache dello script di roll
     }
 
     void Update()
     {
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        IsAttacking = stateInfo.IsName("Attack_1") || 
-                    stateInfo.IsName("Attack_2") || 
-                    stateInfo.IsName("Attack_3");
+        // Ottimizzato: Controlliamo se siamo in un qualsiasi stato di attacco (inclusi i pesanti) su qualsiasi layer
+        AnimatorStateInfo stateInfo0 = animator.GetCurrentAnimatorStateInfo(0); // Base Layer
+        AnimatorStateInfo stateInfo1 = animator.GetCurrentAnimatorStateInfo(1); // Attack Layer
 
-        // Gestione della rotazione forzata (Sia in attacco che in movimento con Lock-On)
-        if (lockedTarget != null)
+        IsAttacking = stateInfo0.IsName("Attack_1") || stateInfo0.IsName("Attack_2") || stateInfo0.IsName("Attack_3") ||
+                      stateInfo1.IsName("Attack_1") || stateInfo1.IsName("Attack_2") || stateInfo1.IsName("Attack_3") ||
+                      stateInfo1.IsName("Attack_H_1") || stateInfo1.IsName("Attack_H_2"); // Aggiungi qui i nomi esatti delle tue clip pesanti
+
+        // Estratizzazione dello stato di Roll per comodità di lettura
+        bool isRolling = rollScript != null && rollScript.IsRolling;
+
+        // Gestione della rotazione forzata (Attiva SOLO se stiamo attaccando o camminando, MA NO se stiamo rotolando)
+        if (lockedTarget != null && !isRolling)
         {
             Vector3 targetDirection = lockedTarget.position - transform.position;
             targetDirection.y = 0f; 
@@ -36,40 +45,55 @@ public class Attack : MonoBehaviour
             if (targetDirection != Vector3.zero)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
-                
-                // Se attacchiamo ruota istantaneamente/velocemente, altrimenti ruota fluido mentre cammina
                 float speed = IsAttacking ? homingSpeed : 10f;
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, speed * Time.deltaTime);
             }
         }
 
-        // Gestione del click del mouse
+        // Gestione degli input (Attacco e Parata) - REVISIONATA PER EVITARE IL BLOCCO DELLE COMBO
         if (Mouse.current != null)
         {
-            // Rileviamo se il tasto Shift (Destro o Sinistro) è premuto in questo frame
-            bool isShiftPressed = Keyboard.current.shiftKey.isPressed;
-
-            // 1. ATTACCO PESANTE (Shift + Click Sinistro)
-            if (isShiftPressed && Mouse.current.leftButton.wasPressedThisFrame)
+            if (isRolling)
             {
-                animator.SetTrigger("Attack_H");
-            }
-            // 2. ATTACCO LEGGERO (Solo Click Sinistro, senza Shift)
-            else if (!isShiftPressed && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                animator.SetTrigger("Attack");
-            }
-
-            // 3. PARATA CON LO SCUDO (Click Destro)
-            // Usiamo una variabile booleana nell'Animator (isBlocking)
-            if (Mouse.current.rightButton.isPressed)
-            {
-                animator.SetBool("Blocking", true);
-                // Qui in futuro disattiverai il movimento d'attacco o rallenterai il passo
+                // Se il giocatore sta rotolando, blindiamo lo scudo a false e ignoriamo la lettura dei click
+                animator.SetBool("Blocking", false);
             }
             else
             {
-                animator.SetBool("Blocking", false);
+                // LEGGiamo GLI INPUT DI COMBATTIMENTO SOLO SE NON STA ROTOLANDO
+                bool wantsToBlock = Mouse.current.rightButton.isPressed;
+
+                // REGOLA 2: Gestione PARATA (Si può parare SOLO se non si sta attaccando)
+                if (wantsToBlock && !IsAttacking)
+                {
+                    animator.SetBool("Blocking", true);
+                }
+                else
+                {
+                    animator.SetBool("Blocking", false);
+                }
+
+                // REGOLA 3: Gestione ATTACCHI (Si può attaccare SOLO se non si sta già attaccando e NON si sta parando)
+                bool isBlocking = animator.GetBool("Blocking");
+                if (!isBlocking)
+                {
+                    // Consentiamo il click se siamo fermi OPPURE se siamo già dentro un attacco (per fare il follow-up)
+                    if (!IsAttacking || (stateInfo0.normalizedTime < 0.85f || stateInfo1.normalizedTime < 0.85f))
+                    {
+                        bool isShiftPressed = Keyboard.current.shiftKey.isPressed;
+
+                        // 1. ATTACCO PESANTE (Shift + Click Sinistro)
+                        if (isShiftPressed && Mouse.current.leftButton.wasPressedThisFrame)
+                        {
+                            animator.SetTrigger("Attack_H");
+                        }
+                        // 2. ATTACCO LEGGERO (Solo Click Sinistro, senza Shift)
+                        else if (!isShiftPressed && Mouse.current.leftButton.wasPressedThisFrame)
+                        {
+                            animator.SetTrigger("Attack");
+                        }
+                    }
+                }
             }
         }
     }
@@ -79,7 +103,7 @@ public class Attack : MonoBehaviour
     {
         if (swordCollider != null)
         {
-            swordCollider.enabled = true; // Accendiamo il collider fisico
+            swordCollider.enabled = true; 
             swordCollider.GetComponent<SwordHitbox>()?.StartHitboxCheck(damage);
         }
     }
@@ -90,26 +114,19 @@ public class Attack : MonoBehaviour
         if (swordCollider != null)
         {
             swordCollider.GetComponent<SwordHitbox>()?.StopHitboxCheck();
-            swordCollider.enabled = false; // Spegniamo il collider fisico per sicurezza
+            swordCollider.enabled = false; 
         }
     }
 
     public void StartForwardLeapAttack()
     {
-        // Spegniamo lo Starter Assets così non contrasta il movimento
         if (movementScript != null) movementScript.enabled = false;
-        
-        // Attiviamo il Root Motion per far muovere il personaggio con l'animazione
         animator.applyRootMotion = true;
     }
 
-    // 2. CHIAMALO ALLA FINE DELL'ATTACCO (Torna tutto normale)
     public void EndForwardLeapAttack()
     {
-        // Spegniamo il Root Motion così la corsa torna normale
         animator.applyRootMotion = false;
-        
-        // Riaccendiamo lo Starter Assets per riprendere il controllo del WASD
         if (movementScript != null) movementScript.enabled = true;
     }
 }
