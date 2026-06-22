@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: c64cfcd531d3b4545bd5cc4102ccaeee
+guid: 38ae520c3c8a8d54b8d9f8e43aa89dd3
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: FountainTexture
-    second: {fileID: 2100000, guid: 940758c51656964c9b4b6839577398ea, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: WaterTexture
-    second: {fileID: 2100000, guid: 77de3961418b12c749cd644c7ba7fe09, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -26,6 +16,8 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -115,3 +107,10 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 299380
+  packageName: Round Four-Tier Water Fountain
+  packageVersion: 1.0
+  assetPath: Assets/GVOZDY/Round Four-Tier Water Fountain/Geometry/Fountain_4.fbx
+  uploadId: 700446

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5080139104080059108}
+  - component: {fileID: -1318271280063295435}
   m_Layer: 0
   m_Name: Bonfire
   m_TagString: Untagged
@@ -33,6 +34,28 @@ Transform:
   - {fileID: 6689865517053384285}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &-1318271280063295435
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7104923421307407506}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4534854915234294372, guid: 25c9da098014c0b9c8c81d4087a2d8f3, type: 3}
 --- !u!1001 &6370260530768491697
 PrefabInstance:
   m_ObjectHideFlags: 0
