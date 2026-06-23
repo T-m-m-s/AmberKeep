@@ -1,0 +1,67 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class LeverInteractable : MonoBehaviour
+{
+    public event Action<LeverInteractable> OnLeverActivated;
+
+    [SerializeField] private Animator animator;
+    [SerializeField] private string triggerName = "Pull";
+    [SerializeField] private string playerTag = "Player";
+
+    private bool playerInside;
+    private bool isActivated;
+
+    private void Awake()
+    {
+        if (animator == null)
+            animator = GetComponent<Animator>();
+    }
+
+    private void Update()
+    {
+        if (!playerInside || isActivated)
+            return;
+
+        if (InteractPressed())
+            Activate();
+    }
+
+    private bool InteractPressed()
+    {
+        bool keyboard = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+        bool gamepad = Gamepad.current != null &&
+                       (Gamepad.current.buttonWest.wasPressedThisFrame ||
+                        Gamepad.current.buttonSouth.wasPressedThisFrame);
+
+        return keyboard || gamepad;
+    }
+
+    public void Activate()
+    {
+        if (isActivated)
+            return;
+
+        isActivated = true;
+
+        if (animator != null)
+            animator.SetTrigger(triggerName);
+
+        OnLeverActivated?.Invoke(this);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(playerTag))
+            playerInside = true;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag(playerTag))
+            playerInside = false;
+    }
+
+    public bool IsActivated => isActivated;
+}
