@@ -3,7 +3,6 @@ using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
-    // Gli stati in cui può trovarsi il nemico
     public enum EnemyState { Patrol, Chase, Attack }
     
     [Header("Stato Attuale")]
@@ -15,25 +14,40 @@ public class EnemyAI : MonoBehaviour
     private Animator animator;
 
     [Header("Parametri di Vista e Attacco")]
-    public float sightRange = 12f;   // Distanza da cui ti vede
-    public float attackRange = 2.5f; // Distanza da cui inizia a colpire
+    public float sightRange = 12f;   
+    public float attackRange = 3.5f; 
 
     [Header("Pattugliamento")]
-    public float patrolRadius = 8f;  // Quanto cammina lontano quando gira a vuoto
+    public float patrolRadius = 8f;  
+
+    [Header("Fluidità Rotazione")]
+    public float rotationSmoothSpeed = 8f;
+
+    [Header("Ritardo Inseguimento")]
+    public float chaseDelay = 1.0f; 
+    private float chaseTimer = 0f;
+
+    [Header("Attacco Fisico (Dinamico)")]
+    [Tooltip("Probabilità (da 0 a 100) che il nemico scelga Attack 2 rispetto ad Attack 1")]
+    public float attack2Probability = 30f; 
+
+    [Tooltip("Tempo MINIMO di attesa tra la fine di un colpo e il successivo")]
+    public float minTimeBetweenAttacks = 1.5f;
+
+    [Tooltip("Tempo MASSIMO di attesa tra la fine di un colpo e il successivo")]
+    public float maxTimeBetweenAttacks = 3.0f;
+
+    private float attackTimer = 0f;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
 
-        // Se non trascini il player nell'inspector, lo cerca da solo usando il Tag
         if (player == null)
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null) 
-            {
-                player = playerObj.transform; // <--- Ora lo assegna davvero!
-            }
+            if (playerObj != null) player = playerObj.transform;
         }
     }
 
@@ -41,10 +55,10 @@ public class EnemyAI : MonoBehaviour
     {
         if (player == null) return;
 
-        // Calcola quanto è lontano il giocatore
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        Vector3 enemyPosFlat = new Vector3(transform.position.x, 0, transform.position.z);
+        Vector3 playerPosFlat = new Vector3(player.position.x, 0, player.position.z);
+        float distanceToPlayer = Vector3.Distance(enemyPosFlat, playerPosFlat);
 
-        // Macchina a Stati: decide cosa fare in base allo stato attuale
         switch (currentState)
         {
             case EnemyState.Patrol:
@@ -59,75 +73,109 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    void ChangeState(EnemyState newState)
+    {
+        if (currentState == newState) return;
+        currentState = newState;
+
+        if (currentState == EnemyState.Attack)
+        {
+            if (agent != null)
+            {
+                agent.ResetPath();
+                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
+            }
+            if (animator != null) animator.SetFloat("Speed", 0f);
+            
+            chaseTimer = 0f; 
+            attackTimer = 0f; // Attacca istantaneamente la prima volta che entri nel raggio
+        }
+        else
+        {
+            if (agent != null) agent.isStopped = false;
+        }
+    }
+
     void LogicaPattugliamento(float distance)
     {
-        // Se l'animator ha un parametro "Speed" (float), gli diciamo che sta camminando piano
-        if (animator != null) animator.SetFloat("Speed", 0.5f);
-
-        // Se il nemico è arrivato vicino alla sua destinazione di pattuglia o non ne ha una...
         if (!agent.hasPath || agent.remainingDistance < 1.5f)
         {
-            // Sceglie un punto a caso sulla mappa attorno a lui
             Vector3 randomPoint = transform.position + Random.insideUnitSphere * patrolRadius;
             if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, patrolRadius, NavMesh.AllAreas))
             {
                 agent.SetDestination(hit.position);
             }
         }
+        if (animator != null) animator.SetFloat("Speed", 0.5f);
 
-        // Se il player entra nel raggio visivo, passa all'inseguimento!
-        if (distance <= sightRange)
-        {
-            currentState = EnemyState.Chase;
-        }
+        if (distance <= sightRange) ChangeState(EnemyState.Chase);
     }
 
     void LogicaInseguimento(float distance)
     {
-        // Dice all'animator che sta correndo (Speed = 1)
         if (animator != null) animator.SetFloat("Speed", 1.0f);
-
-        // Dice al NavMesh di andare dritto verso la posizione del giocatore
+        
         agent.SetDestination(player.position);
 
-        // Se il player scappa troppo lontano, torna a pattugliare
-        if (distance > sightRange)
-        {
-            currentState = EnemyState.Patrol;
-        }
-        
-        // Se è abbastanza vicino, passa all'attacco!
-        if (distance <= attackRange)
-        {
-            currentState = EnemyState.Attack;
-        }
+        if (distance > sightRange) ChangeState(EnemyState.Patrol);
+        if (distance <= attackRange) ChangeState(EnemyState.Attack);
     }
 
     void LogicaAttacco(float distance)
     {
-        // Ci si ferma sul posto per tirare il fendente
-        agent.SetDestination(transform.position);
+        // 1. Rotazione per non farsi aggirare
+        Vector3 lookDirection = player.position - transform.position;
+        lookDirection.y = 0;
+        if (lookDirection != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSmoothSpeed * Time.deltaTime);
+        }
 
-        // Forza il nemico a guardare sempre in faccia il giocatore (solo sull'asse Y per evitare che si inclini)
-        Vector3 lookTarget = new Vector3(player.position.x, transform.position.y, player.position.z);
-        transform.LookAt(lookTarget);
+        // 2. Il timer conta alla rovescia i secondi casuali che ha deciso di aspettare
+        if (attackTimer > 0)
+        {
+            attackTimer -= Time.deltaTime;
+        }
 
-        // --- QUI AGGIUNGEREMO IL TRIGGER DELL'ANIMAZIONE DI ATTACCO ---
-        // Ad esempio: if (puòAttaccare) { animator.SetTrigger("Attack_Base"); }
+        // 3. Esegue l'attacco
+        if (distance <= attackRange && attackTimer <= 0)
+        {
+            if (animator != null)
+            {
+                float randomChoice = Random.Range(0f, 100f);
+                if (randomChoice <= attack2Probability) animator.SetTrigger("Attack2");
+                else animator.SetTrigger("Attack1");
+            }
+            
+            // Appena attaccato, ricalcola quanto tempo casuale rimanere in guardia
+            attackTimer = Random.Range(minTimeBetweenAttacks, maxTimeBetweenAttacks);
+        }
 
-        // Se il giocatore si allontana, ricomincia a inseguirlo
+        // 4. Controllo di uscita per l'inseguimento (con delay)
         if (distance > attackRange)
         {
-            currentState = EnemyState.Chase;
+            chaseTimer += Time.deltaTime;
+            if (chaseTimer >= chaseDelay) ChangeState(EnemyState.Chase);
+        }
+        else
+        {
+            // FIX: Se il player esce di pochissimo dal raggio ma ci rientra subito (prima che scada il chaseDelay),
+            // il nemico non sta a pensarci e resetta il timer per tirare subito una mazzata.
+            if (chaseTimer > 0f)
+            {
+                attackTimer = 0f; 
+            }
+            chaseTimer = 0f;
         }
     }
 
-    // Disegna i raggi nell'Editor per aiutarti visivamente a bilanciare le distanze
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, sightRange); // Cerchio giallo = Vista
+        Gizmos.DrawWireSphere(transform.position, sightRange);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange); // Cerchio rosso = Attacco
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }

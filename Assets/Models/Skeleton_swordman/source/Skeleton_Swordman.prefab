@@ -65,7 +65,8 @@ PrefabInstance:
       value: Skeleton_Swordman
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: -2845779275431937956, guid: d250d9b520123f004927f8c8a79f3dd8, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d250d9b520123f004927f8c8a79f3dd8, type: 3}

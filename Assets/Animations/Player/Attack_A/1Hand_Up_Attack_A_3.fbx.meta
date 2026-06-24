@@ -42,7 +42,7 @@ ModelImporter:
       takeName: 1Hand_Up_Attack_A_3
       internalID: 1041423489802838319
       firstFrame: 0
-      lastFrame: 60
+      lastFrame: 53
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -62,6 +62,13 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
+      - time: 0
+        functionName: StartAttack
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.28790054
         functionName: OpenWeaponHitbox
         data: 
@@ -69,8 +76,22 @@ ModelImporter:
         floatParameter: 0
         intParameter: 25
         messageOptions: 0
-      - time: 0.3727028
+      - time: 0.41299585
         functionName: CloseWeaponHitbox
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.35904935
+        functionName: AllowRollCancel
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.41219595
+        functionName: EndAttack
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

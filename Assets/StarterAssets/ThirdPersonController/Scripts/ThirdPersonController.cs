@@ -191,9 +191,11 @@ namespace StarterAssets
 
         private void Move()
         {
+            PlayerRoll rollScript = GetComponent<PlayerRoll>();
+        if (rollScript != null && rollScript.IsRolling) return;
             float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 
-            Attack attackScript = GetComponent<Attack>();
+            PlayerAttack attackScript = GetComponent<PlayerAttack>();
             bool attacking = attackScript != null && attackScript.IsAttacking;
 
             if (_input.move == Vector2.zero || attacking) targetSpeed = 0.0f;

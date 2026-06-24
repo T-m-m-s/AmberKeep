@@ -42,7 +42,7 @@ ModelImporter:
       takeName: 1Hand_Up_Attack_A_1
       internalID: 2746797882735882954
       firstFrame: 0
-      lastFrame: 72
+      lastFrame: 64
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -71,6 +71,27 @@ ModelImporter:
         messageOptions: 0
       - time: 0.28737798
         functionName: CloseWeaponHitbox
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0
+        functionName: StartAttack
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.23163216
+        functionName: AllowRollCancel
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.554565
+        functionName: EndAttack
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

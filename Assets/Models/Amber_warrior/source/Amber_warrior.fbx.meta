@@ -42,7 +42,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -53,7 +53,7 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 1
+    globalScale: 4
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1
@@ -61,8 +61,8 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
@@ -99,8 +99,977 @@ ModelImporter:
   importAnimation: 1
   humanDescription:
     serializedVersion: 3
-    human: []
-    skeleton: []
+    human:
+    - boneName: joint1
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint2
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint3
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint4
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint15
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint16
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint17
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint28
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint29
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint30
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint6
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint7
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint62
+      humanName: Jaw
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint50
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint51
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint52
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint53
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint9
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint10
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint11
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint12
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint18
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint19
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint20
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint21
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint25
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint27
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint26
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint31
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint34
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint38
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint42
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: joint46
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Amber_warrior(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: aiAreaLight1
+      parentName: Amber_warrior(Clone)
+      position: {x: -0, y: 3.2132146, z: 2.2342494}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 79.93261, y: 79.93261, z: 79.93261}
+    - name: Anganaga:body_NAGAnaga0:RoadKillOut
+      parentName: Amber_warrior(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ffd1Base
+      parentName: Amber_warrior(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: group
+      parentName: Amber_warrior(Clone)
+      position: {x: -0.0835056, y: 3.3239055, z: -0.0803127}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:armor_anganaga3:RoadKillOut
+      parentName: group
+      position: {x: 0.0835056, y: -3.3239055, z: 0.0803127}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:armor_anganaga4:RoadKillOut
+      parentName: group
+      position: {x: 0.0835056, y: -3.3239055, z: 0.0803127}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface19
+      parentName: Anganaga:armor_anganaga4:RoadKillOut
+      position: {x: -0, y: 0.035583485, z: 0.020527495}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1.0903108, y: 1.0903108, z: 1.0903108}
+    - name: Anganaga:polySurface36
+      parentName: Anganaga:armor_anganaga4:RoadKillOut
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface38
+      parentName: group
+      position: {x: 0.36765364, y: -0.053971376, z: -0.03079686}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface41
+      parentName: Anganaga:polySurface38
+      position: {x: -0.28414804, y: -3.2699344, z: 0.11110956}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface45
+      parentName: Anganaga:polySurface38
+      position: {x: -0.28414804, y: -3.234351, z: 0.13163705}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1.0903108, y: 1.0903108, z: 1.0903108}
+    - name: Wing_anganaga02:RoadKillOut
+      parentName: group
+      position: {x: 0.0835056, y: -6.89501, z: 0.0803127}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface9
+      parentName: Wing_anganaga02:RoadKillOut
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface10
+      parentName: Wing_anganaga02:RoadKillOut
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface11
+      parentName: Wing_anganaga02:RoadKillOut
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface12
+      parentName: Wing_anganaga02:RoadKillOut
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface13
+      parentName: Wing_anganaga02:RoadKillOut
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: group1
+      parentName: Amber_warrior(Clone)
+      position: {x: -0, y: 4.6755285, z: 0.22565326}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: group2
+      parentName: Amber_warrior(Clone)
+      position: {x: 0.00418592, y: 6.5745325, z: 0.02336957}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__group
+      parentName: group2
+      position: {x: -0.087691516, y: -2.572948, z: -0.103682265}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga5:directionalLight3
+      parentName: pasted__group
+      position: {x: 0.0835056, y: 2.595852, z: 0.0803127}
+      rotation: {x: 0.81304216, y: 0.3927262, z: -0.18360713, w: 0.38860917}
+      scale: {x: 24.15951, y: 24.15951, z: 24.15951}
+    - name: pasted__pasted__directionalLight3
+      parentName: pasted__group
+      position: {x: 0.0835056, y: 2.595852, z: 0.0803127}
+      rotation: {x: 0.22608249, y: -0.61738294, z: 0.24595858, w: -0.71220046}
+      scale: {x: 24.15951, y: 24.15951, z: 24.15951}
+    - name: pasted__pasted__directionalLight4
+      parentName: pasted__group
+      position: {x: 0.0835056, y: 2.595852, z: 0.0803127}
+      rotation: {x: -0.32145423, y: 0.09177324, z: 0.8664664, w: -0.37078416}
+      scale: {x: 24.15951, y: 24.15951, z: 24.15951}
+    - name: ikHandle12
+      parentName: Amber_warrior(Clone)
+      position: {x: -0.040275063, y: 4.2649155, z: -0.10195995}
+      rotation: {x: 0.3524697, y: -0.41987118, z: -0.5369129, w: 0.6412471}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle14
+      parentName: Amber_warrior(Clone)
+      position: {x: 0.002109108, y: 3.5445547, z: 0.011714961}
+      rotation: {x: -0.57666725, y: 0.58724886, z: -0.39795014, w: 0.40525237}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle15
+      parentName: Amber_warrior(Clone)
+      position: {x: -0.0200434, y: 3.9838257, z: -0.056283448}
+      rotation: {x: 0.37432906, y: -0.4005053, z: -0.57029945, w: 0.6117449}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint1
+      parentName: Amber_warrior(Clone)
+      position: {x: -1.1425036e-16, y: 1.9434288, z: 0.0061574215}
+      rotation: {x: -0.34789962, y: 0.5965701, z: -0.39225072, w: 0.6076261}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint2
+      parentName: joint1
+      position: {x: -0.32694626, y: 5.3290704e-17, z: -5.9164567e-33}
+      rotation: {x: -0.023438878, y: 0.007013469, z: -0.045966517, w: 0.99864334}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint3
+      parentName: joint2
+      position: {x: -0.22378848, y: 1.9939605e-15, z: -2.910715e-19}
+      rotation: {x: 0.9961854, y: -0.08726186, z: -6.297458e-18, w: 6.091518e-17}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint4
+      parentName: joint3
+      position: {x: -0.22297023, y: 3.9968027e-17, z: 4.9995805e-18}
+      rotation: {x: 0.0011603065, y: 0.0081856055, z: -0.036144886, w: 0.9993124}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint5
+      parentName: joint4
+      position: {x: -0.28549355, y: -1.5987211e-16, z: 5.4486672e-18}
+      rotation: {x: -1.1668535e-16, y: 1.3405143e-16, z: -0.17883971, w: 0.98387825}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint6
+      parentName: joint5
+      position: {x: -0.2640931, y: -0.017940141, z: 6.9539e-18}
+      rotation: {x: 0.9997262, y: -0.022730855, z: -0.0055628843, w: -0.000006952322}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint7
+      parentName: joint6
+      position: {x: -0.21946375, y: 0.044092584, z: 2.5245556e-18}
+      rotation: {x: -0.055450387, y: 0.04534766, z: -0.10878518, w: 0.991481}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:mask_Anganaga:RoadKillOut1
+      parentName: joint7
+      position: {x: -0.36237335, y: 0.10625534, z: 1.1783036e-15}
+      rotation: {x: 0.41859972, y: -0.5698897, z: 0.41859972, w: 0.5698897}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint8
+      parentName: joint7
+      position: {x: -0.288054, y: 3.2862602e-16, z: -2.783429e-18}
+      rotation: {x: 0.43224046, y: -0.5596143, z: 0.43224046, w: 0.5596143}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint61
+      parentName: joint7
+      position: {x: 0.06167949, y: -0.063151985, z: 2.0449605e-18}
+      rotation: {x: 0, y: 0, z: 0.74054176, w: 0.67201036}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint62
+      parentName: joint61
+      position: {x: -0.20572805, y: 4.4408918e-17, z: 2.2840402e-17}
+      rotation: {x: -0.1527733, y: -0.6904059, z: -0.1527733, w: 0.6904059}
+      scale: {x: 1, y: 1, z: 1}
+    - name: mask_Anga_sharp:RoadKillOut
+      parentName: joint7
+      position: {x: 0.00612793, y: -0.20911239, z: 9.372891e-16}
+      rotation: {x: 0.41859972, y: -0.5698897, z: 0.41859972, w: 0.5698897}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint15
+      parentName: joint5
+      position: {x: -0.06977743, y: -0.05793219, z: 0.536508}
+      rotation: {x: -0.6581545, y: 0.1474459, z: 0.72777086, w: 0.12426612}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint16
+      parentName: joint15
+      position: {x: -0.51244724, y: -8.8817837e-17, z: 9.860761e-33}
+      rotation: {x: 0.9957682, y: -0.034184847, z: -0.08345273, w: 0.01768841}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface35
+      parentName: joint16
+      position: {x: -0.10357105, y: -0.11693935, z: -0.0910427}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint17
+      parentName: joint16
+      position: {x: -0.57331795, y: 0.0024617962, z: 0.017799657}
+      rotation: {x: 0.29148194, y: 0.23376358, z: -0.5635952, w: 0.736718}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint18
+      parentName: joint17
+      position: {x: -0.12305793, y: -0.023372598, z: -0.009390053}
+      rotation: {x: 0.16902222, y: -0.26552695, z: 0.71016735, w: 0.6297535}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint19
+      parentName: joint18
+      position: {x: -0.06610948, y: 0.016740926, z: -0.002453126}
+      rotation: {x: 0.017007113, y: -0.038736593, z: -0.09912752, w: 0.994175}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint20
+      parentName: joint19
+      position: {x: -0.07464172, y: 0.0033832316, z: 0.005916702}
+      rotation: {x: -0.27674824, y: -0.6507, z: -0.27674824, w: 0.6507}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint21
+      parentName: joint17
+      position: {x: -0.06747871, y: -0.14699188, z: -0.022912664}
+      rotation: {x: 0.04489116, y: 0.093075015, z: 0.023216208, w: 0.99437565}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint22
+      parentName: joint21
+      position: {x: -0.0276524, y: -0.07876392, z: 0.010948758}
+      rotation: {x: -0.585541, y: 0.05543473, z: 0.5148145, w: 0.62372655}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint23
+      parentName: joint22
+      position: {x: -0.07937427, y: 0.0053516096, z: -0.008045011}
+      rotation: {x: -0.0023189178, y: -0.0804434, z: -0.03472587, w: 0.99615145}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint24
+      parentName: joint23
+      position: {x: -0.06835306, y: -0.00015948188, z: 0.008529867}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint25
+      parentName: joint17
+      position: {x: -0.02298964, y: -0.17407323, z: 0.007461323}
+      rotation: {x: 0.06448675, y: 0.16160074, z: 0.00826458, w: 0.9847123}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint22
+      parentName: joint25
+      position: {x: -0.0276524, y: -0.07876392, z: 0.010948758}
+      rotation: {x: -0.585541, y: 0.05543473, z: 0.5148145, w: 0.62372655}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint23
+      parentName: joint22
+      position: {x: -0.07937427, y: 0.0053516096, z: -0.008045011}
+      rotation: {x: -0.0023189178, y: -0.0804434, z: -0.03472587, w: 0.99615145}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint24
+      parentName: joint23
+      position: {x: -0.06835306, y: -0.00015948188, z: 0.008529867}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint26
+      parentName: joint17
+      position: {x: 0.01096583, y: -0.16234902, z: 0.043414533}
+      rotation: {x: -0.04231489, y: -0.022425564, z: 0.091696054, w: 0.9946348}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint22
+      parentName: joint26
+      position: {x: -0.0276524, y: -0.07876392, z: 0.010948758}
+      rotation: {x: -0.585541, y: 0.05543473, z: 0.5148145, w: 0.62372655}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint23
+      parentName: joint22
+      position: {x: -0.07937427, y: 0.0053516096, z: -0.008045011}
+      rotation: {x: -0.0023189178, y: -0.0804434, z: -0.03472587, w: 0.99615145}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint24
+      parentName: joint23
+      position: {x: -0.06835306, y: -0.00015948188, z: 0.008529867}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint27
+      parentName: joint17
+      position: {x: 0.052837085, y: -0.119495176, z: 0.07660669}
+      rotation: {x: 0.035883464, y: -0.10310526, z: 0.18803613, w: 0.9760758}
+      scale: {x: 0.867988, y: 0.867988, z: 0.867988}
+    - name: joint22
+      parentName: joint27
+      position: {x: -0.0276524, y: -0.07876392, z: 0.010948758}
+      rotation: {x: -0.585541, y: 0.05543473, z: 0.5148145, w: 0.62372655}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint23
+      parentName: joint22
+      position: {x: -0.07937427, y: 0.0053516096, z: -0.008045011}
+      rotation: {x: -0.0023189178, y: -0.0804434, z: -0.03472587, w: 0.99615145}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint24
+      parentName: joint23
+      position: {x: -0.06835306, y: -0.00015948188, z: 0.008529867}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface56
+      parentName: joint15
+      position: {x: 0.06699463, y: 0.07863983, z: 0.23414291}
+      rotation: {x: 0.5155971, y: 0.46267283, z: -0.39563155, w: 0.60296696}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint28
+      parentName: joint5
+      position: {x: -0.0697624, y: -0.057932477, z: -0.53650796}
+      rotation: {x: 0.0074904533, y: 0.6925101, z: -0.007952687, w: 0.7213255}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint29
+      parentName: joint28
+      position: {x: 0.5124325, y: -0.0000014688085, z: -0.000004869445}
+      rotation: {x: 0.9958364, y: 0.008463111, z: -0.089899786, w: 0.012504139}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface46
+      parentName: joint29
+      position: {x: 0.10357121, y: 0.11693946, z: 0.09104182}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint30
+      parentName: joint29
+      position: {x: 0.57331795, y: -0.0024617899, z: -0.017800372}
+      rotation: {x: 0.27474877, y: 0.26316866, z: -0.62182, w: 0.6845403}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint31
+      parentName: joint30
+      position: {x: 0.12305914, y: 0.023372488, z: 0.009388904}
+      rotation: {x: 0.19657695, y: -0.25779057, z: 0.6240521, w: 0.7109574}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint32
+      parentName: joint31
+      position: {x: 0.06610991, y: -0.016740654, z: 0.0024530191}
+      rotation: {x: 0.026333852, y: 0.3817763, z: -0.06357554, w: 0.9216895}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint33
+      parentName: joint32
+      position: {x: 0.07464022, y: -0.0033822176, z: -0.0059148455}
+      rotation: {x: -0.27674824, y: -0.6507, z: -0.27674824, w: 0.6507}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint34
+      parentName: joint30
+      position: {x: 0.067478724, y: 0.14699204, z: 0.022912607}
+      rotation: {x: 0.09156513, y: -0.13654388, z: 0.10759193, w: 0.98050785}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint35
+      parentName: joint34
+      position: {x: 0.027652828, y: 0.07876259, z: -0.010948825}
+      rotation: {x: -0.5181582, y: 0.24197218, z: 0.5762849, w: 0.58382994}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint36
+      parentName: joint35
+      position: {x: 0.07937473, y: -0.0053513474, z: 0.0080458475}
+      rotation: {x: -0.0023348022, y: -0.079506055, z: -0.03472866, w: 0.99622655}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint37
+      parentName: joint36
+      position: {x: 0.06835592, y: 0.00015985347, z: -0.008531111}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint38
+      parentName: joint30
+      position: {x: 0.022989806, y: 0.17407453, z: -0.0074619227}
+      rotation: {x: 0.14489731, y: 0.074598044, z: 0.11100602, w: 0.9803661}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint39
+      parentName: joint38
+      position: {x: 0.027653765, y: 0.078761436, z: -0.010949093}
+      rotation: {x: -0.5948477, y: 0.07667587, z: 0.5255601, w: 0.60337687}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint40
+      parentName: joint39
+      position: {x: 0.07937614, y: -0.0053507066, z: 0.008048838}
+      rotation: {x: -0.025632156, y: 0.14304976, z: -0.07913434, w: 0.98621374}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint41
+      parentName: joint40
+      position: {x: 0.0683507, y: 0.00015875147, z: -0.0085316505}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint42
+      parentName: joint30
+      position: {x: -0.010965676, y: 0.16235033, z: -0.043415148}
+      rotation: {x: 0.03304252, y: -0.07132406, z: 0.18685907, w: 0.9792368}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint43
+      parentName: joint42
+      position: {x: 0.027652308, y: 0.07876158, z: -0.010948698}
+      rotation: {x: -0.54320115, y: 0.3160717, z: 0.43707302, w: 0.6434271}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint44
+      parentName: joint43
+      position: {x: 0.079373576, y: -0.005351525, z: 0.008046293}
+      rotation: {x: 0.0032370444, y: 0.0926682, z: -0.034759723, w: 0.9950849}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint45
+      parentName: joint44
+      position: {x: 0.068353355, y: 0.00015948703, z: -0.008529839}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint46
+      parentName: joint30
+      position: {x: -0.052836947, y: 0.11949579, z: -0.076607056}
+      rotation: {x: -0.058447283, y: -0.17523186, z: 0.16091585, w: 0.9695276}
+      scale: {x: 0.867988, y: 0.867988, z: 0.867988}
+    - name: joint47
+      parentName: joint46
+      position: {x: 0.027651705, y: 0.07876604, z: -0.010947987}
+      rotation: {x: 0.23844403, y: 0.6073628, z: 0.3533597, w: 0.67036694}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint48
+      parentName: joint47
+      position: {x: 0.07325187, y: -0.00856717, z: 0.03089222}
+      rotation: {x: 0.72684085, y: -0.2938835, z: 0.42275235, w: -0.45454958}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint49
+      parentName: joint48
+      position: {x: 0.06835338, y: 0.00015971254, z: -0.008532051}
+      rotation: {x: 0.37153146, y: 0.2251677, z: -0.58608246, w: 0.68393815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface57
+      parentName: joint28
+      position: {x: -0.09074524, y: -0.055039138, z: -0.2554692}
+      rotation: {x: -0.60296696, y: 0.39563155, z: 0.46267283, w: 0.5155971}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface1
+      parentName: joint5
+      position: {x: -0.3404315, y: -0.5351354, z: 0.581865}
+      rotation: {x: -0.36037293, y: 0.3465997, z: 0.62418425, w: 0.60032827}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface4
+      parentName: joint5
+      position: {x: -0.3404315, y: -0.5351354, z: -0.581865}
+      rotation: {x: 0.62418425, y: -0.60032827, z: -0.36037293, w: -0.3465997}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface24
+      parentName: joint5
+      position: {x: -0.37159422, y: -0.562426, z: -3.2612928e-16}
+      rotation: {x: 0.5096443, y: -0.49016598, z: -0.5096443, w: -0.49016598}
+      scale: {x: 0.9008534, y: 0.9008534, z: 0.9008534}
+    - name: joint9
+      parentName: joint1
+      position: {x: -0.21553852, y: 0.01124047, z: -0.21175043}
+      rotation: {x: 0.063356034, y: 0.7727654, z: -0.6191149, w: -0.12456492}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface25
+      parentName: joint9
+      position: {x: -0.40771422, y: 0.108586006, z: -0.031173676}
+      rotation: {x: 0.0047814795, y: -0.0044355122, z: -0.6809679, w: 0.7322842}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint10
+      parentName: joint9
+      position: {x: -0.9005708, y: -0.012337688, z: -0.002449765}
+      rotation: {x: -0.0008671255, y: 0.041298866, z: -0.0058752075, w: 0.9991292}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface21
+      parentName: joint10
+      position: {x: -0.54714996, y: 0.10850353, z: -0.19052482}
+      rotation: {x: 0.0048062657, y: -0.0044089654, z: -0.67597866, w: 0.73689234}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface43
+      parentName: joint10
+      position: {x: -0.22511292, y: -0.024336433, z: 0.12367178}
+      rotation: {x: 0.0048062657, y: -0.0044089654, z: -0.67597866, w: 0.73689234}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint11
+      parentName: joint10
+      position: {x: -1.0425653, y: -0.024429822, z: -0.17929569}
+      rotation: {x: 0.6551635, y: 0.3152008, z: -0.32848656, w: 0.6029144}
+      scale: {x: 0.8851104, y: 0.8851104, z: 0.8851104}
+    - name: joint12
+      parentName: joint11
+      position: {x: -0.2999777, y: 7.105427e-17, z: 1.1594027e-16}
+      rotation: {x: -0.0000000264064, y: 0.0000000012817041, z: -0.048480555, w: 0.9988241}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint13
+      parentName: joint12
+      position: {x: -0.07067455, y: 1.02140514e-16, z: 1.6555335e-17}
+      rotation: {x: 0.0000000039956114, y: 0.0000005374162, z: -0.11518919, w: 0.9933436}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint14
+      parentName: joint13
+      position: {x: -0.06215752, y: -3.8247182e-16, z: 1.3672932e-17}
+      rotation: {x: 0.010098436, y: -0.7070347, z: 0.010098436, w: 0.7070347}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint50
+      parentName: joint1
+      position: {x: -0.21553843, y: 0.0112404665, z: 0.21175039}
+      rotation: {x: -0.7743813, y: 0.034005325, z: -0.14295326, w: 0.61541986}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface42
+      parentName: joint50
+      position: {x: 0.40771422, y: -0.10858604, z: 0.031173676}
+      rotation: {x: 0.7322842, y: -0.6809679, z: 0.0044355122, w: -0.0047814795}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint51
+      parentName: joint50
+      position: {x: 0.90057117, y: 0.012337657, z: 0.0024497646}
+      rotation: {x: -0.00040020008, y: 0.019455211, z: -0.0063518537, w: 0.9997905}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface27
+      parentName: joint51
+      position: {x: 0.2251123, y: 0.024336394, z: -0.12367177}
+      rotation: {x: 0.73689234, y: -0.67597866, z: 0.004408974, w: -0.0048062564}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Anganaga:polySurface44
+      parentName: joint51
+      position: {x: 0.54714936, y: -0.108503565, z: 0.19052482}
+      rotation: {x: 0.73689234, y: -0.67597866, z: 0.004408974, w: -0.0048062564}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint52
+      parentName: joint51
+      position: {x: 1.042566, y: 0.024429858, z: 0.1792956}
+      rotation: {x: 0.60060364, y: 0.32928246, z: -0.32882863, w: 0.6501693}
+      scale: {x: 0.8851104, y: 0.8851104, z: 0.8851104}
+    - name: joint53
+      parentName: joint52
+      position: {x: 0.2999765, y: -0.0000026563505, z: 0.00000020593285}
+      rotation: {x: -0.00000005126946, y: 0.0000010935886, z: -0.04848794, w: 0.99882376}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint54
+      parentName: joint53
+      position: {x: 0.07067517, y: 0.0000023347034, z: -0.0000002827025}
+      rotation: {x: 0.000000012799668, y: -0.0000000014842265, z: -0.11518639, w: 0.9933439}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint55
+      parentName: joint54
+      position: {x: 0.062157582, y: -0.00000086770143, z: -0.000000014758996}
+      rotation: {x: 0.010098436, y: -0.7070347, z: 0.010098436, w: 0.7070347}
+      scale: {x: 1, y: 1, z: 1}
+    - name: mentalrayIbl1
+      parentName: Amber_warrior(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1435.1439, y: 1435.1439, z: 1435.1439}
+    - name: nurbsCircle13
+      parentName: Amber_warrior(Clone)
+      position: {x: -1.1425036e-16, y: 1.7071018, z: 0.0061574215}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: control
+      parentName: nurbsCircle13
+      position: {x: 1.1425036e-16, y: -0.12198796, z: -1.254552e-16}
+      rotation: {x: 0, y: 0.30720672, z: -0, w: 0.9516428}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ffd1Lattice
+      parentName: control
+      position: {x: -0, y: 1.9368824, z: -1.6098233e-16}
+      rotation: {x: 0, y: -0.13052619, z: -0, w: 0.9914449}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle5
+      parentName: ffd1Lattice
+      position: {x: -8.66385e-18, y: 0.7403194, z: -0.13025601}
+      rotation: {x: 0.033829227, y: 0.023831239, z: -0.00022043072, w: 0.9991435}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle6
+      parentName: nurbsCircle5
+      position: {x: -3.2070936e-16, y: 0.437975, z: 0.059619915}
+      rotation: {x: -0.020959971, y: 0.06924932, z: -0.01832178, w: 0.99721086}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle7
+      parentName: nurbsCircle5
+      position: {x: 0.7777339, y: -0.9670501, z: 0.009241228}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle2
+      parentName: nurbsCircle7
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.6206913, y: -0.30765042, z: 0.5426908, w: -0.47495282}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle11
+      parentName: nurbsCircle7
+      position: {x: -0.000000011852837, y: 0.00000004951049, z: -0.0000000069430506}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle8
+      parentName: nurbsCircle5
+      position: {x: -0.73671937, y: -0.9430878, z: 0.18439865}
+      rotation: {x: 0, y: 0.25881907, z: -0, w: 0.9659259}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle1
+      parentName: nurbsCircle8
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.47495282, y: 0.5426908, z: 0.30765042, w: 0.6206913}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle10
+      parentName: nurbsCircle8
+      position: {x: 0.0000000119490045, y: 0.000000049912995, z: -0.000000006999319}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle12
+      parentName: nurbsCircle5
+      position: {x: 2.0535985e-18, y: -0.27346703, z: 0.08353572}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle3
+      parentName: control
+      position: {x: 0.6223485, y: -0.14791986, z: 0.32475656}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint56
+      parentName: nurbsCircle3
+      position: {x: -0, y: -0.07808273, z: -0.2831068}
+      rotation: {x: 0.2605853, y: 0.6573396, z: 0.2605853, w: 0.6573396}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle3
+      parentName: joint56
+      position: {x: 0.11253007, y: 0.11962656, z: 7.105427e-17}
+      rotation: {x: 0.30408776, y: -0.63838124, z: 0.66218436, w: -0.24801593}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint57
+      parentName: joint56
+      position: {x: -0.158907, y: -1.7763568e-17, z: 0}
+      rotation: {x: 0, y: -0, z: -0.3508155, w: 0.93644464}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle7
+      parentName: joint57
+      position: {x: -0.19913673, y: 0.18649566, z: 0.019655598}
+      rotation: {x: 0.02266266, y: 0.04269244, z: 0.9951074, w: -0.0861682}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint58
+      parentName: joint57
+      position: {x: -0.31018424, y: 2.5979218e-16, z: -7.888609e-33}
+      rotation: {x: 0.021482814, y: 0.9997692, z: 6.253365e-17, w: -5.9902766e-17}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle8
+      parentName: joint58
+      position: {x: -0.040817875, y: 0.1921286, z: -0.0216768}
+      rotation: {x: 0.9988025, y: 0.0075728446, z: -0.016623037, w: -0.045386303}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint59
+      parentName: joint58
+      position: {x: -0.3913795, y: 1.5210055e-16, z: -4.7930167e-17}
+      rotation: {x: 0.0017721808, y: 0.70710456, z: -0.0017721808, w: 0.70710456}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle6
+      parentName: joint59
+      position: {x: 0.015948, y: 0.20715363, z: 0.21843633}
+      rotation: {x: 0.7148466, y: -0.078534044, z: 0.6810286, w: -0.13793796}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle4
+      parentName: control
+      position: {x: -0.69231385, y: -0.13589483, z: -0.1430318}
+      rotation: {x: 0, y: -0.25881907, z: -0, w: 0.9659259}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint60
+      parentName: nurbsCircle4
+      position: {x: -0, y: -0.07808273, z: -0.2831068}
+      rotation: {x: 0.2605853, y: 0.6573396, z: 0.2605853, w: 0.6573396}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle4
+      parentName: joint60
+      position: {x: 0.11253007, y: 0.11962656, z: -7.105427e-17}
+      rotation: {x: -0.63838124, y: -0.30408776, z: 0.24801591, w: 0.66218436}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint57
+      parentName: joint60
+      position: {x: -0.158907, y: -1.7763568e-17, z: 0}
+      rotation: {x: 0, y: -0, z: -0.3508155, w: 0.93644464}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle10
+      parentName: joint57
+      position: {x: -0.19913688, y: 0.18649553, z: -0.019655718}
+      rotation: {x: 0.042692438, y: -0.022662662, z: 0.0861682, w: 0.9951074}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint58
+      parentName: joint57
+      position: {x: -0.31018424, y: 2.5979218e-16, z: -7.888609e-33}
+      rotation: {x: 0.021482814, y: 0.9997692, z: 6.253365e-17, w: -5.9902766e-17}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle11
+      parentName: joint58
+      position: {x: -0.040817756, y: 0.19212759, z: 0.02167701}
+      rotation: {x: -0.007572845, y: 0.9988025, z: -0.045386285, w: 0.016623039}
+      scale: {x: 1, y: 1, z: 1}
+    - name: joint59
+      parentName: joint58
+      position: {x: -0.3913795, y: 1.5210055e-16, z: -4.7930167e-17}
+      rotation: {x: 0.0017721808, y: 0.70710456, z: -0.0017721808, w: 0.70710456}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ikHandle9
+      parentName: joint59
+      position: {x: -0.015948059, y: 0.20715109, z: 0.21843661}
+      rotation: {x: 0.13793796, y: 0.6810286, z: 0.078534044, w: 0.7148466}
+      scale: {x: 1, y: 1, z: 1}
+    - name: persp1
+      parentName: Amber_warrior(Clone)
+      position: {x: 0.08760134, y: 3.7163568, z: 5.146918}
+      rotation: {x: -0.0009399783, y: -0.99808466, z: -0.059836015, w: 0.01567921}
+      scale: {x: 1, y: 1, z: 1}
+    - name: persp2
+      parentName: Amber_warrior(Clone)
+      position: {x: 3.3837347, y: 3.4207778, z: 6.713126}
+      rotation: {x: 0.0018002285, y: -0.97550184, z: 0.007988243, w: 0.21983884}
+      scale: {x: 1, y: 1, z: 1}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -108,16 +1077,16 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 1
+    globalScale: 4
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
-  autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 2
+  autoGenerateAvatarMappingIfUnspecified: 0
+  animationType: 3
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
