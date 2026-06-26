@@ -14,6 +14,7 @@ public class Checkpoint : MonoBehaviour
 
     [Header("Interaction")]
     [SerializeField] private bool activateOnlyOnce = true;
+    [SerializeField] private string interactMessage = "[E] Activate";
 
     [Header("Visual State")]
     [SerializeField] private Color inactiveLightColor = new Color(1f, 0.45f, 0.15f);
@@ -47,7 +48,10 @@ public class Checkpoint : MonoBehaviour
             return;
 
         if (InteractPressed())
+        {
+            InteractionPromptUI.Instance?.Hide();
             Activate();
+        }
     }
 
     private bool InteractPressed()
@@ -133,13 +137,21 @@ public class Checkpoint : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(playerTag))
+        {
             playerInside = true;
+
+            if (!(activateOnlyOnce && hasBeenActivated && isCurrent))
+                InteractionPromptUI.Instance?.Show(interactMessage);
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag(playerTag))
+        {
             playerInside = false;
+            InteractionPromptUI.Instance?.Hide();
+        }
     }
 
     private void OnDrawGizmosSelected()

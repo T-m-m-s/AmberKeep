@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fab6a9096a2420b8882e9be1ae508d54, type: 3}
       propertyPath: m_Name
-      value: Lever Export With Animation
+      value: Lever
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -127,8 +127,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.01, z: 0.01}
-  m_Center: {x: 0, y: 0.012, z: 0}
+  m_Size: {x: 0.02048633, y: 0.015695153, z: 0.01}
+  m_Center: {x: -0.0042322325, y: 0.011511083, z: 0}
 --- !u!54 &5068281273129976713
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -171,3 +171,4 @@ MonoBehaviour:
   animator: {fileID: 8646712965659524401}
   triggerName: Pull
   playerTag: Player
+  interactMessage: '[E] Pull Lever'
