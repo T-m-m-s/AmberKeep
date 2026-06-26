@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animations.meta
+guid: 70f3b3d3cae65dd078420ee5bd5b3147
+========
 guid: 614f07ad779c0647da9d33a4e656d5f9
+>>>>>>>> origin/main:Assets/Prefab/Bonfire.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

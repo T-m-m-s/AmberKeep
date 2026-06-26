@@ -1,0 +1,1024 @@
+fileFormatVersion: 2
+guid: d250d9b520123f004927f8c8a79f3dd8
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: _1_-_Default
+    second: {fileID: 2100000, guid: aee48939b38fa2e3aa8fc66272a2e262, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: _3_-_Default
+    second: {fileID: 2100000, guid: 1940121f1897154bdac8299ee8f6559e, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'CINEMA_4D_Main' has import animation warnings
+      that might lower retargeting quality:\nNote: Activate translation DOF on avatar
+      to improve retargeting quality.\n\t'NPC_Pelvis__Pelv_' is inbetween humanoid
+      transforms and has rotation animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: NPC_COM__COM__
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Thigh__LThg_
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Thigh__RThg_
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Calf__LClf_
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Calf__RClf_
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Foot__LLft__
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Foot__Rft__
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_Spine__Spn0_
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_Spine1__Spn1_
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_Neck__Neck_
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_Head__Head_
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Clavicle__LClv_
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Clavicle__RClv_
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_UpperArm__LUar_
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_UpperArm__RUar_
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Forearm__LLar_
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Forearm__RLar_
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Hand__LHnd_
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Hand__RHnd_
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Toe0__LToe_
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Toe0__RToe_
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_Head__Jaw_
+      humanName: Jaw
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger00__LF00_
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger01__LF01_
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger02__LF02_
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger10__LF10_
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger11__LF11_
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger12__LF12_
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger20__LF20_
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger21__LF21_
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger22__LF22_
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger30__LF30_
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger31__LF31_
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger32__LF32_
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger40__LF40_
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger41__LF41_
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_L_Finger42__LF42_
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger00__RF00_
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger01__RF01_
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger02__RF02_
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger10__RF10_
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger11__RF11_
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger12__RF12_
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger20__RF20_
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger21__RF21_
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger22__RF22_
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger30__RF30_
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger31__RF31_
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger32__RF32_
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger40__RF40_
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger41__RF41_
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_R_Finger42__RF42_
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: NPC_Spine2__Spn2_
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Skeleton_Swordman(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: _
+      parentName: Skeleton_Swordman(Clone)
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Root__Root_
+      parentName: _
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_COM__COM__
+      parentName: NPC_Root__Root_
+      position: {x: -0.008838456, y: -0.045515776, z: -2.0160909}
+      rotation: {x: -0.09794031, y: 0.015107138, z: 0.22233681, w: 0.9699205}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Pelvis__Pelv_
+      parentName: NPC_COM__COM__
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: -0.047670163, y: 0.050779134, z: -0.18066262, w: 0.981076}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000001}
+    - name: NPC_L_Thigh__LThg_
+      parentName: NPC_Pelvis__Pelv_
+      position: {x: -0.18950914, y: -0.025761697, z: 0.11165129}
+      rotation: {x: -0.36375725, y: 0.92265695, z: 0.0111130765, w: 0.12751995}
+      scale: {x: 1.0000002, y: 1, z: 1.0000001}
+    - name: NPC_L_Calf__LClf_
+      parentName: NPC_L_Thigh__LThg_
+      position: {x: -0.00000013361571, y: 0.0000000017347744, z: -0.8185835}
+      rotation: {x: -0.30197588, y: -0.07272061, z: 0.021793244, w: 0.950288}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: NPC_L_Foot__LLft__
+      parentName: NPC_L_Calf__LClf_
+      position: {x: 0.00000011167471, y: 0.000000023536963, z: -0.98628706}
+      rotation: {x: 0.663344, y: 0.1767667, z: 0.13160592, w: 0.715128}
+      scale: {x: 1, y: 0.99999994, z: 0.9999998}
+    - name: NPC_L_Toe0__LToe_
+      parentName: NPC_L_Foot__LLft__
+      position: {x: -0.0000010943214, y: -0.0004643032, z: -0.34809428}
+      rotation: {x: 0.29494667, y: 0.0016677245, z: -0.00051477866, w: 0.95551217}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
+    - name: NPC_Pelvis__Tail_
+      parentName: NPC_Pelvis__Pelv_
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: -0.00000000745051, y: 0.9999905, z: 3.2508853e-11, w: -0.0043633603}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Thigh__RThg_
+      parentName: NPC_Pelvis__Pelv_
+      position: {x: 0.18949948, y: -0.027134819, z: 0.11165179}
+      rotation: {x: 0.3584673, y: 0.9292135, z: 0.04759506, w: -0.07614627}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+    - name: NPC_R_Calf__RClf_
+      parentName: NPC_R_Thigh__RThg_
+      position: {x: 0.000000108066565, y: -0.000000054790252, z: -0.8270087}
+      rotation: {x: -0.31918824, y: 0.061650753, z: 0.0043849936, w: 0.94567376}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: NPC_R_Foot__Rft__
+      parentName: NPC_R_Calf__RClf_
+      position: {x: -0.00000016813745, y: -0.00000015835874, z: -0.9808514}
+      rotation: {x: 0.6897473, y: -0.16135196, z: -0.08779897, w: 0.7003611}
+      scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    - name: NPC_R_Toe0__RToe_
+      parentName: NPC_R_Foot__Rft__
+      position: {x: 0.0000010920626, y: -0.00046433078, z: -0.34809428}
+      rotation: {x: 0.2949467, y: -0.0016676424, z: 0.00051469053, w: 0.95551217}
+      scale: {x: 0.9999999, y: 0.9999999, z: 1}
+    - name: WeaponAxe
+      parentName: NPC_Pelvis__Pelv_
+      position: {x: -0.34103057, y: 0.12463145, z: -0.17558105}
+      rotation: {x: 0.5715951, y: 0.26103452, z: 0.68273634, w: 0.37284204}
+      scale: {x: 1, y: 1, z: 1}
+    - name: WeaponMace
+      parentName: NPC_Pelvis__Pelv_
+      position: {x: -0.34103057, y: 0.12463145, z: -0.17558105}
+      rotation: {x: 0.5715951, y: 0.26103452, z: 0.68273634, w: 0.37284204}
+      scale: {x: 1, y: 1, z: 1}
+    - name: WeaponSword
+      parentName: NPC_Pelvis__Pelv_
+      position: {x: -0.34103057, y: 0.12463145, z: -0.17558105}
+      rotation: {x: 0.5715951, y: 0.26103452, z: 0.68273634, w: 0.37284204}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Spine__Spn0_
+      parentName: NPC_COM__COM__
+      position: {x: 0, y: -0.1242192, z: -0.08988729}
+      rotation: {x: -0.006908696, y: 0.0041451165, z: -0.17962617, w: 0.983702}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Spine1__Spn1_
+      parentName: NPC_Spine__Spn0_
+      position: {x: 8.881784e-18, y: -0.000000050799997, z: -0.20280324}
+      rotation: {x: 0.06735999, y: 0.0058723106, z: -0.018308064, w: 0.9975435}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Spine2__Spn2_
+      parentName: NPC_Spine1__Spn1_
+      position: {x: -8.881784e-18, y: 0.000000025399999, z: -0.20983295}
+      rotation: {x: 0.27980262, y: 0.032471053, z: -0.013126572, w: 0.9594185}
+      scale: {x: 0.99999994, y: 1, z: 0.9999999}
+    - name: NPC_L_Clavicle__LClv_
+      parentName: NPC_Spine2__Spn2_
+      position: {x: -0.09668408, y: -0.07068693, z: -0.5213248}
+      rotation: {x: 0.20691615, y: 0.65736395, z: 0.08497775, w: 0.719609}
+      scale: {x: 1.0000001, y: 1, z: 0.99999994}
+    - name: NPC_L_UpperArm__LUar_
+      parentName: NPC_L_Clavicle__LClv_
+      position: {x: 0.00000007715274, y: -0.00000014640214, z: -0.28827727}
+      rotation: {x: -0.09090798, y: -0.014181968, z: -0.4897388, w: 0.86700094}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: NPC_L_Forearm__LLar_
+      parentName: NPC_L_UpperArm__LUar_
+      position: {x: -0.000000024021574, y: 0.000000007320311, z: -0.6495795}
+      rotation: {x: 0.031204186, y: -0.014264461, z: -0.0053224918, w: 0.9993971}
+      scale: {x: 1, y: 1, z: 0.9999999}
+    - name: NPC_L_ForearmTwist1__LLt1_
+      parentName: NPC_L_Forearm__LLar_
+      position: {x: -0.000000021779014, y: 0.000000008408961, z: -0.2569794}
+      rotation: {x: 0.6965138, y: -0.12193694, z: -0.6965137, w: -0.121936955}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_ForearmTwist2__LLt2_
+      parentName: NPC_L_Forearm__LLar_
+      position: {x: -0.0000000099853485, y: -0.000000021544617, z: -0.117821194}
+      rotation: {x: 0.7060426, y: -0.04179021, z: -0.7056977, w: -0.041810717}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Hand__LHnd_
+      parentName: NPC_L_Forearm__LLar_
+      position: {x: -0.00000004810938, y: 0.000000018575214, z: -0.56766206}
+      rotation: {x: -0.04223589, y: 0.18743469, z: -0.7922859, w: 0.5791092}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: NPC_L_Finger00__LF00_
+      parentName: NPC_L_Hand__LHnd_
+      position: {x: -0.051037505, y: -0.04859301, z: -0.10885855}
+      rotation: {x: 0.17467847, y: 0.35298693, z: 0.79122275, w: 0.46781853}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: NPC_L_Finger01__LF01_
+      parentName: NPC_L_Finger00__LF00_
+      position: {x: 0.00000019375992, y: 0.0000000057684773, z: -0.092060775}
+      rotation: {x: -0.027407223, y: -0.026005518, z: 0.027971858, w: 0.99889445}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: NPC_L_Finger02__LF02_
+      parentName: NPC_L_Finger01__LF01_
+      position: {x: 0.00008264588, y: -0.00014822547, z: -0.11957939}
+      rotation: {x: -0.19219314, y: 0.022435248, z: 0.0023068057, w: 0.98109794}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000001}
+    - name: NPC_L_Finger10__LF10_
+      parentName: NPC_L_Hand__LHnd_
+      position: {x: -0.089462385, y: -0.0010648937, z: -0.26968196}
+      rotation: {x: -0.042070694, y: 0.0034003237, z: -0.056884777, w: 0.9974882}
+      scale: {x: 0.9999998, y: 1, z: 0.99999994}
+    - name: NPC_L_Finger11__LF11_
+      parentName: NPC_L_Finger10__LF10_
+      position: {x: -0.00000028948352, y: 0.0000004110654, z: -0.09685324}
+      rotation: {x: -0.020383941, y: -0.00000047233976, z: -0.00000033526828, w: 0.9997922}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Finger12__LF12_
+      parentName: NPC_L_Finger11__LF11_
+      position: {x: -0.00000018731913, y: -0.000000018305641, z: -0.08734196}
+      rotation: {x: -0.12812307, y: 3.4686103e-15, z: 2.7958567e-14, w: 0.9917583}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Finger20__LF20_
+      parentName: NPC_L_Hand__LHnd_
+      position: {x: -0.027497811, y: 0.016459225, z: -0.2816936}
+      rotation: {x: -0.016868288, y: 0.0013833493, z: 0.023809781, w: 0.99957323}
+      scale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+    - name: NPC_L_Finger21__LF21_
+      parentName: NPC_L_Finger20__LF20_
+      position: {x: 0.00000006460649, y: -0.00000019556457, z: -0.116327934}
+      rotation: {x: -0.040174853, y: -0.0000010356301, z: 0.00000016322782, w: 0.9991927}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Finger22__LF22_
+      parentName: NPC_L_Finger21__LF21_
+      position: {x: 0.0000000653734, y: -0.00000019022328, z: -0.09805822}
+      rotation: {x: -0.10360758, y: -0.00000008695229, z: -0.000000009057623, w: 0.99461824}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Finger30__LF30_
+      parentName: NPC_L_Hand__LHnd_
+      position: {x: 0.028045893, y: 0.011631219, z: -0.27438602}
+      rotation: {x: -0.012918604, y: -0.022010524, z: -0.054201894, w: 0.9982039}
+      scale: {x: 0.99999994, y: 0.9999999, z: 0.9999998}
+    - name: NPC_L_Finger31__LF31_
+      parentName: NPC_L_Finger30__LF30_
+      position: {x: -0.00000001002923, y: 0.0000003038008, z: -0.10388955}
+      rotation: {x: -0.0395987, y: -0.0000005029138, z: -0.00000013492524, w: 0.99921566}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: NPC_L_Finger32__LF32_
+      parentName: NPC_L_Finger31__LF31_
+      position: {x: -0.00000008622888, y: -0.000000046140517, z: -0.0866173}
+      rotation: {x: -0.13942008, y: -0.0000000121885115, z: -0.00000008656895, w: 0.99023336}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Finger40__LF40_
+      parentName: NPC_L_Hand__LHnd_
+      position: {x: 0.082735896, y: -0.002194481, z: -0.26202637}
+      rotation: {x: 0.0016588573, y: -0.026616558, z: -0.12168131, w: 0.9922109}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: NPC_L_Finger41__LF41_
+      parentName: NPC_L_Finger40__LF40_
+      position: {x: 0.0000002703199, y: -0.00000006019865, z: -0.10179431}
+      rotation: {x: -0.038952492, y: -0.0000017918634, z: 0.0000002810555, w: 0.9992411}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_L_Finger42__LF42_
+      parentName: NPC_L_Finger41__LF41_
+      position: {x: -0.0000002877049, y: 0.0000002603019, z: -0.070716396}
+      rotation: {x: -0.21967018, y: -0.00000010449162, z: -0.000000104491555, w: 0.9755742}
+      scale: {x: 1, y: 1, z: 1}
+    - name: SHIELD
+      parentName: NPC_L_Hand__LHnd_
+      position: {x: 0.000000043900943, y: -0.06925772, z: -0.26405582}
+      rotation: {x: -0.50000006, y: 0.49999997, z: 0.4999999, w: 0.5000001}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: NPC_L_UpperarmTwist1__LUt1_
+      parentName: NPC_L_UpperArm__LUar_
+      position: {x: -0.00000038099998, y: 0.000000025399997, z: 0.00000017779999}
+      rotation: {x: 0.723687, y: 0.026947169, z: -0.6875658, w: 0.05295484}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: NPC_L_UpperarmTwist2__LUt2_
+      parentName: NPC_L_UpperarmTwist1__LUt1_
+      position: {x: 0.17882438, y: -2.7000624e-15, z: 0.00000038099998}
+      rotation: {x: 0.028263418, y: -0.0127772605, z: -0.009198572, w: 0.9994765}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: NPC_Neck__Neck_
+      parentName: NPC_Spine2__Spn2_
+      position: {x: 7.105427e-17, y: -0.06141339, z: -0.5648452}
+      rotation: {x: -0.009040619, y: 0.0070874826, z: 0.17459653, w: 0.984573}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: NPC_Head__Head_
+      parentName: NPC_Neck__Neck_
+      position: {x: 0.000000030923168, y: 0.00000001723887, z: -0.25394768}
+      rotation: {x: -0.46012005, y: 0.10224896, z: 0.041452274, w: 0.8809747}
+      scale: {x: 1, y: 0.99999994, z: 0.9999998}
+    - name: NPC_Head__Brow_
+      parentName: NPC_Head__Head_
+      position: {x: -0.0013383778, y: 0.13590905, z: -0.11722352}
+      rotation: {x: 0.6946583, y: 3.8139176e-18, z: 1.1400415e-18, w: 0.7193399}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Head__Jaw_
+      parentName: NPC_Head__Head_
+      position: {x: -0.00061988534, y: 0.0632112, z: -0.0028201852}
+      rotation: {x: 0.00000015099583, y: -2.8848404e-14, z: 0.0000001509958, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Head__Beard_
+      parentName: NPC_Head__Jaw_
+      position: {x: -0.001761021, y: 0.18078654, z: 0.1602336}
+      rotation: {x: 0.9965176, y: 0.009770391, z: -0.000049073507, w: 0.08280826}
+      scale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+    - name: NPC_Head__ponytail0_
+      parentName: NPC_Head__Head_
+      position: {x: 0.0010968953, y: -0.11192865, z: -0.010098028}
+      rotation: {x: 0.9807853, y: 2.0821228e-18, z: 1.5756374e-18, w: -0.1950904}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Head__ponytail1_
+      parentName: NPC_Head__ponytail0_
+      position: {x: 0.000000003512408, y: 0.00000028026014, z: -0.1251707}
+      rotation: {x: 5.551115e-17, y: 4.3368087e-18, z: 1.7347235e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Head__ponytail2_
+      parentName: NPC_Head__ponytail1_
+      position: {x: 0.0000000035124343, y: -0.00000017693982, z: -0.12517095}
+      rotation: {x: 5.551115e-17, y: 4.3368087e-18, z: 1.7347235e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_Head__ponytail3_
+      parentName: NPC_Head__ponytail2_
+      position: {x: 0.0000000035124377, y: 0.00000007706017, z: -0.12517145}
+      rotation: {x: 5.551115e-17, y: 4.3368087e-18, z: 1.7347235e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Clavicle__RClv_
+      parentName: NPC_Spine2__Spn2_
+      position: {x: 0.09668408, y: -0.070687175, z: -0.5213248}
+      rotation: {x: 0.1129597, y: -0.75992745, z: -0.086706765, w: 0.634218}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1}
+    - name: NPC_R_UpperArm__RUar_
+      parentName: NPC_R_Clavicle__RClv_
+      position: {x: -0.000000005968917, y: -0.00000001736552, z: -0.28827727}
+      rotation: {x: 0.01157991, y: 0.022096325, z: 0.50790656, w: 0.8610509}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: NPC_R_Forearm__RLar_
+      parentName: NPC_R_UpperArm__RUar_
+      position: {x: 0.000000078020946, y: -0.00000004108103, z: -0.64958215}
+      rotation: {x: 0.031688575, y: 0.019351393, z: 0.008637969, w: 0.9992732}
+      scale: {x: 1, y: 0.9999999, z: 1.0000001}
+    - name: NPC_R_ForearmTwist1__RLt1_
+      parentName: NPC_R_Forearm__RLar_
+      position: {x: 0.000000075779674, y: -0.000000034168057, z: -0.25697687}
+      rotation: {x: -0.12193882, y: 0.6965133, z: 0.121938765, w: 0.69651353}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: NPC_R_ForearmTwist2__RLt2_
+      parentName: NPC_R_Forearm__RLar_
+      position: {x: 0.000000034745007, y: -0.000000015666066, z: -0.11782399}
+      rotation: {x: -0.04387163, y: 0.7057444, z: 0.04386902, w: 0.70574474}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Hand__RHnd_
+      parentName: NPC_R_Forearm__RLar_
+      position: {x: 0.00000016739735, y: 7.2274686e-10, z: -0.56766206}
+      rotation: {x: -0.071149625, y: -0.20582928, z: 0.7906469, w: 0.5722321}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1.0000001}
+    - name: NPC_R_Finger00__RF00_
+      parentName: NPC_R_Hand__RHnd_
+      position: {x: 0.05103722, y: -0.0485925, z: -0.108858556}
+      rotation: {x: -0.11536575, y: 0.37237903, z: 0.8054133, w: -0.44646838}
+      scale: {x: 0.9999999, y: 1, z: 1}
+    - name: NPC_R_Finger01__RF01_
+      parentName: NPC_R_Finger00__RF00_
+      position: {x: 0.00000019107998, y: -0.00000030698297, z: -0.092060775}
+      rotation: {x: -0.030575968, y: 0.019347863, z: -0.025351532, w: 0.99902356}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: NPC_R_Finger02__RF02_
+      parentName: NPC_R_Finger01__RF01_
+      position: {x: -0.000082699225, y: -0.00014810525, z: -0.11957939}
+      rotation: {x: -0.59567875, y: -0.21360327, z: 0.021051222, w: 0.77401376}
+      scale: {x: 0.9999999, y: 1.0000002, z: 1.0000001}
+    - name: NPC_R_Finger10__RF10_
+      parentName: NPC_R_Hand__RHnd_
+      position: {x: 0.089462325, y: -0.0010646743, z: -0.26968196}
+      rotation: {x: -0.03776317, y: -0.04774942, z: 0.08094039, w: 0.9948581}
+      scale: {x: 1, y: 1, z: 1.0000002}
+    - name: NPC_R_Finger11__RF11_
+      parentName: NPC_R_Finger10__RF10_
+      position: {x: 0.0000001623225, y: 0.00000019690161, z: -0.096853495}
+      rotation: {x: -0.005750988, y: 0.0006098036, z: -0.09378298, w: 0.9955759}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Finger12__RF12_
+      parentName: NPC_R_Finger11__RF11_
+      position: {x: 0.00000018969872, y: -0.00000008203681, z: -0.08734196}
+      rotation: {x: -0.84901303, y: 0.019969052, z: -0.032168865, w: 0.52701354}
+      scale: {x: 1, y: 1.0000001, z: 0.99999994}
+    - name: NPC_R_Finger20__RF20_
+      parentName: NPC_R_Hand__RHnd_
+      position: {x: 0.027498262, y: 0.016459418, z: -0.2816936}
+      rotation: {x: -0.029457955, y: -0.043007843, z: 0.0012796138, w: 0.9986395}
+      scale: {x: 1, y: 0.9999999, z: 1.0000002}
+    - name: NPC_R_Finger21__RF21_
+      parentName: NPC_R_Finger20__RF20_
+      position: {x: -0.0000000881863, y: -0.00000015585458, z: -0.116327934}
+      rotation: {x: -0.0047681644, y: -0.0000018142149, z: -0.00000081234543, w: 0.9999887}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Finger22__RF22_
+      parentName: NPC_R_Finger21__RF21_
+      position: {x: -0.00000006942541, y: -0.0000003860673, z: -0.09805847}
+      rotation: {x: -0.68392646, y: 0.00000006124608, z: 0.000000028612925, w: 0.72955096}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Finger30__RF30_
+      parentName: NPC_R_Hand__RHnd_
+      position: {x: -0.028045947, y: 0.011631438, z: -0.27438602}
+      rotation: {x: -0.03679588, y: -0.044372823, z: 0.099513866, w: 0.99336505}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000002}
+    - name: NPC_R_Finger31__RF31_
+      parentName: NPC_R_Finger30__RF30_
+      position: {x: -0.000000012203637, y: -0.000000052278104, z: -0.10388955}
+      rotation: {x: -0.014089334, y: -0.0000003539023, z: 0.000000351574, w: 0.99990076}
+      scale: {x: 1, y: 1.0000001, z: 0.99999994}
+    - name: NPC_R_Finger32__RF32_
+      parentName: NPC_R_Finger31__RF31_
+      position: {x: -0.0000000017947175, y: -0.0000000016151951, z: -0.0866173}
+      rotation: {x: -0.7562147, y: 0.000000056982454, z: 0.00000003268974, w: 0.6543236}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Finger40__RF40_
+      parentName: NPC_R_Hand__RHnd_
+      position: {x: -0.0827357, y: -0.0021942623, z: -0.26202637}
+      rotation: {x: -0.044936653, y: -0.042700436, z: 0.1668577, w: 0.9840305}
+      scale: {x: 1, y: 0.99999994, z: 1.0000001}
+    - name: NPC_R_Finger41__RF41_
+      parentName: NPC_R_Finger40__RF40_
+      position: {x: -0.00000039450885, y: -0.0000003602722, z: -0.10179405}
+      rotation: {x: -0.0033945716, y: -0.00000022724255, z: -0.000005383972, w: 0.9999943}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_Finger42__RF42_
+      parentName: NPC_R_Finger41__RF41_
+      position: {x: -0.00000017871463, y: -1.3962818e-10, z: -0.07071665}
+      rotation: {x: -0.5398809, y: 0.00000009923124, z: 0.000000038069782, w: 0.84174144}
+      scale: {x: 1, y: 0.99999994, z: 1.0000001}
+    - name: WEAPON
+      parentName: NPC_R_Hand__RHnd_
+      position: {x: 0.0000001417851, y: -0.06925719, z: -0.26405331}
+      rotation: {x: -0.50000006, y: -0.5, z: -0.49999994, w: 0.5000001}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: DraugrGreatSword_0
+      parentName: WEAPON
+      position: {x: -2.1529445e-14, y: -2.1316282e-14, z: -0.000000114440915}
+      rotation: {x: 1.9428908e-16, y: -2.7755569e-17, z: 2.7755569e-17, w: 1}
+      scale: {x: 1.0000002, y: 0.99999976, z: 0.99999964}
+    - name: DraugrGreatSword_0_PIVOT
+      parentName: DraugrGreatSword_0
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: -2.7755576e-17, y: -7.70372e-34, z: 2.7755576e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NPC_R_UpperarmTwist1__RUt1_
+      parentName: NPC_R_UpperArm__RUar_
+      position: {x: -0.00000038099995, y: -1.1226575e-14, z: -0.00000017779999}
+      rotation: {x: -0.070843644, y: 0.7035488, z: 0.0708436, w: 0.7035492}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: NPC_R_UpperarmTwist2__RUt2_
+      parentName: NPC_R_UpperarmTwist1__RUt1_
+      position: {x: 0.17882387, y: -0.000000025399999, z: -3.126388e-15}
+      rotation: {x: 0.053096004, y: -0.00000032466514, z: 0.00000016761933, w: 0.99858946}
+      scale: {x: 1, y: 1, z: 1}
+    - name: QUIVER
+      parentName: NPC_Spine2__Spn2_
+      position: {x: -0.19285305, y: -0.18080735, z: 0.44579792}
+      rotation: {x: -0.13897127, y: 0.76293445, z: 0.6108417, w: 0.15965723}
+      scale: {x: 0.99999994, y: 0.9999999, z: 0.9999999}
+    - name: WeaponBack
+      parentName: NPC_Spine2__Spn2_
+      position: {x: -0.09445294, y: -0.23494567, z: -0.14954886}
+      rotation: {x: 0.5285945, y: 0.18368386, z: -0.19910078, w: 0.8044918}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: WeaponBow
+      parentName: NPC_Spine2__Spn2_
+      position: {x: -0.025254609, y: -0.42135042, z: 0.11338966}
+      rotation: {x: -0.7757894, y: -0.15066594, z: -0.16322966, w: 0.5905987}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CINEMA_4D_Editor
+      parentName: Skeleton_Swordman(Clone)
+      position: {x: 2.322302, y: 3.8398962, z: 6.210496}
+      rotation: {x: -0.101204135, y: 0.80110884, z: -0.0739345, w: 0.5852487}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Null
+      parentName: Skeleton_Swordman(Clone)
+      position: {x: 0, y: 0, z: -0.15439972}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jaw
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftArm
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftClavicle
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftLeg
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftShoulder
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Pelvis
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightArm
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightClavicle
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightLeg
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightShoulder
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Skull
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Torso
+      parentName: Null
+      position: {x: 0, y: -0.000000009536743, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
