@@ -41,24 +41,29 @@ namespace StarterAssets
 
         private void Die()
         {
+            if (_isDead) return;
             _isDead = true;
+
             OnDeath?.Invoke();
             Debug.Log($"{gameObject.name} è stato sconfitto!");
-            
-            // Spegne tutti i collider immediatamente
-            Collider[] allColliders = GetComponentsInChildren<Collider>();
-            foreach (Collider col in allColliders)
+
+            // 1) Boss Amber
+            BossAmberDragonkinAI amberBoss = GetComponent<BossAmberDragonkinAI>();
+            if (amberBoss != null)
             {
-                col.enabled = false;
+                amberBoss.Die();
+                return;
             }
 
-            // --- FIX RADICALE ---
-            // Rimuove lo script della salute dal nemico all'istante.
-            // In questo modo, qualsiasi trigger successivo in questo frame vedrà "enemyHealth == null"
-            Destroy(this); 
-            // --------------------
+            // 2) Boss Skeleton
+            BossSkeletonAI skeletonBoss = GetComponent<BossSkeletonAI>();
+            if (skeletonBoss != null)
+            {
+                skeletonBoss.Die();
+                return;
+            }
 
-            // Il GameObject principale viene rimosso dopo i classici 2 secondi
+            // 3) Nemici standard
             Destroy(gameObject, 2f);
         }
     }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b2e0162b8a62c699193cc3aef427a446
+guid: bc108dcdd913214df9c7070f60a0c32b
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,13 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_Mon_BlackDragon31a
-    second: {fileID: 2100000, guid: f660f83b3c538d08c8da70c044997df8, type: 2}
+      name: Mon_Infinian_001_A_MI
+    second: {fileID: 2100000, guid: 6e6c5121e3c285ce0a3bd2a6762bc4b4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_Mon_BlackDragon31b
-    second: {fileID: 2100000, guid: c18cb8d60d2e1b0289141794eec4d1f9, type: 2}
+      name: Mon_Infinian_001_B_MI
+    second: {fileID: 2100000, guid: fd9c40d16dc774576b211ca794666e88, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -99,7 +99,7 @@ ModelImporter:
     legStretch: 0.05
     feetSpacing: 0
     globalScale: 1
-    rootMotionBoneName: 
+    rootMotionBoneName: ROOT
     hasTranslationDoF: 0
     hasExtraRoot: 0
     skeletonHasParents: 1
@@ -107,7 +107,7 @@ ModelImporter:
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
