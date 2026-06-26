@@ -17,10 +17,17 @@ public class CollectibleMenuUI : MonoBehaviour
     [SerializeField] private Image selectedImage;
     [SerializeField] private TMP_Text selectedDescription;
 
+    [SerializeField] private StarterAssets.StarterAssetsInputs starterAssetsInputs;
+
+    private bool isOpen;
+    public bool IsOpen => isOpen;
+
     private void Start()
     {
         if (menuRoot != null)
             menuRoot.SetActive(false);
+
+        isOpen = false;
     }
 
     private void Update()
@@ -29,32 +36,50 @@ public class CollectibleMenuUI : MonoBehaviour
         {
             ToggleMenu();
         }
-
-        if (menuRoot != null && menuRoot.activeSelf &&
-            Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            CloseMenu();
-        }
     }
+
+    private void SetLookInputEnabled(bool enabled)
+{
+    if (starterAssetsInputs == null)
+        return;
+
+    starterAssetsInputs.look = Vector2.zero;
+    starterAssetsInputs.cursorInputForLook = enabled;
+}
 
     public void ToggleMenu()
     {
         if (menuRoot == null)
             return;
 
-        bool newState = !menuRoot.activeSelf;
-        menuRoot.SetActive(newState);
-
-        if (newState)
-            RefreshList();
+        if (isOpen)
+            CloseMenu();
+        else
+            OpenMenu();
     }
 
-    public void CloseMenu()
-    {
-        if (menuRoot != null)
-            menuRoot.SetActive(false);
-    }
+public void OpenMenu()
+{
+    isOpen = true;
+    menuRoot.SetActive(true);
+    RefreshList();
 
+    Time.timeScale = 0f;
+    Cursor.lockState = CursorLockMode.None;
+    Cursor.visible = true;
+    SetLookInputEnabled(false);
+}
+
+public void CloseMenu()
+{
+    isOpen = false;
+    menuRoot.SetActive(false);
+
+    Time.timeScale = 1f;
+    Cursor.lockState = CursorLockMode.Locked;
+    Cursor.visible = false;
+    SetLookInputEnabled(true);
+}
     public void RefreshList()
     {
         ClearContent();
