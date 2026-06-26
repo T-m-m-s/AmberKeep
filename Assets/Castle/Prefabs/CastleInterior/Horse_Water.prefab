@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8205178079575695211}
   - component: {fileID: 4374611496585314383}
   - component: {fileID: 5451138071519562977}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Horse_Water
   m_TagString: Untagged
   m_Icon: {fileID: 0}
