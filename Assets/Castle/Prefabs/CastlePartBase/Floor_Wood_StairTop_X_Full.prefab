@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7421261545645589894}
   m_Layer: 3
   m_Name: Floor_Wood_StairTop_X_Full
-  m_TagString: Untagged
+  m_TagString: SurfaceWood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

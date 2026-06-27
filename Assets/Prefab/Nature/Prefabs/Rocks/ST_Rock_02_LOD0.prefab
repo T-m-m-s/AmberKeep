@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 441f6eae3e1f7ed489f163ee358f0c76, type: 3}
+      propertyPath: m_TagString
+      value: SurfaceStone
+      objectReference: {fileID: 0}
     - target: {fileID: 1057396993336124860, guid: 441f6eae3e1f7ed489f163ee358f0c76, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8771007181200128804}
   m_Layer: 3
   m_Name: dirt_2x2
-  m_TagString: Untagged
+  m_TagString: SurfaceStone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
