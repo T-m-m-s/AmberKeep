@@ -38,63 +38,51 @@ public class PauseMenuUI : MonoBehaviour
     }
 
     private void SetLookInputEnabled(bool enabled)
-{
-    if (starterAssetsInputs == null)
+    {
+      if (starterAssetsInputs == null)
         return;
 
-    starterAssetsInputs.look = Vector2.zero;
-    starterAssetsInputs.cursorInputForLook = enabled;
-}
+      starterAssetsInputs.look = Vector2.zero;
+      starterAssetsInputs.cursorInputForLook = enabled;
+    }
 
-public void OpenPauseMenu()
-{
-    isPaused = true;
+    public void OpenPauseMenu()
+    {
+      isPaused = true;
 
-    if (pauseRoot != null)
+      if (pauseRoot != null)
         pauseRoot.SetActive(true);
 
-    Time.timeScale = 0f;
-    Cursor.lockState = CursorLockMode.None;
-    Cursor.visible = true;
-    SetLookInputEnabled(false);
-}
+      Time.timeScale = 0f;
+      Cursor.lockState = CursorLockMode.None;
+      Cursor.visible = true;
+      SetLookInputEnabled(false);
+    }
 
-public void ResumeGame()
-{
-    isPaused = false;
+    public void ResumeGame()
+    {
+      isPaused = false;
 
-    if (pauseRoot != null)
+      if (pauseRoot != null)
         pauseRoot.SetActive(false);
 
-    Time.timeScale = 1f;
-    Cursor.lockState = CursorLockMode.Locked;
-    Cursor.visible = false;
-    SetLookInputEnabled(true);
-}
+      Time.timeScale = 1f;
+      Cursor.lockState = CursorLockMode.Locked;
+      Cursor.visible = false;
+      SetLookInputEnabled(true);
+    }
     public void SaveAndExit()
     {
-        SaveGame();
+      SaveGame();
 
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+      Time.timeScale = 1f;
+      SceneManager.LoadScene(mainMenuSceneName);
     }
 
     private void SaveGame()
     {
-        PlayerPrefs.SetInt("HasSave", 1);
-        PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
-
-        if (CheckpointManager.Instance != null)
-        {
-            Vector3 pos = CheckpointManager.Instance.GetRespawnPosition();
-            Quaternion rot = CheckpointManager.Instance.GetRespawnRotation();
-
-            PlayerPrefs.SetFloat("SavePosX", pos.x);
-            PlayerPrefs.SetFloat("SavePosY", pos.y);
-            PlayerPrefs.SetFloat("SavePosZ", pos.z);
-            PlayerPrefs.SetFloat("SaveRotY", rot.eulerAngles.y);
-        }
-
-        PlayerPrefs.Save();
+      SaveSystem.SaveGame();
     }
 }
+
+

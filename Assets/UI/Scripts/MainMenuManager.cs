@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -6,6 +7,9 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject menuBox;
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private GameObject loadGamePanel;
+
+    [Header("Scenes")]
+    [SerializeField] private string firstGameplaySceneName = "Tutorial";
 
     private void Start()
     {
@@ -28,19 +32,21 @@ public class MainMenuManager : MonoBehaviour
 
     public void OpenLoadGame()
     {
-        menuBox.SetActive(false);
-        optionsPanel.SetActive(false);
-        loadGamePanel.SetActive(true);
+        if (!SaveSystem.HasSave())
+            return;
+
+        SaveSystem.RequestLoad();
+        SceneManager.LoadScene(SaveSystem.GetSavedScene());
     }
 
     public void NewGame()
     {
-        Debug.Log("New Game premuto");
+        SaveSystem.ClearSave();
+        SceneManager.LoadScene(firstGameplaySceneName);
     }
 
     public void QuitGame()
     {
-        Debug.Log("Quit premuto");
         Application.Quit();
     }
 }

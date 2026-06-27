@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class CollectiblesInventory : MonoBehaviour
@@ -7,6 +8,7 @@ public class CollectiblesInventory : MonoBehaviour
     public static CollectiblesInventory Instance { get; private set; }
 
     [SerializeField] private List<CollectibleData> collectedItems = new();
+    [SerializeField] private List<CollectibleData> allCollectibles = new();
 
     private HashSet<string> collectedIds = new();
 
@@ -50,5 +52,31 @@ public class CollectiblesInventory : MonoBehaviour
     public bool HasCollectible(string id)
     {
         return collectedIds.Contains(id);
+    }
+
+    public List<string> GetCollectedIds()
+    {
+        return collectedItems
+            .Where(x => x != null && !string.IsNullOrEmpty(x.id))
+            .Select(x => x.id)
+            .ToList();
+    }
+
+    public void ClearAll()
+    {
+        collectedItems.Clear();
+        collectedIds.Clear();
+    }
+
+    public void LoadFromIds(IEnumerable<string> ids)
+    {
+        ClearAll();
+
+        foreach (string id in ids)
+        {
+            CollectibleData data = allCollectibles.Find(x => x != null && x.id == id);
+            if (data != null)
+                AddCollectible(data);
+        }
     }
 }
