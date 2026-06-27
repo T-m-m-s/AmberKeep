@@ -36,8 +36,24 @@ public class LevelLeverManager : MonoBehaviour
     {
         activatedCount++;
 
+        TopRightPopupUI.Instance?.Show(
+            "Lever Activated",
+            $"Levers: {activatedCount}/{levers.Count}",
+            null,
+            5f
+        );
+
         if (activatedCount >= levers.Count)
+        {
             bossDoor.UnlockAndOpen();
+
+            TopRightPopupUI.Instance?.Show(
+                "Boss Door Unlocked",
+                "All levers activated",
+                null,
+                5f
+            );
+        }
     }
 
     public int ActivatedCount => activatedCount;

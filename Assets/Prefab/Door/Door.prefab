@@ -503,6 +503,7 @@ MonoBehaviour:
   openDuration: 1
   openDirection: 1
   allowedSide: 1
+  interactMessage: '[E] Open'
 --- !u!1 &1820521681039702722
 GameObject:
   m_ObjectHideFlags: 0

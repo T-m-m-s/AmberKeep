@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Models/Boss_infinian/animator/Boss_infinia_controller.controller.meta
 guid: 1986ac5fac835f03b8cf44aff5cfbbfb
+========
+guid: bb4d0e29f2d703387b8cbea368bb02ae
+>>>>>>>> origin/main:Assets/UI/Prefabs/collectibleAura.mat.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 9100000

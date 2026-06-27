@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6582645920557091765}
   - component: {fileID: 5094655585821699402}
-  - component: {fileID: 1024535370303678957}
+  - component: {fileID: 3724219366626847875}
   m_Layer: 0
   m_Name: Regular_Door
   m_TagString: Untagged
@@ -53,9 +53,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 3, z: 2}
-  m_Center: {x: 0.71964943, y: 1.6442723, z: -0.11610687}
---- !u!114 &1024535370303678957
+  m_Size: {x: 2, y: 3, z: 2.8943787}
+  m_Center: {x: 0.71964943, y: 1.6442723, z: -0.10517883}
+--- !u!114 &3724219366626847875
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70,8 +70,9 @@ MonoBehaviour:
   hinge: {fileID: 1901411571394004349}
   openAngle: 100
   openDuration: 1
-  openDirection: 1
+  openDirection: -1
   playerTag: Player
+  interactMessage: '[E] Open'
 --- !u!1 &4296803615282916730
 GameObject:
   m_ObjectHideFlags: 0

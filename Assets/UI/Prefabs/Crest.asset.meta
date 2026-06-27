@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Models/Boss_amber_dragonkin/Boss_amber_dragonkin.prefab.meta
+guid: 55349b315196f401e8753db3cea8f751
+PrefabImporter:
+  externalObjects: {}
+========
+guid: 54710d8ac99179304a6a6aac906fe1ee
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+>>>>>>>> origin/main:Assets/UI/Prefabs/Crest.asset.meta
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

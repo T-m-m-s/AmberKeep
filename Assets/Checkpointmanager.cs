@@ -45,6 +45,7 @@ public class CheckpointManager : MonoBehaviour
         return Vector3.zero;
     }
 
+
     public Quaternion GetRespawnRotation()
     {
         if (currentCheckpoint != null)
@@ -55,4 +56,22 @@ public class CheckpointManager : MonoBehaviour
 
         return Quaternion.identity;
     }
+
+    public void RespawnPlayer(PlayerStats player)
+{
+    if (player == null)
+        return;
+
+    CharacterController controller = player.GetComponent<CharacterController>();
+    if (controller != null)
+        controller.enabled = false;
+
+    player.transform.SetPositionAndRotation(GetRespawnPosition(), GetRespawnRotation());
+    player.RestoreFull();
+
+    if (controller != null)
+        controller.enabled = true;
+
+    EnemyRespawnManager.Instance?.RespawnAllEnemies();
+}
 }
