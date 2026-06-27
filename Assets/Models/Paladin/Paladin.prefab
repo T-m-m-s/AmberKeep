@@ -178,8 +178,8 @@ MonoBehaviour:
   rotationSmoothSpeed: 8
   chaseDelay: 1
   attack2Probability: 30
-  minTimeBetweenAttacks: 1.5
-  maxTimeBetweenAttacks: 3
+  minTimeBetweenAttacks: 2
+  maxTimeBetweenAttacks: 3.5
 --- !u!114 &5525487836334442896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,8 +205,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f35e27ef3e73e805bcbb9b18e0fd646, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 100
-  currentHealth: 100
+  maxHealth: 150
+  currentHealth: 150
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []

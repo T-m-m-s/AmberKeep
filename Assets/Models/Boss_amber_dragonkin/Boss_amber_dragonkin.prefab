@@ -1556,9 +1556,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  meleeRange: 4.5
+  meleeRange: 4
   projectileRange: 12
-  timeBetweenAttacks: 2.5
+  timeBetweenAttacks: 3
   leftWingColliders:
   - {fileID: 7078481084729175552}
   - {fileID: 4646684852463497296}
@@ -1583,7 +1583,7 @@ MonoBehaviour:
   shootSpawnPoint: {fileID: 34177493437061543}
   slamImpactPoint: {fileID: 1771437123650685404}
   slamRadius: 2.5
-  slamDamage: 40
+  slamDamage: 60
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -1599,8 +1599,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f35e27ef3e73e805bcbb9b18e0fd646, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 100
-  currentHealth: 20
+  maxHealth: 400
+  currentHealth: 400
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
