@@ -211,7 +211,24 @@ public class BossSkeletonAI : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
+        
+        // 1. Ferma AI e Animator
         agent.isStopped = true;
-        anim.SetTrigger("Death");
+        agent.enabled = false; 
+        anim.SetTrigger("Death"); // Parte l'animazione
+        
+        // 2. Disabilita TUTTI i collider del boss (non solo quello principale)
+        // Questo impedisce che il corpo morto blocchi il cammino del giocatore
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            col.enabled = false;
+        }
+
+        // 3. Disabilita lo script per evitare che Update() continui a girare inutilmente
+        this.enabled = false; 
+        
+        // 4. Distruggi dopo 5 secondi
+        Destroy(gameObject, 5f); 
     }
 }
