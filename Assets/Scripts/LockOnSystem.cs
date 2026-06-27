@@ -73,15 +73,15 @@ public class LockOnSystem : MonoBehaviour
         ResetLookAtToDefaultImmediate();
     }
 
-    void Update()
+   void Update()
     {
         // FAILSAFE: Se l'icona è accesa (quindi eravamo in lock), ma il bersaglio è null (distrutto)
         if (lockOnIcon != null && lockOnIcon.gameObject.activeSelf) 
         {
             if (currentTarget == null || !currentTarget.gameObject.activeInHierarchy)
             {
-                DisableLockOn(); // Richiama il TUO metodo perfetto per sganciarsi
-                return; // Esce dall'update per questo frame
+                DisableLockOn(); 
+                return; 
             }
         }
         
@@ -93,8 +93,14 @@ public class LockOnSystem : MonoBehaviour
 
         if (currentTarget != null)
         {
+            // --- FIX: Controlliamo se il nemico è morto tramite lo script EnemyHealth ---
+            EnemyHealth targetHealth = currentTarget.GetComponent<EnemyHealth>();
+            bool isTargetDead = targetHealth != null && targetHealth.IsDead;
+
+            // Ora la telecamera si sgancia se: è disattivo, o è troppo lontano, OPPURE E' MORTO
             if (!currentTarget.gameObject.activeInHierarchy ||
-                Vector3.Distance(transform.position, currentTarget.position) > lockOnRadius)
+                Vector3.Distance(transform.position, currentTarget.position) > lockOnRadius ||
+                isTargetDead) 
             {
                 DisableLockOn();
             }

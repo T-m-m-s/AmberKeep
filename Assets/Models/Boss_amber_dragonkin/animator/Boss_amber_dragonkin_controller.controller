@@ -93,7 +93,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7303464030358008578, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+  m_Motion: {fileID: 1274149592869264665, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -148,7 +148,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 44262894500181647, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+  m_Motion: {fileID: 3939831194439590640, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -160,7 +160,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Boss_infinian
+  m_Name: Boss_amber_dragonkin_controller
   serializedVersion: 5
   m_AnimatorParameters:
   - m_Name: Speed
@@ -293,7 +293,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 44262894500181647, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+  m_Motion: {fileID: -1994431636184070015, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -341,7 +341,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 126996710823871445, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+  m_Motion: {fileID: -2605601174829499480, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -421,7 +421,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -677930928885565966, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+  m_Motion: {fileID: -4312242611484293768, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -436,7 +436,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: -7609021406498763453, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+    m_Motion: {fileID: -837023842399498953, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -444,7 +444,7 @@ BlendTree:
     m_DirectBlendParameter: Speed
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 2558263181795759200, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+    m_Motion: {fileID: 5638123640481172081, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
     m_Threshold: 0.5
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -452,7 +452,7 @@ BlendTree:
     m_DirectBlendParameter: Speed
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 1858585367650067719, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+    m_Motion: {fileID: 1890944907413886247, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
     m_Threshold: 1
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -487,7 +487,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 1253329251399839224, guid: bc108dcdd913214df9c7070f60a0c32b, type: 3}
+  m_Motion: {fileID: -131709566434170852, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

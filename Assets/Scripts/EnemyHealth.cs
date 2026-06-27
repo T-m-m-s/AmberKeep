@@ -44,27 +44,55 @@ namespace StarterAssets
             if (_isDead) return;
             _isDead = true;
 
+            // 1. Notifica al gioco (e alla UI) che l'entità è morta
             OnDeath?.Invoke();
             Debug.Log($"{gameObject.name} è stato sconfitto!");
 
-            // 1) Boss Amber
+            // 2. Controllo Boss: Amber Dragonkin
             BossAmberDragonkinAI amberBoss = GetComponent<BossAmberDragonkinAI>();
             if (amberBoss != null)
             {
                 amberBoss.Die();
-                return;
+                return; // Esce dal metodo, la morte è gestita dallo script del boss
             }
 
-            // 2) Boss Skeleton
+            // 3. Controllo Boss: Skeleton
             BossSkeletonAI skeletonBoss = GetComponent<BossSkeletonAI>();
             if (skeletonBoss != null)
             {
                 skeletonBoss.Die();
-                return;
+                return; // Esce dal metodo, la morte è gestita dallo script del boss
             }
 
-            // 3) Nemici standard
-            Destroy(gameObject, 2f);
+            // ---------------------------------------------------------
+            // --- LOGICA NEMICI STANDARD (Eseguita solo se NON è un boss) ---
+            // ---------------------------------------------------------
+
+            // 4. Disabilita immediatamente tutte le collisioni per non fare danni da morto
+            Collider[] allColliders = GetComponentsInChildren<Collider>();
+            foreach (Collider col in allColliders)
+            {
+                col.enabled = false;
+            }
+
+            // 5. Ferma il NavMeshAgent per inchiodarlo sul posto
+            UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+            if (agent != null)
+            {
+                agent.isStopped = true;
+                agent.enabled = false;
+            }
+
+            // 6. Disabilita la logica dell'IA (così non prova più ad attaccare o inseguire)
+            EnemyAI ai = GetComponent<EnemyAI>();
+            if (ai != null) ai.enabled = false;
+
+            // 7. Fai partire l'animazione
+            Animator anim = GetComponent<Animator>();
+            if (anim != null) anim.SetTrigger("Death");
+
+            // 8. Distruzione ritardata (dai tempo all'animazione di finire, es. 4 secondi)
+            Destroy(gameObject, 4f);
         }
     }
 }
