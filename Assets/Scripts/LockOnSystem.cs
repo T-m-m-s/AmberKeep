@@ -27,7 +27,7 @@ public class LockOnSystem : MonoBehaviour
     public float minLookHeightFromPlayer = 1.35f;
 
     [Header("LookAt Smoothing")]
-    public float lookAtSmoothTime = 0.06f;   // 0.04 - 0.1
+    public float lookAtSmoothTime = 0.06f;   
     public float maxLookAtSpeed = 100f;
     private Vector3 lookAtVelocity;
 
@@ -69,11 +69,33 @@ public class LockOnSystem : MonoBehaviour
         if (lockOnIcon != null)
             lockOnIcon.gameObject.SetActive(false);
 
-        SetLockCamera(false);
-        ResetLookAtToDefaultImmediate();
+        ForceReset(); // Assicuriamoci che tutto sia resettato al via
     }
 
-   void Update()
+    // ==========================================
+    // FIX RESPAWN: Eventi di accensione/spegnimento
+    // ==========================================
+    void OnEnable()
+    {
+        ForceReset();
+    }
+
+    void OnDisable()
+    {
+        ForceReset();
+    }
+
+    /// <summary>
+    /// Forza lo sgancio totale, utile da chiamare via script al respawn o morte
+    /// </summary>
+    public void ForceReset()
+    {
+        DisableLockOn();
+        ResetLookAtToDefaultImmediate();
+    }
+    // ==========================================
+
+    void Update()
     {
         // FAILSAFE: Se l'icona è accesa (quindi eravamo in lock), ma il bersaglio è null (distrutto)
         if (lockOnIcon != null && lockOnIcon.gameObject.activeSelf) 
@@ -93,11 +115,9 @@ public class LockOnSystem : MonoBehaviour
 
         if (currentTarget != null)
         {
-            // --- FIX: Controlliamo se il nemico è morto tramite lo script EnemyHealth ---
             EnemyHealth targetHealth = currentTarget.GetComponent<EnemyHealth>();
             bool isTargetDead = targetHealth != null && targetHealth.IsDead;
 
-            // Ora la telecamera si sgancia se: è disattivo, o è troppo lontano, OPPURE E' MORTO
             if (!currentTarget.gameObject.activeInHierarchy ||
                 Vector3.Distance(transform.position, currentTarget.position) > lockOnRadius ||
                 isTargetDead) 
@@ -110,9 +130,9 @@ public class LockOnSystem : MonoBehaviour
             }
         }
 
-        // Aggiorna SEMPRE il look target qui (non in LateUpdate)
         UpdateCameraLookAtTarget();
     }
+
     void UpdateCameraLookAtTarget()
     {
         if (cameraLookAtTarget == null) return;
@@ -143,6 +163,8 @@ public class LockOnSystem : MonoBehaviour
         Transform closestEnemy = null;
         float closestDistance = Mathf.Infinity;
 
+        if (mainCamera == null) mainCamera = Camera.main; // Prevenzione errori
+
         foreach (Collider hit in hits)
         {
             Transform enemy = hit.transform;
@@ -171,7 +193,12 @@ public class LockOnSystem : MonoBehaviour
 
         if (lockOnIcon != null) lockOnIcon.gameObject.SetActive(true);
         if (attackScript != null) attackScript.lockedTarget = currentTarget;
-        currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(true);
+        
+        // Verifica null prima di usare GetComponent sul bersaglio
+        if (currentTarget != null)
+        {
+            currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(true);
+        }
 
         SetLockCamera(true);
     }
@@ -179,7 +206,9 @@ public class LockOnSystem : MonoBehaviour
     void DisableLockOn()
     {
         if (currentTarget != null)
+        {
             currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(false);
+        }
 
         currentTarget = null;
         targetPointCache = null;
@@ -234,6 +263,8 @@ public class LockOnSystem : MonoBehaviour
     void UpdateLockOnUI()
     {
         if (lockOnIcon == null || currentTarget == null) return;
+
+        if (mainCamera == null) mainCamera = Camera.main;
 
         Vector3 targetPos = (targetPointCache != null)
             ? targetPointCache.position

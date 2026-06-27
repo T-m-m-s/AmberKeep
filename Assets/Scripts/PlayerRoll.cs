@@ -58,6 +58,30 @@ namespace StarterAssets
 
         private void Update()
         {
+            // Se siamo nello stato di roll, ma è passato più di 1 secondo e non si è sbloccato...
+            if (_isRolling && Time.time - _lastRollStartTime > 1.0f)
+            {
+                // FIX: Aggiornato rollId in _rollId
+                Debug.LogWarning($"[PlayerRoll] DEADLOCK RILEVATO al roll id={_rollId}! Forzatura sblocco di emergenza.");
+                
+                // Reset manuale di tutte le variabili di blocco
+                _isRolling = false;
+                
+                // FIX: Aggiornato _movementCoroutine in _rollRoutine
+                if (_rollRoutine != null) StopCoroutine(_rollRoutine);
+                
+                if (_controller != null)
+                {
+                    _controller.height = 1.8f; 
+                    _controller.center = new Vector3(0f, 0.93f, 0f); 
+                }
+                
+                _animator.applyRootMotion = false;
+                
+                // Svuota i trigger incastrati
+                _animator.ResetTrigger("Roll");
+            }
+
             // INPUT
             if (Keyboard.current != null && Keyboard.current.leftAltKey.wasPressedThisFrame)
             {

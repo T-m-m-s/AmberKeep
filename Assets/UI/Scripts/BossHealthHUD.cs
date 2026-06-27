@@ -11,11 +11,8 @@ public class BossHealthHUD : MonoBehaviour
 
     private EnemyHealth bossHealth;
 
-    private void Start()
-    {
-        if (root != null)
-            root.SetActive(false);
-    }
+    // RIMOSSO IL METODO START()!
+    // Non vogliamo più che si auto-spenga qui, ci pensa il BossRoomTrigger nell'Awake.
 
     private void OnDestroy()
     {
@@ -47,8 +44,8 @@ public class BossHealthHUD : MonoBehaviour
         bossHealth.OnHealthChanged.AddListener(UpdateHealthUI);
         bossHealth.OnDeath.AddListener(HideBar);
 
-        if (root != null)
-            root.SetActive(true);
+        // RIMOSSO: root.SetActive(true);
+        // La barra si riempie in background, ma resta invisibile finché non attraversi la nebbia del boss!
     }
 
     private void UnbindCurrentBoss()
@@ -72,6 +69,7 @@ public class BossHealthHUD : MonoBehaviour
 
     private void HideBar()
     {
+        // Questo lo lasciamo: è giusto che quando sconfiggi il boss la barra scompaia
         if (root != null)
             root.SetActive(false);
     }

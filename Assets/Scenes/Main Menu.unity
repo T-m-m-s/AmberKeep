@@ -1428,6 +1428,7 @@ MonoBehaviour:
   menuBox: {fileID: 311776552}
   optionsPanel: {fileID: 357918087}
   loadGamePanel: {fileID: 2133989516}
+  firstGameplaySceneName: Prologue
 --- !u!4 &580236801
 Transform:
   m_ObjectHideFlags: 0

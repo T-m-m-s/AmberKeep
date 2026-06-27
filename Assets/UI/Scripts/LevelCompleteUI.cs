@@ -49,6 +49,9 @@ public class LevelCompleteUI : MonoBehaviour
         if (shown || data == null)
             return;
 
+        // AGGIUNGI QUESTO DEBUG PER VEDERE COSA ARRIVA
+        Debug.Log($"Confronto: '{data.id}' con '{watchedCollectibleId}'");
+
         if (data.id != watchedCollectibleId)
             return;
 
@@ -67,6 +70,8 @@ public class LevelCompleteUI : MonoBehaviour
 
         if (root != null)
             root.SetActive(true);
+        
+        MusicManager.Instance?.StopMusic();
 
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
@@ -76,6 +81,8 @@ public class LevelCompleteUI : MonoBehaviour
 
     public void GoToNextLevel()
     {
+        Debug.Log("--- IL BOTTONE FUNZIONA! Tentativo di caricamento scena: " + nextSceneName); // <--- AGGIUNGI QUESTO
+        
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

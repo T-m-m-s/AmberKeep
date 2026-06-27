@@ -22,6 +22,9 @@ public class PrologueBossTransition : MonoBehaviour
 
         triggered = true;
 
+        // SFUMA LA MUSICA DEL BOSS!
+        MusicManager.Instance?.StopMusic();
+
         if (transitionUI == null)
         {
             SceneManager.LoadScene(nextSceneName);
