@@ -9,6 +9,7 @@ public class LeverInteractable : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private string triggerName = "Pull";
     [SerializeField] private string playerTag = "Player";
+    [SerializeField] private string interactMessage = "[E] Pull Lever";
 
     private bool playerInside;
     private bool isActivated;
@@ -25,7 +26,10 @@ public class LeverInteractable : MonoBehaviour
             return;
 
         if (InteractPressed())
+        {
+            InteractionPromptUI.Instance?.Hide();
             Activate();
+        }
     }
 
     private bool InteractPressed()
@@ -54,13 +58,20 @@ public class LeverInteractable : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(playerTag))
+        {
             playerInside = true;
+            if (!isActivated)
+                InteractionPromptUI.Instance?.Show(interactMessage);
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag(playerTag))
+        {
             playerInside = false;
+            InteractionPromptUI.Instance?.Hide();
+        }
     }
 
     public bool IsActivated => isActivated;
