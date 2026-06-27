@@ -33404,6 +33404,26 @@ PrefabInstance:
       propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5280333268130715612, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: selfAoEPrefab
+      value: 
+      objectReference: {fileID: 1334949685295160618, guid: b2a908ad0107c2f7bb2374d6f922ffb7, type: 3}
+    - target: {fileID: 5280333268130715612, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: timeBetweenAttacks
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5280333268130715612, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: basicProjectilePrefab
+      value: 
+      objectReference: {fileID: 8066010643159964484, guid: c5eb58b29c065aab3b53c6b614bbf8e1, type: 3}
+    - target: {fileID: 5280333268130715612, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: delayedGroundAoEPrefab
+      value: 
+      objectReference: {fileID: 9196263868338821585, guid: d2af2f7dc744993fc89b8c7925ecb2fe, type: 3}
+    - target: {fileID: 5280333268130715612, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: massiveProjectilePrefab
+      value: 
+      objectReference: {fileID: 8066010643159964484, guid: 9af395e68560a753697cf3e0e91b8ddf, type: 3}
     - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -179.84625
@@ -103147,7 +103167,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -200.00008, y: -200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1943828426

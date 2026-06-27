@@ -1084,9 +1084,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  meleeRange: 6
-  spitRange: 18
-  timeBetweenAttacks: 2
+  meleeRange: 8
+  spitRange: 20
+  timeBetweenAttacks: 1.8
   weaponCollider: {fileID: 195833751414026650}
   playerLayer:
     serializedVersion: 2
@@ -1095,7 +1095,7 @@ MonoBehaviour:
   mouthSpawnPoint: {fileID: 7789431432967142908}
   slamImpactPoint: {fileID: 7698103740729118526}
   slamRadius: 1.5
-  slamDamage: 30
+  slamDamage: 45
 --- !u!114 &4604029768885472154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1108,8 +1108,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f35e27ef3e73e805bcbb9b18e0fd646, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 200
-  currentHealth: 45
+  maxHealth: 300
+  currentHealth: 300
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []

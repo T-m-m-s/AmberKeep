@@ -200,11 +200,20 @@ public class BossSkeletonAI : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        // 1. Gizmo dello Slam (Rosso)
         if (slamImpactPoint != null)
         {
-            Gizmos.color = Color.red;
+            Gizmos.color = new Color(1f, 0f, 0f, 0.5f); // Rosso leggermente trasparente
             Gizmos.DrawWireSphere(slamImpactPoint.position, slamRadius);
         }
+
+        // 2. Gizmo del Melee Range (Giallo)
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, meleeRange);
+
+        // 3. Gizmo dello Spit Range (Azzurro)
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, spitRange);
     }
 
     public void Die()
