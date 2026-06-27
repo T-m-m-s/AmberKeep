@@ -59954,7 +59954,6 @@ GameObject:
   - component: {fileID: 1126957043}
   - component: {fileID: 1126957044}
   - component: {fileID: 1126957046}
-  - component: {fileID: 1126957045}
   m_Layer: 5
   m_Name: LevelCompleteUI
   m_TagString: Untagged
@@ -60001,21 +60000,6 @@ MonoBehaviour:
   watchedCollectibleId: shard_present
   nextSceneName: Future
   starterAssetsInputs: {fileID: 1128650696}
---- !u!114 &1126957045
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1126957042}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2df812c2646f101eb9fc099f98a6d374, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  storyUI: {fileID: 1126957046}
-  targetShardId: shard_present
-  nextSceneName: Future
 --- !u!114 &1126957046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111670,19 +111654,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2130841185}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1126957044}
-        m_TargetAssemblyTypeName: LevelCompleteUI, Assembly-CSharp
-        m_MethodName: GoToNextLevel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &2130841185
 MonoBehaviour:
   m_ObjectHideFlags: 0
