@@ -61,21 +61,21 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.0625
-        functionName: StartRollPhysicalMovement
-        data: 
-        objectReferenceParameter: {instanceID: 0}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
-      - time: 0.120399125
+      - time: 0.14661635
         functionName: OpenInvincibilityWindow
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.57752985
+      - time: 0.76666844
+        functionName: CloseInvincibilityWindow
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.779066
         functionName: EndRollPhysicalMovement
         data: 
         objectReferenceParameter: {instanceID: 0}

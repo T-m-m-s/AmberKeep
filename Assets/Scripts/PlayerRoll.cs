@@ -6,193 +6,248 @@ namespace StarterAssets
 {
     public class PlayerRoll : MonoBehaviour
     {
-        [Header("Impostazioni Spostamento Forzato")]
-        [Tooltip("Velocità del roll gestito via codice (visto che le animazioni sono In-Place)")]
+        [Header("Roll")]
         public float rollForceSpeed = 7.5f;
+        public float rollDuration = 0.55f;
+        public float rollGravity = -12f;
+        public float rollStaminaCost = 25f;
 
-        [Header("Combat & Canceling")]
-        [Tooltip("Verifica se il player sta attaccando in questo momento")]
+        [Header("Queue/Buffer")]
+        public float inputBufferWindow = 0.35f;   // usato quando NON stai rollando
+        public int maxQueuedRolls = 1;            // 1 = puoi concatenare 1 roll in coda
+        public float minRollGap = 0.05f;          // anti doppio start stesso frame
+
+        [Header("Combat Cancel")]
         public bool isAttacking = false;
-        [Tooltip("Se true, l'attacco corrente può essere interrotto da un roll")]
         public bool canCancelAttack = false;
 
-        [Header("Costo Azioni")]
-        public float rollStaminaCost = 25f; // Quanto costa un roll
-        private PlayerStats _stats;
+        [Header("Debug")]
+        public bool debugLogs = true;
 
         private Animator _animator;
         private CharacterController _controller;
         private ThirdPersonController _movementScript;
         private StarterAssetsInputs _input;
+        private PlayerStats _stats;
         private GameObject _mainCamera;
 
-        private bool _isRolling = false;
+        private bool _isRolling;
         public bool IsRolling => _isRolling;
 
-        private Vector3 _rollDirection = Vector3.zero;
-        private Coroutine _movementCoroutine;
+        private bool _iframesActive;
+        public bool IFramesActive => _iframesActive;
 
-        void Start()
+        private Vector3 _rollDirection;
+        private Coroutine _rollRoutine;
+
+        private int _rollId = 0;
+        private int _queuedRollCount = 0;
+        private float _groundBufferTimer = 0f;
+        private float _lastRollStartTime = -999f;
+
+        private void Start()
         {
             _animator = GetComponent<Animator>();
             _controller = GetComponent<CharacterController>();
             _movementScript = GetComponent<ThirdPersonController>();
             _input = GetComponent<StarterAssetsInputs>();
-            _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             _stats = GetComponent<PlayerStats>();
+            _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+            Log("INIT completed.");
         }
 
-        void Update()
+        private void Update()
         {
-            if (Keyboard.current.cKey.wasPressedThisFrame && !_isRolling)
+            // INPUT
+            if (Keyboard.current != null && Keyboard.current.leftAltKey.wasPressedThisFrame)
             {
-                // 1. SISTEMA DI CANCELLAZIONE ATTACCO
-                if (isAttacking)
-                {
-                    // Se siamo in attacco ma non possiamo ancora cancellare, ignora l'input
-                    if (!canCancelAttack) return;
+                RequestRoll();
+            }
 
-                    // Se INVECE possiamo cancellare, forziamo l'uscita dallo stato di attacco!
-                    isAttacking = false;
-                    canCancelAttack = false;
-                    
-                    // Riattiviamo forzatamente il movimento che avevamo bloccato per l'attacco
-                    if (_movementScript != null) _movementScript.enabled = true;
+            // Tick buffer a terra
+            if (_groundBufferTimer > 0f)
+                _groundBufferTimer -= Time.deltaTime;
+
+            // Se non sto rollando, prova a consumare richieste
+            if (!_isRolling)
+            {
+                TryConsumeRollRequest();
+            }
+        }
+
+        private void RequestRoll()
+        {
+            if (_isRolling)
+            {
+                _queuedRollCount = Mathf.Min(_queuedRollCount + 1, maxQueuedRolls);
+                Log($"REQUEST while rolling -> queuedRollCount={_queuedRollCount}");
+            }
+            else
+            {
+                _groundBufferTimer = inputBufferWindow;
+                Log($"REQUEST on ground -> groundBuffer={_groundBufferTimer:F2}s");
+            }
+        }
+
+        private void TryConsumeRollRequest()
+        {
+            bool hasRequest = _queuedRollCount > 0 || _groundBufferTimer > 0f;
+            if (!hasRequest) return;
+
+            // Anti doppio start ravvicinato
+            if (Time.time - _lastRollStartTime < minRollGap)
+                return;
+
+            // Gestione cancel attacco
+            if (isAttacking)
+            {
+                if (!canCancelAttack)
+                {
+                    Log("Cannot consume request: attacking and cancel not allowed.");
+                    return;
                 }
 
-                // 2. CONTROLLO DI SICUREZZA ORIGINALE
-                if (_movementScript != null && !_movementScript.enabled) return;
-                
-                TriggerRollSetup();
+                isAttacking = false;
+                canCancelAttack = false;
+                if (_movementScript != null) _movementScript.enabled = true;
+                Log("Attack canceled into roll.");
             }
+
+            // sicurezza movement script
+            if (_movementScript != null && !_movementScript.enabled)
+            {
+                Log("Cannot consume request: movementScript disabled.");
+                return;
+            }
+
+            // Consuma stamina SOLO quando il roll sta davvero per partire
+            if (_stats != null && !_stats.ConsumeStamina(rollStaminaCost))
+            {
+                Log("ROLL denied: no stamina.");
+                // consumo la richiesta per evitare loop infinito
+                if (_queuedRollCount > 0) _queuedRollCount--;
+                else _groundBufferTimer = 0f;
+                return;
+            }
+
+            // Consuma UNA richiesta
+            if (_queuedRollCount > 0) _queuedRollCount--;
+            else _groundBufferTimer = 0f;
+
+            StartRollNow();
         }
 
-        private void TriggerRollSetup()
+        private void StartRollNow()
         {
-            if (_stats != null)
-            {
-                bool hasEnoughStamina = _stats.ConsumeStamina(rollStaminaCost);
-                if (!hasEnoughStamina) return; // Se ritorna falso, la funzione si ferma qui e non rolli!
-            }
+            _rollId++;
+            int thisRoll = _rollId;
+            _lastRollStartTime = Time.time;
 
             _isRolling = true;
-            _animator.SetBool("Blocking", false);
+            _iframesActive = false;
 
+            ComputeRollDirection();
+
+            _animator.SetBool("Blocking", false);
+            _animator.ResetTrigger("Roll");
+            _animator.SetTrigger("Roll");
+
+            if (_rollRoutine != null) StopCoroutine(_rollRoutine);
+            _rollRoutine = StartCoroutine(RollRoutine(thisRoll));
+
+            Log($"ROLL START id={thisRoll} dir={_rollDirection} queuedLeft={_queuedRollCount}");
+        }
+
+        private IEnumerator RollRoutine(int thisRoll)
+        {
+            float t = 0f;
+
+            if (_controller != null)
+            {
+                _controller.height = 0.5f;
+                _controller.center = new Vector3(0f, 0.25f, 0f);
+            }
+
+            while (_isRolling && thisRoll == _rollId && t < rollDuration)
+            {
+                Vector3 move = _rollDirection * rollForceSpeed;
+                move.y = rollGravity;
+                _controller?.Move(move * Time.deltaTime);
+
+                t += Time.deltaTime;
+                yield return null;
+            }
+
+            if (thisRoll == _rollId)
+                ForceEndRoll("RoutineEnd");
+        }
+
+        private void ForceEndRoll(string reason)
+        {
+            _isRolling = false;
+            _iframesActive = false;
+
+            if (_rollRoutine != null)
+            {
+                StopCoroutine(_rollRoutine);
+                _rollRoutine = null;
+            }
+
+            if (_controller != null)
+            {
+                _controller.height = 1.8f;
+                _controller.center = new Vector3(0f, 0.93f, 0f);
+            }
+
+            Log($"ROLL END ({reason}) id={_rollId} queued={_queuedRollCount} groundBuf={_groundBufferTimer:F2}");
+
+            // consumo immediato se c'è coda
+            TryConsumeRollRequest();
+        }
+
+        private void ComputeRollDirection()
+        {
             LockOnSystem lockOn = GetComponent<LockOnSystem>();
             bool hasLockOn = lockOn != null && lockOn.GetCurrentTarget() != null;
 
-            if (_input.move == Vector2.zero)
+            Vector3 inputDir = new Vector3(_input.move.x, 0f, _input.move.y).normalized;
+
+            if (inputDir == Vector3.zero)
             {
-                _rollDirection = -transform.forward;
-                _animator.SetFloat("SpeedX", 0f);
-                _animator.SetFloat("Speed", 0f);
+                _rollDirection = transform.forward;
+                return;
+            }
+
+            float targetRotation;
+            if (hasLockOn)
+            {
+                Vector3 moveDir = (transform.forward * inputDir.z + transform.right * inputDir.x).normalized;
+                targetRotation = Mathf.Atan2(moveDir.x, moveDir.z) * Mathf.Rad2Deg;
             }
             else
             {
-                if (hasLockOn)
-                {
-                    _rollDirection = (transform.forward * _input.move.y + transform.right * _input.move.x).normalized;
-                }
-                else
-                {
-                    Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
-                    float targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + _mainCamera.transform.eulerAngles.y;
-                    _rollDirection = Quaternion.Euler(0.0f, targetRotation, 0.0f) * Vector3.forward;
-                    
-                    transform.rotation = Quaternion.Euler(0.0f, targetRotation, 0.0f);
-                }
-
-                _animator.SetFloat("SpeedX", _input.move.x * 2f);
-                _animator.SetFloat("Speed", _input.move.y * 2f);
+                float camY = _mainCamera != null ? _mainCamera.transform.eulerAngles.y : 0f;
+                targetRotation = Mathf.Atan2(inputDir.x, inputDir.z) * Mathf.Rad2Deg + camY;
             }
 
-            _animator.SetTrigger("Roll");
+            transform.rotation = Quaternion.Euler(0f, targetRotation, 0f);
+            _rollDirection = transform.forward;
         }
 
-        // =================================================================
-        // ANIMATION EVENTS PER L'ATTACCO (Mettili sulle clip di attacco!)
-        // =================================================================
+        // Animation events opzionali
+        public void OpenInvincibilityWindow(string _ = "") { _iframesActive = true; Log($"I-FRAMES ON id={_rollId}"); }
+        public void CloseInvincibilityWindow(string _ = "") { _iframesActive = false; Log($"I-FRAMES OFF id={_rollId}"); }
+        public void EndRollPhysicalMovement(string _ = "") { if (_isRolling) ForceEndRoll("AnimEvent"); }
 
-        public void StartAttack(string dummy = "") 
+        // Attack events
+        public void StartAttack(string _ = "") { isAttacking = true; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = false; }
+        public void AllowRollCancel(string _ = "") { canCancelAttack = true; }
+        public void EndAttack(string _ = "") { isAttacking = false; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = true; }
+
+        private void Log(string msg)
         {
-            isAttacking = true;
-            canCancelAttack = false;
-            // Opzionale: Blocca il movimento normale durante l'inizio dell'attacco
-            if (_movementScript != null) _movementScript.enabled = false;
-        }
-
-        public void AllowRollCancel(string dummy = "") 
-        {
-            canCancelAttack = true; // Da questo frame l'animazione di attacco può essere spezzata
-        }
-
-        public void EndAttack(string dummy = "") 
-        {
-            isAttacking = false;
-            canCancelAttack = false;
-            // A fine attacco sblocca il movimento
-            if (_movementScript != null) _movementScript.enabled = true;
-        }
-
-        // =================================================================
-        // ANIMATION EVENTS DEL ROLL
-        // =================================================================
-
-        public void StartRollPhysicalMovement(string dummy = "")
-        {
-            if (_controller != null)
-            {
-                _controller.height = 0.5f; 
-                _controller.center = new Vector3(0f, 0.25f, 0f); 
-            }
-
-            if (_animator.parameters[0].name == "Speed" && _animator.GetFloat("Speed") == 0 && _animator.GetFloat("SpeedX") == 0)
-            {
-                _animator.applyRootMotion = true; 
-            }
-            else
-            {
-                _animator.applyRootMotion = false;
-                if (_movementCoroutine != null) StopCoroutine(_movementCoroutine);
-                _movementCoroutine = StartCoroutine(PhysicsMoveLoop());
-            }
-        }
-
-        public void OpenInvincibilityWindow(string dummy = "")
-        {
-            Debug.Log("I-FRAMES ATTIVI");
-        }
-
-        public void EndRollPhysicalMovement(string dummy = "")
-        {
-            Debug.Log("I-FRAMES DISATTIVATI");
-
-            if (_movementCoroutine != null) StopCoroutine(_movementCoroutine);
-
-            if (_controller != null)
-            {
-                _controller.height = 1.8f; 
-                _controller.center = new Vector3(0f, 0.93f, 0f); 
-            }
-
-            _animator.applyRootMotion = false;
-            
-            _isRolling = false;
-        }
-
-        private IEnumerator PhysicsMoveLoop()
-        {
-            while (_isRolling)
-            {
-                Vector3 moveFrame = _rollDirection * rollForceSpeed;
-                moveFrame.y = -12f; 
-
-                if (_controller != null)
-                {
-                    _controller.Move(moveFrame * Time.deltaTime);
-                }
-                yield return null;
-            }
+            if (!debugLogs) return;
+            Debug.Log($"[PlayerRoll] t={Time.time:F3} | {msg}", this);
         }
     }
 }
