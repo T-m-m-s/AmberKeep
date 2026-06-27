@@ -56942,6 +56942,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1101645204}
+  - component: {fileID: 1101645205}
+  - component: {fileID: 1101645206}
   m_Layer: 0
   m_Name: Patht_To_Boss
   m_TagString: Untagged
@@ -56985,6 +56987,42 @@ Transform:
   - {fileID: 835560051}
   m_Father: {fileID: 2061320624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1101645205
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101645203}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.8880463, y: 1.975235, z: 5.9289627}
+  m_Center: {x: 13.10598, y: 13.928299, z: 2.4644814}
+--- !u!114 &1101645206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101645203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08ade2d0e8578d0cda4cfe8b08e42b89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossTrack: {fileID: 8300000, guid: a574ab3c3dc71904ba81334fe33211b0, type: 3}
+  playerTag: Player
+  triggerOnce: 1
 --- !u!1001 &1102901415
 PrefabInstance:
   m_ObjectHideFlags: 0
