@@ -22,6 +22,13 @@ public class ProjectileHit : MonoBehaviour
         transform.Translate(Vector3.forward * speed * Time.deltaTime);
     }
 
+    private GameObject owner;
+
+public void SetOwner(GameObject newOwner)
+{
+    owner = newOwner;
+}
+
     void OnTriggerEnter(Collider other)
     {
         // 1. Cerchiamo PlayerStats OVUNQUE per evitare il punto cieco
@@ -34,7 +41,6 @@ public class ProjectileHit : MonoBehaviour
         // 2. Se ha il Tag Player o ha lo script, è il nostro bersaglio
         if (isPlayerTag || pStats != null)
         {
-            // IL FIX DEL BUG: Se ha il tag ma non lo script, ti avvisa!
             if (pStats == null)
             {
                 Debug.LogWarning($"[{Time.time}] BUG SCOVERTO: Il proiettile ha colpito '{other.name}' (ha il Tag Player, ma non ha PlayerStats!).");
@@ -70,7 +76,7 @@ public class ProjectileHit : MonoBehaviour
             }
 
             // ATTACCO A SEGNO
-            pStats.TakeDamage(damage);
+            pStats.TakeDamage(damage, owner != null ? owner : gameObject);
             Debug.Log($"[{Time.time}] Il Player si è beccato {damage} danni! (Salute attuale: {pStats.currentHealth})");
             
             Destroy(gameObject);

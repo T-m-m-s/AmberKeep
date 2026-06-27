@@ -61,7 +61,7 @@ public class EnemyWeaponDamage : MonoBehaviour
             PlayerStats pStats = other.GetComponent<PlayerStats>();
             if (pStats != null)
             {
-                pStats.TakeDamage(damageAmount);
+                pStats.TakeDamage(damageAmount, gameObject);
             }
         }
     }

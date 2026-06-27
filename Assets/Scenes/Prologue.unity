@@ -33376,6 +33376,111 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 104318897640702615, guid: 63e1ad3804b0bd44d902c231b49a3e4e, type: 3}
   m_PrefabInstance: {fileID: 603081938}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &610977949
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -5452304180360380773, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4185594956504091917, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: maxHealth
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4185594956504091917, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: currentHealth
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4185594956504091917, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4185594956504091917, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: OnDeath.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -179.84625
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6717954
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -18.222052
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257204373580648752, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8069628380869282698, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      propertyPath: m_Name
+      value: Boss_infinian
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8069628380869282698, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 610977951}
+  m_SourcePrefab: {fileID: 100100000, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+--- !u!1 &610977950 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8069628380869282698, guid: 466401cae64283c1ea3b032f1c8da9a4, type: 3}
+  m_PrefabInstance: {fileID: 610977949}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &610977951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610977950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1216d0821b6c81429e34cf872918ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transitionUI: {fileID: 1696693157}
+  nextSceneName: Present
+  screenTitle: Amber Keep
+  screenMessage: 'You were not meant to win this battle.
+
+    Your fall fractures
+    time.'
+  buttonLabel: Wake Up
 --- !u!1001 &612631451
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89829,6 +89934,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1696693155}
   - component: {fileID: 1696693156}
+  - component: {fileID: 1696693157}
   m_Layer: 5
   m_Name: LevelCompleteUI
   m_TagString: Untagged
@@ -89863,7 +89969,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1696693154}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c3ae8ef70d9bc9a388e94f0c4201a09, type: 3}
   m_Name: 
@@ -89874,6 +89980,24 @@ MonoBehaviour:
   nextLevelButton: {fileID: 197414654}
   watchedCollectibleId: shard_present
   nextSceneName: Future
+  starterAssetsInputs: {fileID: 1442329669}
+--- !u!114 &1696693157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696693154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe3ed3c16659e0ad4b7235f21d031bee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  root: {fileID: 277385373}
+  titleText: {fileID: 1152949075}
+  contentText: {fileID: 1539776248}
+  buttonText: {fileID: 24371842}
+  continueButton: {fileID: 197414654}
   starterAssetsInputs: {fileID: 1442329669}
 --- !u!1001 &1697890827
 PrefabInstance:
@@ -124653,3 +124777,4 @@ SceneRoots:
   - {fileID: 1962331318}
   - {fileID: 1454058536}
   - {fileID: 1990758385}
+  - {fileID: 610977949}

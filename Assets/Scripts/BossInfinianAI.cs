@@ -116,46 +116,57 @@ public class BossInfinianAI : MonoBehaviour
     // ==========================================
 
     // Richiamato per Attacco Singolo e Attacco Doppio. Nell'Animation Event imposta il campo "Int" a 0 (Destra) o 1 (Sinistra)
+
     public void CastSpellFromHand(int handIndex)
-    {
-        if (handIndex < 0 || handIndex >= handCastPoints.Length) return;
-        if (handCastPoints[handIndex] == null || basicProjectilePrefab == null) return;
+{
+    if (handIndex < 0 || handIndex >= handCastPoints.Length) return;
+    if (handCastPoints[handIndex] == null || basicProjectilePrefab == null) return;
 
-        Vector3 aimDir = (player.position + Vector3.up * 1.5f) - handCastPoints[handIndex].position;
-        Instantiate(basicProjectilePrefab, handCastPoints[handIndex].position, Quaternion.LookRotation(aimDir));
-    }
+    Vector3 aimDir = (player.position + Vector3.up * 1.5f) - handCastPoints[handIndex].position;
+    GameObject spell = Instantiate(
+        basicProjectilePrefab,
+        handCastPoints[handIndex].position,
+        Quaternion.LookRotation(aimDir)
+    );
 
-    // Richiamato per l'Attacco a 4 mani
-    public void CastMassiveSpell()
-    {
-        if (massiveProjectilePrefab != null && chestCastPoint != null)
-        {
-            Vector3 aimDir = (player.position + Vector3.up * 1.5f) - chestCastPoint.position;
-            Instantiate(massiveProjectilePrefab, chestCastPoint.position, Quaternion.LookRotation(aimDir));
-        }
-    }
+    spell.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
+}
 
-    // Richiamato per l'esplosione AoE su se stesso
-    public void CastSelfAoE()
+public void CastMassiveSpell()
+{
+    if (massiveProjectilePrefab != null && chestCastPoint != null)
     {
-        if (selfAoEPrefab != null)
-        {
-            // Nasce esattamente alla base del boss
-            Instantiate(selfAoEPrefab, transform.position, Quaternion.identity);
-        }
-    }
+        Vector3 aimDir = (player.position + Vector3.up * 1.5f) - chestCastPoint.position;
+        GameObject spell = Instantiate(
+            massiveProjectilePrefab,
+            chestCastPoint.position,
+            Quaternion.LookRotation(aimDir)
+        );
 
-    // Richiamato per il Telegraph a terra
-    public void CastDelayedGroundAoE()
-    {
-        if (delayedGroundAoEPrefab != null && player != null)
-        {
-            Vector3 targetPos = player.position;
-            targetPos.y = 0f; // Assicura che il mirino si spalmi correttamente sul pavimento
-            
-            Instantiate(delayedGroundAoEPrefab, targetPos, Quaternion.identity);
-        }
+        spell.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
     }
+}
+
+public void CastSelfAoE()
+{
+    if (selfAoEPrefab != null)
+    {
+        GameObject aoe = Instantiate(selfAoEPrefab, transform.position, Quaternion.identity);
+        aoe.GetComponent<InstantAoE>()?.SetOwner(gameObject);
+    }
+}
+
+public void CastDelayedGroundAoE()
+{
+    if (delayedGroundAoEPrefab != null && player != null)
+    {
+        Vector3 targetPos = player.position;
+        targetPos.y = 0f;
+
+        GameObject aoe = Instantiate(delayedGroundAoEPrefab, targetPos, Quaternion.identity);
+        aoe.GetComponent<DelayedAoE>()?.SetOwner(gameObject);
+    }
+}
 
     // Da posizionare SEMPRE alla fine di ogni singola clip di animazione di attacco
     public void FinishAttack()

@@ -50,6 +50,8 @@ public class PlayerStats : MonoBehaviour
   public int CurrentHealCharges => currentHealCharges;
   public int MaxHealCharges => maxHealCharges;
 
+  private GameObject lastDamageSource;
+
   private bool isDead;
   [SerializeField] private float respawnDelay = 1.5f;
 
@@ -317,8 +319,15 @@ public class PlayerStats : MonoBehaviour
     }
   }
 
-  public void TakeDamage(float damage)
-  {
+public void TakeDamage(float damage)
+{
+    TakeDamage(damage, null);
+}
+
+public void TakeDamage(float damage, GameObject damageSource)
+{
+    lastDamageSource = damageSource;
+
     float finalDamage = damage * (1f - damageReductionPercent);
 
     currentHealth -= finalDamage;
@@ -327,8 +336,8 @@ public class PlayerStats : MonoBehaviour
     UpdateUI();
 
     if (currentHealth <= 0f)
-      Die();
-  }
+        Die();
+}
 
   public bool ConsumeStamina(float amount)
   {
@@ -384,15 +393,25 @@ public class PlayerStats : MonoBehaviour
     UpdateUI();
   }
 
-  private void Die()
-  {
+private void Die()
+{
     if (isDead)
-      return;
+        return;
 
     isDead = true;
+
+    PrologueBossTransition scriptedTransition = null;
+
+    if (lastDamageSource != null)
+        scriptedTransition = lastDamageSource.GetComponentInParent<PrologueBossTransition>();
+
+    if (scriptedTransition != null && scriptedTransition.TryHandlePlayerDeath(this))
+        return;
+
     Debug.Log("Il Player è Morto!");
     StartCoroutine(RespawnRoutine());
-  }
+}
+
   private IEnumerator RespawnRoutine()
   {
     yield return new WaitForSeconds(respawnDelay);

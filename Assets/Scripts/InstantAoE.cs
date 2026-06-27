@@ -18,6 +18,13 @@ public class InstantAoE : MonoBehaviour
         Destroy(gameObject, visualLifeTime);
     }
 
+    private GameObject owner;
+
+public void SetOwner(GameObject newOwner)
+{
+    owner = newOwner;
+}
+
     void Detonate()
     {
         // Trova tutto ciò che è nel raggio dell'esplosione
@@ -57,7 +64,7 @@ public class InstantAoE : MonoBehaviour
                 }
 
                 // DANNO APPLICATO
-                pStats.TakeDamage(damage);
+                pStats.TakeDamage(damage, owner != null ? owner : gameObject);
                 Debug.Log($"[{Time.time}] Il Player è stato travolto dall'AoE per {damage} danni!");
             }
         }

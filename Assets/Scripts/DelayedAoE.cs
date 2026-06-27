@@ -15,6 +15,12 @@ public class DelayedAoE : MonoBehaviour
     public GameObject telegraphVisual; // L'oggetto con il mirino/cerchio rosso
     public GameObject explosionVisual; // L'oggetto con il particellare del botto
 
+    private GameObject owner;
+
+public void SetOwner(GameObject newOwner)
+{
+    owner = newOwner;
+}
     void Start()
     {
         // All'inizio, assicurati che il mirino sia acceso e l'esplosione spenta
@@ -62,7 +68,7 @@ public class DelayedAoE : MonoBehaviour
                     }
                 }
 
-                pStats.TakeDamage(damage);
+                pStats.TakeDamage(damage, owner != null ? owner : gameObject);
             }
         }
 
