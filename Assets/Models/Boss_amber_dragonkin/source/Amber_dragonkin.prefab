@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Amber_dragonkin
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f7ac051972819208c87a4a2b0528ec81, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
