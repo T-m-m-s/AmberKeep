@@ -15,6 +15,7 @@ public class Checkpoint : MonoBehaviour
     [Header("Interaction")]
     [SerializeField] private bool activateOnlyOnce = true;
     [SerializeField] private string interactMessage = "[E] Activate";
+    [SerializeField] private string restMessage = "[E] Rest";
 
     [Header("Visual State")]
     [SerializeField] private Color inactiveLightColor = new Color(1f, 0.45f, 0.15f);
@@ -40,19 +41,16 @@ public class Checkpoint : MonoBehaviour
     }
 
     private void Update()
-    {
-      if (!playerInside)
-        return;
-
-      if (activateOnlyOnce && hasBeenActivated && isCurrent)
-        return;
-
-      if (InteractPressed())
       {
+    if (!playerInside)
+        return;
+
+    if (InteractPressed())
+    {
         InteractionPromptUI.Instance?.Hide();
         Activate();
-      }
     }
+}
 
     private bool InteractPressed()
     {
@@ -69,20 +67,26 @@ public class Checkpoint : MonoBehaviour
     }
 
     public void Activate()
+{
+    if (CheckpointManager.Instance == null)
     {
-      if (CheckpointManager.Instance == null)
-      {
         Debug.LogWarning("CheckpointManager non presente in scena.");
         return;
-      }
-
-      CheckpointManager.Instance.SetCheckpoint(this);
-      hasBeenActivated = true;
-
-      GameObject playerObj = GameObject.FindGameObjectWithTag(playerTag);
-      if (playerObj != null)
-        playerObj.GetComponent<PlayerStats>()?.RefillHeals();
     }
+
+    if (!hasBeenActivated)
+        hasBeenActivated = true;
+
+    CheckpointManager.Instance.SetCheckpoint(this);
+
+    GameObject playerObj = GameObject.FindGameObjectWithTag(playerTag);
+    if (playerObj != null)
+        playerObj.GetComponent<PlayerStats>()?.RestoreFull();
+
+    EnemyRespawnManager.Instance?.RespawnAllEnemies();
+    if (playerInside)
+    InteractionPromptUI.Instance?.Show(restMessage);
+}
 
     public void SetCurrent(bool value)
     {
@@ -141,12 +145,10 @@ public class Checkpoint : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
       if (other.CompareTag(playerTag))
-      {
-        playerInside = true;
-
-        if (!(activateOnlyOnce && hasBeenActivated && isCurrent))
-          InteractionPromptUI.Instance?.Show(interactMessage);
-      }
+        {
+    playerInside = true;
+    InteractionPromptUI.Instance?.Show(hasBeenActivated ? restMessage : interactMessage);
+}
     }
 
     private void OnTriggerExit(Collider other)
