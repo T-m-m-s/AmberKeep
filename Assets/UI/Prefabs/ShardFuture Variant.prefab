@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &1007860480802186173
+--- !u!1001 &6076111570230576786
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,19 +10,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 271645328349792369, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
       propertyPath: m_Name
-      value: ShardCollectable Variant
+      value: ShardFuture Variant
       objectReference: {fileID: 0}
     - target: {fileID: 603591045553784154, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -169.02248
+      value: 2.720417
       objectReference: {fileID: 0}
     - target: {fileID: 603591045553784154, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6717939
+      value: 0.0000014305115
       objectReference: {fileID: 0}
     - target: {fileID: 603591045553784154, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -24.673756
+      value: -18.623901
       objectReference: {fileID: 0}
     - target: {fileID: 603591045553784154, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -53,17 +53,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8135382646033207532, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
-      propertyPath: bobHeight
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8135382646033207532, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
-      propertyPath: rotateSpeed
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 8135382646033207532, guid: 463c2ecd8b6c70c5aa4dd577485d571c, type: 3}
       propertyPath: collectibleData
       value: 
-      objectReference: {fileID: 11400000, guid: e74cfdc89ae28f27689fadc68bd362b1, type: 2}
+      objectReference: {fileID: 11400000, guid: 13c1efd2aa5e0ce1faeccf3aacfaeda9, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

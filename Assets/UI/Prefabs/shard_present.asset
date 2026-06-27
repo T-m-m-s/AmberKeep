@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a2d104d2fe8598b1b3f28fc0e95c83e, type: 3}
-  m_Name: Shard
+  m_Name: shard_present
   m_EditorClassIdentifier: 
-  itemId: 13
+  itemId: shard_present
   itemName: Amber Shard
   description: A fragment torn from the Amber at the moment the timeline broke. It
     still holds the warmth of a lost age, and echoes with the final breath of Amber

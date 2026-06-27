@@ -1619,7 +1619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8cafb5c34ff7f253971cce309179261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shardPrefab: {fileID: 1025044148265249740, guid: 98d61765ca30f34d4adbaa534fa19009, type: 3}
+  shardPrefab: {fileID: 6311720915907579619, guid: 8872636de83924ebab935ad90d4305db, type: 3}
   spawnPoint: {fileID: 0}
 --- !u!4 &8145074518826875787 stripped
 Transform:

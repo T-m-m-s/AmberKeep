@@ -1128,7 +1128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8cafb5c34ff7f253971cce309179261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shardPrefab: {fileID: 1025044148265249740, guid: 98d61765ca30f34d4adbaa534fa19009, type: 3}
+  shardPrefab: {fileID: 6649440420417224894, guid: a953f7c5ce85254abb9fec7271ca82b2, type: 3}
   spawnPoint: {fileID: 0}
 --- !u!1 &7047569854648299968 stripped
 GameObject:
