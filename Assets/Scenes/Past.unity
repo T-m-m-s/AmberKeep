@@ -93299,6 +93299,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: healthBar
+      value: 
+      objectReference: {fileID: 17851898}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: staminaBar
+      value: 
+      objectReference: {fileID: 341518251}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: healChargesText
+      value: 
+      objectReference: {fileID: 1658493357}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

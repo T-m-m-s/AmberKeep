@@ -47945,51 +47945,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4405030307659142003, guid: 199c8185d735c544c8995d9f46035dbf, type: 3}
   m_PrefabInstance: {fileID: 923807636}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &923985819
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 923985821}
-  - component: {fileID: 923985820}
-  m_Layer: 0
-  m_Name: CollectiblesInventory
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &923985820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 923985819}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4079a48d3ddda1df2abdd7def6e3b84c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  collectedItems: []
---- !u!4 &923985821
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 923985819}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.9295254, y: 16.466162, z: -8.988819}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &926938018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59000,6 +58955,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: healthBar
+      value: 
+      objectReference: {fileID: 889596196}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: staminaBar
+      value: 
+      objectReference: {fileID: 1731405661}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: healChargesText
+      value: 
+      objectReference: {fileID: 1249947404}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -121907,7 +121874,6 @@ SceneRoots:
   - {fileID: 1128650695}
   - {fileID: 1798659490}
   - {fileID: 2105456305}
-  - {fileID: 923985821}
   - {fileID: 1111150985}
   - {fileID: 1630581709}
   - {fileID: 600674585}

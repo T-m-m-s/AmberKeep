@@ -43407,6 +43407,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7719115092926979000, guid: 4334781fe46c2fec692baef9acce6b55, type: 3}
+      propertyPath: maxHealth
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7719115092926979000, guid: 4334781fe46c2fec692baef9acce6b55, type: 3}
+      propertyPath: currentHealth
+      value: 50
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43687,7 +43695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14901961, g: 0.10980392, b: 0.09411765, a: 0.8235294}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -75582,6 +75590,26 @@ PrefabInstance:
     - target: {fileID: 6342088941080261545, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: healthBar
+      value: 
+      objectReference: {fileID: 1106946004}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: staminaBar
+      value: 
+      objectReference: {fileID: 428061496}
+    - target: {fileID: 8211838338446372210, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: healChargesText
+      value: 
+      objectReference: {fileID: 1617462678}
+    - target: {fileID: 8986579946139934546, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: isAttacking
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986579946139934546, guid: 14e8ca6197d0bf25a9f63e8446d1b2c6, type: 3}
+      propertyPath: canCancelAttack
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -108358,7 +108386,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14901961, g: 0.10980392, b: 0.09411765, a: 0.8235294}
+  m_Color: {r: 0.14901961, g: 0.10980392, b: 0.09411765, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
