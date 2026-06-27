@@ -36,12 +36,16 @@ public class PlayerSurfaceAudio : MonoBehaviour
 
     [Header("Raycast")]
     [SerializeField] private float rayDistance = 1.6f;
+    [SerializeField] private float rayStartOffset = 0.15f;
 
     [Header("Safety")]
     [SerializeField] private float minEventInterval = 0.08f;
 
     [Header("Run Detection")]
     [SerializeField] private float runSpeedThreshold = 4f;
+
+    [Header("Debug")]
+    [SerializeField] private bool debugSurfaceDetection = false;
 
     private float lastPlayTime = -999f;
 
@@ -160,29 +164,51 @@ public class PlayerSurfaceAudio : MonoBehaviour
         audioSource.PlayOneShot(clip, volume);
     }
 
-private SurfaceType GetCurrentSurface()
-{
-    if (rayOrigin == null)
-        return SurfaceType.Stone;
-
-    if (Physics.Raycast(rayOrigin.position, Vector3.down, out RaycastHit hit, rayDistance, groundMask))
+    private SurfaceType GetCurrentSurface()
     {
-        Transform t = hit.collider.transform;
+        if (rayOrigin == null)
+            return SurfaceType.Stone;
 
-        while (t != null)
+        Vector3 origin = rayOrigin.position + Vector3.up * rayStartOffset;
+        Vector3 direction = Vector3.down;
+
+        Debug.DrawRay(origin, direction * rayDistance, Color.green, 0.1f);
+
+        RaycastHit[] hits = Physics.RaycastAll(origin, direction, rayDistance, groundMask);
+
+        if (hits == null || hits.Length == 0)
+            return SurfaceType.Stone;
+
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit hit in hits)
         {
-            if (t.CompareTag("SurfaceWood"))
-                return SurfaceType.Wood;
+            if (debugSurfaceDetection)
+            {
+                Debug.Log(
+                    $"[SurfaceAudio] Hit: {hit.collider.name} | tag: {hit.collider.tag} | layer: {LayerMask.LayerToName(hit.collider.gameObject.layer)} | distance: {hit.distance}"
+                );
+            }
 
-            if (t.CompareTag("SurfaceStone"))
-                return SurfaceType.Stone;
+            Transform t = hit.collider.transform;
 
-            t = t.parent;
+            while (t != null)
+            {
+                if (debugSurfaceDetection)
+                    Debug.Log($"[SurfaceAudio] Check: {t.name} | tag: {t.tag}");
+
+                if (t.CompareTag("SurfaceWood"))
+                    return SurfaceType.Wood;
+
+                if (t.CompareTag("SurfaceStone"))
+                    return SurfaceType.Stone;
+
+                t = t.parent;
+            }
         }
-    }
 
-    return SurfaceType.Stone;
-}
+        return SurfaceType.Stone;
+    }
 
     private AudioClip GetRandomClipNoRepeat(AudioClip[] clips, ref int lastIndex)
     {

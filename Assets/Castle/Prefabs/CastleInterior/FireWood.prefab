@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7427744418946357381}
   - component: {fileID: 3937996210966209640}
   - component: {fileID: 4236308444340100041}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FireWood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
