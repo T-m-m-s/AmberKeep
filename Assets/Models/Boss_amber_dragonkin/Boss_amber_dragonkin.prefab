@@ -426,6 +426,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6972128373101621211}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5851520934815288139}
     - targetCorrespondingSourceObject: {fileID: 4220239911951066596, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4123644398307725796}
@@ -1604,6 +1607,20 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-5851520934815288139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7692898515471311257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8cafb5c34ff7f253971cce309179261, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shardPrefab: {fileID: 1025044148265249740, guid: 98d61765ca30f34d4adbaa534fa19009, type: 3}
+  spawnPoint: {fileID: 0}
 --- !u!4 &8145074518826875787 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1660383228739184451, guid: b2e0162b8a62c699193cc3aef427a446, type: 3}

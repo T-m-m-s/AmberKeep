@@ -395,7 +395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 75a90adc4ca67f6598c48b8899c68b93, type: 3}
       propertyPath: m_Name
-      value: Boss_sekeleton 1
+      value: Boss_sekeleton
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 75a90adc4ca67f6598c48b8899c68b93, type: 3}
       propertyPath: m_Layer
@@ -583,6 +583,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75a90adc4ca67f6598c48b8899c68b93, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4604029768885472154}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75a90adc4ca67f6598c48b8899c68b93, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7530696345595164659}
     - targetCorrespondingSourceObject: {fileID: -3095616791409219193, guid: 75a90adc4ca67f6598c48b8899c68b93, type: 3}
       insertIndex: -1
       addedObject: {fileID: 398847921541697770}
@@ -1113,6 +1116,20 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7530696345595164659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6620198628899697096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8cafb5c34ff7f253971cce309179261, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shardPrefab: {fileID: 1025044148265249740, guid: 98d61765ca30f34d4adbaa534fa19009, type: 3}
+  spawnPoint: {fileID: 0}
 --- !u!1 &7047569854648299968 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3950568589299629401, guid: 75a90adc4ca67f6598c48b8899c68b93, type: 3}
