@@ -40241,6 +40241,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1175597243894450790, guid: 63fc7eb70b8c50126b242dbd9c1320ed, type: 3}
+      propertyPath: bossName
+      value: Valthor, The Pallid Shade
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175597243894450790, guid: 63fc7eb70b8c50126b242dbd9c1320ed, type: 3}
       propertyPath: enemyPrefab
       value: 
       objectReference: {fileID: 6620198628899697096, guid: 120e742aa40eabd858b8576583d7c36e, type: 3}
@@ -59827,7 +59831,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1126957043}
   - component: {fileID: 1126957044}
-  - component: {fileID: 1126957046}
   m_Layer: 5
   m_Name: LevelCompleteUI
   m_TagString: Untagged
@@ -59862,7 +59865,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1126957042}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c3ae8ef70d9bc9a388e94f0c4201a09, type: 3}
   m_Name: 
@@ -59873,24 +59876,6 @@ MonoBehaviour:
   nextLevelButton: {fileID: 2130841184}
   watchedCollectibleId: shard_present
   nextSceneName: Future
-  starterAssetsInputs: {fileID: 1128650696}
---- !u!114 &1126957046
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1126957042}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe3ed3c16659e0ad4b7235f21d031bee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  root: {fileID: 1725295426}
-  titleText: {fileID: 294030251}
-  contentText: {fileID: 1383528862}
-  buttonText: {fileID: 617292979}
-  continueButton: {fileID: 2130841184}
   starterAssetsInputs: {fileID: 1128650696}
 --- !u!1001 &1128267939
 PrefabInstance:
@@ -68138,7 +68123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -111378,7 +111363,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -111402,7 +111387,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2130841185}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1126957044}
+        m_TargetAssemblyTypeName: LevelCompleteUI, Assembly-CSharp
+        m_MethodName: GoToNextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2130841185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112169,7 +112166,7 @@ Transform:
   m_GameObject: {fileID: 2145006469}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -59.1}
+  m_LocalPosition: {x: 0, y: 0, z: -60}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

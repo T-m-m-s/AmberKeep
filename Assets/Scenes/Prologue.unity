@@ -58766,8 +58766,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossTrack: {fileID: 8300000, guid: 9f59f66d25d6eb9499da86a84f99069b, type: 3}
+  bossHealthBarUI: {fileID: 0}
   playerTag: Player
   triggerOnce: 1
+  OnArenaEnter:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1102901415
 PrefabInstance:
   m_ObjectHideFlags: 0

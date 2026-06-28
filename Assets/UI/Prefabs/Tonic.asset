@@ -18,7 +18,7 @@ MonoBehaviour:
     bound for long patrols. (Buff: +1 Heal Charge)'
   icon: {fileID: 21300000, guid: 0a4fe84a56a91594c9274d20ceaaaaf7, type: 3}
   effectType: 5
-  effectValue: 0.1
+  effectValue: 3
   hasSecondaryEffect: 0
   secondaryEffectType: 0
   secondaryEffectValue: 0.1

@@ -18,7 +18,7 @@ MonoBehaviour:
     keep''s abandoned chapel. (Buff: +1 Heal Charge)'
   icon: {fileID: 21300000, guid: 0c0fa3cf927e94cd59444d9f5d8e69cc, type: 3}
   effectType: 5
-  effectValue: 0.1
+  effectValue: 2
   hasSecondaryEffect: 0
   secondaryEffectType: 0
   secondaryEffectValue: 0.1
