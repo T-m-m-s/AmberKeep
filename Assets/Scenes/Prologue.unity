@@ -45933,7 +45933,7 @@ MonoBehaviour:
   pauseRoot: {fileID: 1034562786}
   collectibleMenu: {fileID: 1571189686}
   mainMenuSceneName: MainMenu
-  starterAssetsInputs: {fileID: 0}
+  starterAssetsInputs: {fileID: 1442329669}
 --- !u!1001 &845789419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67902,13 +67902,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 845612537}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 845612539}
+        m_TargetAssemblyTypeName: PauseMenuUI, Assembly-CSharp
+        m_MethodName: SaveAndExit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
