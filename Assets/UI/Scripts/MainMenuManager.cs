@@ -13,6 +13,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
+        GameSettings.Apply();
         ShowMainMenu();
     }
 
