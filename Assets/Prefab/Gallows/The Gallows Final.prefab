@@ -12,9 +12,21 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: 3348730844142bb44afc1878594ad4aa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 100004, guid: 3348730844142bb44afc1878594ad4aa, type: 3}
       propertyPath: m_Name
       value: The Gallows Final
+      objectReference: {fileID: 0}
+    - target: {fileID: 100004, guid: 3348730844142bb44afc1878594ad4aa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 100004, guid: 3348730844142bb44afc1878594ad4aa, type: 3}
+      propertyPath: m_TagString
+      value: SurfaceWood
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: 3348730844142bb44afc1878594ad4aa, type: 3}
       propertyPath: m_LocalRotation.w
