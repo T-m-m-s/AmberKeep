@@ -13,9 +13,9 @@ namespace StarterAssets
         public float rollStaminaCost = 25f;
 
         [Header("Queue/Buffer")]
-        public float inputBufferWindow = 0.35f;   // usato quando NON stai rollando
-        public int maxQueuedRolls = 1;            // 1 = puoi concatenare 1 roll in coda
-        public float minRollGap = 0.05f;          // anti doppio start stesso frame
+        public float inputBufferWindow = 0.35f;
+        public int maxQueuedRolls = 1;
+        public float minRollGap = 0.05f;
 
         [Header("Combat Cancel")]
         public bool isAttacking = false;
@@ -58,16 +58,12 @@ namespace StarterAssets
 
         private void Update()
         {
-            // Se siamo nello stato di roll, ma è passato più di 1 secondo e non si è sbloccato...
             if (_isRolling && Time.time - _lastRollStartTime > 1.0f)
             {
-                // FIX: Aggiornato rollId in _rollId
                 Debug.LogWarning($"[PlayerRoll] DEADLOCK RILEVATO al roll id={_rollId}! Forzatura sblocco di emergenza.");
                 
-                // Reset manuale di tutte le variabili di blocco
                 _isRolling = false;
                 
-                // FIX: Aggiornato _movementCoroutine in _rollRoutine
                 if (_rollRoutine != null) StopCoroutine(_rollRoutine);
                 
                 if (_controller != null)
@@ -78,21 +74,17 @@ namespace StarterAssets
                 
                 _animator.applyRootMotion = false;
                 
-                // Svuota i trigger incastrati
                 _animator.ResetTrigger("Roll");
             }
 
-            // INPUT
             if (Keyboard.current != null && Keyboard.current.leftAltKey.wasPressedThisFrame)
             {
                 RequestRoll();
             }
 
-            // Tick buffer a terra
             if (_groundBufferTimer > 0f)
                 _groundBufferTimer -= Time.deltaTime;
 
-            // Se non sto rollando, prova a consumare richieste
             if (!_isRolling)
             {
                 TryConsumeRollRequest();
@@ -118,11 +110,9 @@ namespace StarterAssets
             bool hasRequest = _queuedRollCount > 0 || _groundBufferTimer > 0f;
             if (!hasRequest) return;
 
-            // Anti doppio start ravvicinato
             if (Time.time - _lastRollStartTime < minRollGap)
                 return;
 
-            // Gestione cancel attacco
             if (isAttacking)
             {
                 if (!canCancelAttack)
@@ -137,24 +127,20 @@ namespace StarterAssets
                 Log("Attack canceled into roll.");
             }
 
-            // sicurezza movement script
             if (_movementScript != null && !_movementScript.enabled)
             {
                 Log("Cannot consume request: movementScript disabled.");
                 return;
             }
 
-            // Consuma stamina SOLO quando il roll sta davvero per partire
             if (_stats != null && !_stats.ConsumeStamina(rollStaminaCost))
             {
                 Log("ROLL denied: no stamina.");
-                // consumo la richiesta per evitare loop infinito
                 if (_queuedRollCount > 0) _queuedRollCount--;
                 else _groundBufferTimer = 0f;
                 return;
             }
 
-            // Consuma UNA richiesta
             if (_queuedRollCount > 0) _queuedRollCount--;
             else _groundBufferTimer = 0f;
 
@@ -208,6 +194,8 @@ namespace StarterAssets
 
         private void ForceEndRoll(string reason)
         {
+            Log($"ROLL END ({reason}) id={_rollId} - Resettando capsula...");
+            
             _isRolling = false;
             _iframesActive = false;
 
@@ -219,13 +207,11 @@ namespace StarterAssets
 
             if (_controller != null)
             {
-                _controller.height = 1.8f;
-                _controller.center = new Vector3(0f, 0.93f, 0f);
+                _controller.height = 3.0f;
+                _controller.center = new Vector3(0f, 1.5f, 0f); 
             }
 
-            Log($"ROLL END ({reason}) id={_rollId} queued={_queuedRollCount} groundBuf={_groundBufferTimer:F2}");
-
-            // consumo immediato se c'è coda
+            _animator.SetTrigger("EndRoll"); 
             TryConsumeRollRequest();
         }
 
@@ -258,12 +244,10 @@ namespace StarterAssets
             _rollDirection = transform.forward;
         }
 
-        // Animation events opzionali
         public void OpenInvincibilityWindow(string _ = "") { _iframesActive = true; Log($"I-FRAMES ON id={_rollId}"); }
         public void CloseInvincibilityWindow(string _ = "") { _iframesActive = false; Log($"I-FRAMES OFF id={_rollId}"); }
         public void EndRollPhysicalMovement(string _ = "") { if (_isRolling) ForceEndRoll("AnimEvent"); }
 
-        // Attack events
         public void StartAttack(string _ = "") { isAttacking = true; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = false; }
         public void AllowRollCancel(string _ = "") { canCancelAttack = true; }
         public void EndAttack(string _ = "") { isAttacking = false; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = true; }

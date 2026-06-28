@@ -988,7 +988,7 @@ MonoBehaviour:
   patrolRadius: 8
   rotationSmoothSpeed: 8
   chaseDelay: 1
-  attack2Probability: 30
+  attack2Probability: 40
   minTimeBetweenAttacks: 2.5
   maxTimeBetweenAttacks: 3.5
 --- !u!114 &4378831135352319633
@@ -1068,10 +1068,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.25130275
-  m_Height: 2.859998
+  m_Radius: 0.34465873
+  m_Height: 3.1073222
   m_Direction: 1
-  m_Center: {x: 0.0012529268, y: 0.87880874, z: 0.010083013}
+  m_Center: {x: -0.044803962, y: 0.7551467, z: 0.010078339}
 --- !u!114 &2909153617152975722
 MonoBehaviour:
   m_ObjectHideFlags: 0

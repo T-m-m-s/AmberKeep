@@ -89,7 +89,7 @@ public class EnemyAI : MonoBehaviour
             if (animator != null) animator.SetFloat("Speed", 0f);
             
             chaseTimer = 0f; 
-            attackTimer = 0f; // Attacca istantaneamente la prima volta che entri nel raggio
+            attackTimer = 0f;
         }
         else
         {
@@ -124,7 +124,6 @@ public class EnemyAI : MonoBehaviour
 
     void LogicaAttacco(float distance)
     {
-        // 1. Rotazione per non farsi aggirare
         Vector3 lookDirection = player.position - transform.position;
         lookDirection.y = 0;
         if (lookDirection != Vector3.zero)
@@ -133,13 +132,11 @@ public class EnemyAI : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSmoothSpeed * Time.deltaTime);
         }
 
-        // 2. Il timer conta alla rovescia i secondi casuali che ha deciso di aspettare
         if (attackTimer > 0)
         {
             attackTimer -= Time.deltaTime;
         }
 
-        // 3. Esegue l'attacco
         if (distance <= attackRange && attackTimer <= 0)
         {
             if (animator != null)
@@ -149,11 +146,9 @@ public class EnemyAI : MonoBehaviour
                 else animator.SetTrigger("Attack1");
             }
             
-            // Appena attaccato, ricalcola quanto tempo casuale rimanere in guardia
             attackTimer = Random.Range(minTimeBetweenAttacks, maxTimeBetweenAttacks);
         }
 
-        // 4. Controllo di uscita per l'inseguimento (con delay)
         if (distance > attackRange)
         {
             chaseTimer += Time.deltaTime;
@@ -161,8 +156,6 @@ public class EnemyAI : MonoBehaviour
         }
         else
         {
-            // FIX: Se il player esce di pochissimo dal raggio ma ci rientra subito (prima che scada il chaseDelay),
-            // il nemico non sta a pensarci e resetta il timer per tirare subito una mazzata.
             if (chaseTimer > 0f)
             {
                 attackTimer = 0f; 

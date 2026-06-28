@@ -911,7 +911,7 @@ MonoBehaviour:
   patrolRadius: 8
   rotationSmoothSpeed: 8
   chaseDelay: 1
-  attack2Probability: 30
+  attack2Probability: 40
   minTimeBetweenAttacks: 2.5
   maxTimeBetweenAttacks: 4
 --- !u!114 &5481470866484848252

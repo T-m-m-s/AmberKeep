@@ -1086,7 +1086,7 @@ MonoBehaviour:
   player: {fileID: 0}
   meleeRange: 8
   spitRange: 20
-  timeBetweenAttacks: 1.8
+  timeBetweenAttacks: 1.6
   weaponCollider: {fileID: 195833751414026650}
   playerLayer:
     serializedVersion: 2
@@ -1266,8 +1266,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.4413257, y: 1.7056965, z: 19.928722}
-  m_Center: {x: 0.032801997, y: -0.35284802, z: 3.1409655}
+  m_Size: {x: 3.200787, y: 3.1050527, z: 21.613722}
+  m_Center: {x: 0.021406455, y: 0.03176716, z: 3.582938}
 --- !u!114 &1207897577488317657
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,7 +10,7 @@ public class BossInfinianAI : MonoBehaviour
     private Animator anim;
 
     [Header("Distanze di Combattimento")]
-    public float attackRange = 18f; // Distanza ideale per lanciare magie
+    public float attackRange = 18f;
     
     [Header("Tempi")]
     public float timeBetweenAttacks = 2.5f;
@@ -19,15 +19,14 @@ public class BossInfinianAI : MonoBehaviour
     [Header("Punti di Lancio (Spawn Points)")]
     [Tooltip("Inserire i Transform figli delle mani. Indici suggeriti:\n0 = Top Right\n1 = Top Left\n2 = Bottom Right\n3 = Bottom Left")]
     public Transform[] handCastPoints; 
-    public Transform chestCastPoint; // Punto centrale per l'attacco a 4 mani
+    public Transform chestCastPoint;
 
     [Header("Prefabs Incantesimi")]
-    public GameObject basicProjectilePrefab;     // Attacchi 0 e 1
-    public GameObject massiveProjectilePrefab;   // Attacco 2
-    public GameObject selfAoEPrefab;             // Attacco 3
-    public GameObject delayedGroundAoEPrefab;    // Attacco 4
+    public GameObject basicProjectilePrefab;
+    public GameObject massiveProjectilePrefab;
+    public GameObject selfAoEPrefab;
+    public GameObject delayedGroundAoEPrefab;
 
-    // Variabili di stato
     private bool isAttacking = false;
     private bool isDead = false;
 
@@ -51,7 +50,6 @@ public class BossInfinianAI : MonoBehaviour
 
         if (isAttacking)
         {
-            // Failsafe per sbloccare l'animazione se si incastra
             if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) 
             {
                 Debug.Log("Forzato sblocco manuale!");
@@ -66,7 +64,6 @@ public class BossInfinianAI : MonoBehaviour
 
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        // Movimento: se è fuori range si avvicina, altrimenti si ferma e mira il player
         if (distanceToPlayer > attackRange)
         {
             agent.isStopped = false;
@@ -90,13 +87,11 @@ public class BossInfinianAI : MonoBehaviour
 
     void DecideAttack(float distance)
     {
-        // Seleziona casualmente uno dei 5 attacchi (da 0 a 4)
         int randomAttack = Random.Range(0, 5);
         
-        // Logica di sicurezza: Non fare l'AoE su se stesso se il player è troppo lontano (es. > 8 metri)
         if (randomAttack == 3 && distance > 8f) 
         {
-            randomAttack = 4; // Sostituisci con l'attacco mirato a terra
+            randomAttack = 4;
         }
 
         TriggerAttack(randomAttack);
@@ -110,12 +105,6 @@ public class BossInfinianAI : MonoBehaviour
         
         attackTimer = timeBetweenAttacks;
     }
-
-    // ==========================================
-    // --- EVENTI ANIMAZIONE: LANCIO MAGIE ---
-    // ==========================================
-
-    // Richiamato per Attacco Singolo e Attacco Doppio. Nell'Animation Event imposta il campo "Int" a 0 (Destra) o 1 (Sinistra)
 
     public void CastSpellFromHand(int handIndex)
 {
@@ -168,36 +157,28 @@ public void CastDelayedGroundAoE()
     }
 }
 
-    // Da posizionare SEMPRE alla fine di ogni singola clip di animazione di attacco
     public void FinishAttack()
     {
         isAttacking = false;
         anim.ResetTrigger("Attack");
     }
 
-    // ==========================================
-    // --- GESTIONE MORTE ---
-    // ==========================================
-
     public void Die()
     {
         if (isDead) return;
         isDead = true;
         
-        // 1. Ferma AI, logiche in corso e fai partire l'animazione
         isAttacking = false;
         agent.isStopped = true;
         agent.enabled = false; 
         anim.SetTrigger("Death"); 
         
-        // 2. Disabilita TUTTI i collider per evitare ostruzioni del corpo morto
         Collider[] colliders = GetComponentsInChildren<Collider>();
         foreach (Collider col in colliders)
         {
             col.enabled = false;
         }
 
-        // 3. Disabilita questo script e prepara la distruzione
         this.enabled = false; 
         Destroy(gameObject, 5f); 
     }

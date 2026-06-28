@@ -6,15 +6,13 @@ public class InstantAoE : MonoBehaviour
     [Header("Impostazioni Esplosione")]
     public float radius = 5f;
     public int damage = 30;
-    public float visualLifeTime = 2f; // Quanto tempo serve all'effetto visivo per sparire
+    public float visualLifeTime = 2f;
     public LayerMask playerLayer;
 
     void Start()
     {
-        // 1. Esplode e fa danni nel momento esatto in cui nasce
         Detonate();
         
-        // 2. Si autodistrugge dopo aver lasciato il tempo alle particelle di svanire
         Destroy(gameObject, visualLifeTime);
     }
 
@@ -27,7 +25,6 @@ public void SetOwner(GameObject newOwner)
 
     void Detonate()
     {
-        // Trova tutto ciò che è nel raggio dell'esplosione
         Collider[] hits = Physics.OverlapSphere(transform.position, radius, playerLayer);
 
         foreach (Collider hit in hits)
@@ -41,14 +38,12 @@ public void SetOwner(GameObject newOwner)
                 PlayerRoll rollScript = pStats.GetComponent<PlayerRoll>();
                 Animator playerAnimator = pStats.GetComponent<Animator>();
 
-                // CONTROLLO SCHIVATA (I-Frames)
                 if (rollScript != null && rollScript.IsRolling)
                 {
                     Debug.Log($"[{Time.time}] Esplosione schivata con il roll!");
-                    continue; // Salta questo bersaglio e passa al prossimo (se c'è)
+                    continue;
                 }
 
-                // CONTROLLO PARATA
                 bool isBlocking = playerAnimator != null && playerAnimator.GetBool("Blocking");
                 if (isBlocking)
                 {
@@ -63,7 +58,6 @@ public void SetOwner(GameObject newOwner)
                     }
                 }
 
-                // DANNO APPLICATO
                 pStats.TakeDamage(damage, owner != null ? owner : gameObject);
                 Debug.Log($"[{Time.time}] Il Player è stato travolto dall'AoE per {damage} danni!");
             }

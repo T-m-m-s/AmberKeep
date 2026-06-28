@@ -39,7 +39,6 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
-        // 1. GESTIONE TIMER E COOLDOWN
         if (_lightAttackBufferTimer > 0f) _lightAttackBufferTimer -= Time.deltaTime;
         if (_heavyAttackBufferTimer > 0f) _heavyAttackBufferTimer -= Time.deltaTime;
         if (_attackCooldown > 0f) _attackCooldown -= Time.deltaTime;
@@ -53,11 +52,6 @@ public class PlayerAttack : MonoBehaviour
 
         bool isRolling = rollScript != null && rollScript.IsRolling;
 
-        // ====================================================================
-        // SINERGIA ROLL-ATTACCO: LA SCHIVATA HA LA PRIORITÀ ASSOLUTA
-        // Se premo Alt, svuoto i colpi in canna per evitare attacchi accidentali post-roll
-        // ====================================================================
-        // GESTIONE ROTAZIONE VERSO IL BERSAGLIO
         if (lockedTarget != null && !isRolling)
         {
             Vector3 targetDirection = lockedTarget.position - transform.position;
@@ -82,7 +76,6 @@ public class PlayerAttack : MonoBehaviour
                 bool wantsToBlock = Mouse.current.rightButton.isPressed;
                 animator.SetBool("Blocking", wantsToBlock && !IsAttacking);
                 bool isBlocking = animator.GetBool("Blocking");
-// 2. RIEMPIMENTO DEL BUFFER DI ATTACCO
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
                     if (Keyboard.current.shiftKey.isPressed)
@@ -92,12 +85,8 @@ public class PlayerAttack : MonoBehaviour
                 }
                 if (!isBlocking)
                 {
-                    // 3. CONSUMO DEL BUFFER E CONCATENAZIONE (COMBO)
-                    // Partiamo solo se abbiamo qualcosa nel buffer E il cooldown anti-spam è finito
                     if ((_lightAttackBufferTimer > 0f || _heavyAttackBufferTimer > 0f) && _attackCooldown <= 0f)
                     {
-                        // Controllo se sono a un punto dell'animazione in cui posso scatenare la combo successiva.
-                        // NOTA: Ho aggiunto "> 0.1f" per evitare che l'attacco riparta a ripetizione nel primissimo frame
                         bool canCombo = !IsAttacking || 
                                         (stateInfo0.normalizedTime > 0.1f && stateInfo0.normalizedTime < 0.85f) || 
                                         (stateInfo1.normalizedTime > 0.1f && stateInfo1.normalizedTime < 0.85f);
@@ -108,11 +97,10 @@ public class PlayerAttack : MonoBehaviour
                             {
                                 if (_stats == null || _stats.ConsumeStamina(heavyAttackStaminaCost))
                                 {
-                                    animator.ResetTrigger("Attack_H"); // Pulisce i trigger vecchi
+                                    animator.ResetTrigger("Attack_H");
                                     animator.SetTrigger("Attack_H");
-                                    _attackCooldown = 0.4f; // Inizia il cooldown anti-spam
+                                    _attackCooldown = 0.4f;
                                 }
-                                // A prescindere dalla stamina, consumiamo i buffer per non restare bloccati
                                 _heavyAttackBufferTimer = 0f;
                                 _lightAttackBufferTimer = 0f;
                             }
@@ -120,9 +108,9 @@ public class PlayerAttack : MonoBehaviour
                             {
                                 if (_stats == null || _stats.ConsumeStamina(attackStaminaCost))
                                 {
-                                    animator.ResetTrigger("Attack"); // Pulisce i trigger vecchi
+                                    animator.ResetTrigger("Attack");
                                     animator.SetTrigger("Attack");
-                                    _attackCooldown = 0.4f; // Inizia il cooldown anti-spam
+                                    _attackCooldown = 0.4f;
                                 }
                                 _lightAttackBufferTimer = 0f;
                                 _heavyAttackBufferTimer = 0f;

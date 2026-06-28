@@ -10,15 +10,14 @@ public class BossAmberDragonkinAI : MonoBehaviour
     private Animator anim;
 
     [Header("Distanze di Combattimento")]
-    public float meleeRange = 4.5f;     // Distanza per gli attacchi base con le ali
-    public float projectileRange = 12f; // Distanza per l'attacco ranged
+    public float meleeRange = 4.5f;
+    public float projectileRange = 12f;
     
     [Header("Tempi")]
     public float timeBetweenAttacks = 2.5f;
     private float attackTimer;
 
     [Header("Gestione Hitbox Ali (Melee)")]
-    // Usiamo gli array [] per contenere tutti i collider delle singole ossa
     public Collider[] leftWingColliders;          
     public Collider[] rightWingColliders;
     
@@ -28,15 +27,12 @@ public class BossAmberDragonkinAI : MonoBehaviour
 
     [Header("Setup Attacco Ranged")]
     public GameObject projectilePrefab;            
-    public Transform shootSpawnPoint; // Il punto da cui lancia il proiettile (es. bocca o petto)
-
+    public Transform shootSpawnPoint; 
     [Header("Setup Attacco AoE (Schianto)")]
-    public Transform slamImpactPoint; // Punto a terra (es. tra i piedi del boss) in cui si genera l'onda d'urto
+    public Transform slamImpactPoint; 
     public float slamRadius = 3.5f;            
     public int slamDamage = 40;              
     public LayerMask playerLayer;     
-
-    // Variabili di stato
     private bool isAttacking = false;
     private bool isDead = false;
 
@@ -187,14 +183,11 @@ public class BossAmberDragonkinAI : MonoBehaviour
     {
         if (slamImpactPoint == null) return;
 
-        // Genera la sfera di impatto nel frame esatto in cui il boss tocca terra
         Collider[] hits = Physics.OverlapSphere(slamImpactPoint.position, slamRadius, playerLayer);
         
         foreach (Collider hit in hits)
         {
             Debug.Log("L'onda d'urto del boss alato ha colpito: " + hit.name);
-            // Scommenta la riga sotto per applicare il danno al giocatore
-            // hit.GetComponent<PlayerStats>()?.TakeDamage(slamDamage);
         }
     }
 

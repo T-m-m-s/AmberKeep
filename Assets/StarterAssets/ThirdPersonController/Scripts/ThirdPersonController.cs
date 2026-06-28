@@ -192,7 +192,15 @@ namespace StarterAssets
         private void Move()
         {
             PlayerRoll rollScript = GetComponent<PlayerRoll>();
-        if (rollScript != null && rollScript.IsRolling) return;
+            if (rollScript != null && rollScript.IsRolling) 
+            {
+                // Importante: applichiamo comunque la gravità anche durante il roll, 
+                // altrimenti il player fluttua se inizia il roll in aria!
+                _controller.Move(new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+                return; 
+            }
+
+            if (rollScript != null && rollScript.IsRolling) return;
             float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 
             PlayerAttack attackScript = GetComponent<PlayerAttack>();

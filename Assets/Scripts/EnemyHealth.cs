@@ -10,8 +10,7 @@ namespace StarterAssets
         public int currentHealth;
 
         [Header("Eventi (Generici)")]
-        // Passa due dati: (vitaCorrente, vitaMassima) alla barra della vita
-          public UnityEvent<int, int> OnHealthChanged;
+        public UnityEvent<int, int> OnHealthChanged;
         public UnityEvent OnDeath;
 
         private bool _isDead = false;
@@ -30,7 +29,6 @@ namespace StarterAssets
           currentHealth -= damage;
           currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
-          // Notifica il cambio vita alla barra UI (se registrata)
           OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
           if (currentHealth <= 0)
@@ -49,7 +47,6 @@ namespace StarterAssets
 
           BossShardDrop shardDrop = GetComponent<BossShardDrop>();
 
-          // Controllo Boss: Amber Dragonkin
           BossAmberDragonkinAI amberBoss = GetComponent<BossAmberDragonkinAI>();
           if (amberBoss != null)
           {
@@ -58,7 +55,6 @@ namespace StarterAssets
             return;
           }
 
-          // Controllo Boss: Skeleton
           BossSkeletonAI skeletonBoss = GetComponent<BossSkeletonAI>();
           if (skeletonBoss != null)
           {
@@ -67,7 +63,6 @@ namespace StarterAssets
             return;
           }
 
-          // Controllo Boss: Infinian
           BossInfinianAI casterBoss = GetComponent<BossInfinianAI>();
           if (casterBoss != null)
           {

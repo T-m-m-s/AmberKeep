@@ -416,8 +416,6 @@ private void Die()
   {
     yield return new WaitForSeconds(respawnDelay);
 
-    // FIX TELECAMERA: Sgancia il lock-on e resetta la visuale 
-    // un attimo prima di riposizionare il giocatore al checkpoint
     LockOnSystem lockOn = GetComponent<LockOnSystem>();
     if (lockOn != null)
     {

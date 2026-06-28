@@ -69,12 +69,9 @@ public class LockOnSystem : MonoBehaviour
         if (lockOnIcon != null)
             lockOnIcon.gameObject.SetActive(false);
 
-        ForceReset(); // Assicuriamoci che tutto sia resettato al via
+        ForceReset();
     }
 
-    // ==========================================
-    // FIX RESPAWN: Eventi di accensione/spegnimento
-    // ==========================================
     void OnEnable()
     {
         ForceReset();
@@ -85,9 +82,6 @@ public class LockOnSystem : MonoBehaviour
         ForceReset();
     }
 
-    /// <summary>
-    /// Forza lo sgancio totale, utile da chiamare via script al respawn o morte
-    /// </summary>
     public void ForceReset()
     {
         DisableLockOn();
@@ -97,7 +91,6 @@ public class LockOnSystem : MonoBehaviour
 
     void Update()
     {
-        // FAILSAFE: Se l'icona è accesa (quindi eravamo in lock), ma il bersaglio è null (distrutto)
         if (lockOnIcon != null && lockOnIcon.gameObject.activeSelf) 
         {
             if (currentTarget == null || !currentTarget.gameObject.activeInHierarchy)
@@ -163,7 +156,7 @@ public class LockOnSystem : MonoBehaviour
         Transform closestEnemy = null;
         float closestDistance = Mathf.Infinity;
 
-        if (mainCamera == null) mainCamera = Camera.main; // Prevenzione errori
+        if (mainCamera == null) mainCamera = Camera.main;
 
         foreach (Collider hit in hits)
         {
@@ -194,7 +187,6 @@ public class LockOnSystem : MonoBehaviour
         if (lockOnIcon != null) lockOnIcon.gameObject.SetActive(true);
         if (attackScript != null) attackScript.lockedTarget = currentTarget;
         
-        // Verifica null prima di usare GetComponent sul bersaglio
         if (currentTarget != null)
         {
             currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(true);
