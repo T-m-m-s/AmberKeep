@@ -71,13 +71,17 @@ public class PauseMenuUI : MonoBehaviour
       Cursor.visible = false;
       SetLookInputEnabled(true);
     }
-    public void SaveAndExit()
-    {
-      SaveGame();
 
-      Time.timeScale = 1f;
-      SceneManager.LoadScene(mainMenuSceneName);
-    }
+    public void SaveAndExit()
+{
+    Debug.Log("PauseMenuUI.SaveAndExit() chiamato");
+
+    SaveGame();
+
+    Time.timeScale = 1f;
+    Debug.Log($"Carico scena: {mainMenuSceneName}");
+    SceneManager.LoadScene(mainMenuSceneName);
+}
 
     private void SaveGame()
     {

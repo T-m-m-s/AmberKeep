@@ -50654,7 +50654,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 917706802}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1564621058}
+        m_TargetAssemblyTypeName: PauseMenuUI, Assembly-CSharp
+        m_MethodName: SaveAndExit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &917706802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59411,6 +59423,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1793610332}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Future4
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -124
@@ -73951,6 +73967,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1793610332}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Future2
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.037001
@@ -85781,8 +85801,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseRoot: {fileID: 1415746833}
   collectibleMenu: {fileID: 2022965338}
-  mainMenuSceneName: MainMenu
-  starterAssetsInputs: {fileID: 0}
+  mainMenuSceneName: Main Menu
+  starterAssetsInputs: {fileID: 4233273667998565555}
 --- !u!1001 &1568312408
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90997,6 +91017,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1793610332}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Future3
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -62.5
@@ -103153,6 +103177,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1793610332}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Future1
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -64.5

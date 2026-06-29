@@ -12,6 +12,7 @@ public static class SaveSystem
     private const string SavePosZKey = "SavePosZ";
     private const string SaveRotYKey = "SaveRotY";
     private const string CollectiblesKey = "CollectedCollectibles";
+    private const string ActivatedLeversKey = "ActivatedLevers";
 
     private static bool pendingLoad;
 
@@ -34,6 +35,47 @@ public static class SaveSystem
     {
         pendingLoad = false;
     }
+
+    public static void SaveLeverActivated(string sceneName, string leverId)
+{
+    if (string.IsNullOrWhiteSpace(sceneName) || string.IsNullOrWhiteSpace(leverId))
+        return;
+
+    HashSet<string> entries = GetSavedLeverEntries();
+    string entry = $"{sceneName}:{leverId}";
+
+    if (entries.Add(entry))
+    {
+        PlayerPrefs.SetString(ActivatedLeversKey, string.Join("|", entries));
+        PlayerPrefs.Save();
+    }
+}
+
+public static bool IsLeverActivated(string sceneName, string leverId)
+{
+    if (string.IsNullOrWhiteSpace(sceneName) || string.IsNullOrWhiteSpace(leverId))
+        return false;
+
+    return GetSavedLeverEntries().Contains($"{sceneName}:{leverId}");
+}
+
+private static HashSet<string> GetSavedLeverEntries()
+{
+    string raw = PlayerPrefs.GetString(ActivatedLeversKey, string.Empty);
+    HashSet<string> result = new();
+
+    if (string.IsNullOrWhiteSpace(raw))
+        return result;
+
+    string[] parts = raw.Split('|');
+    foreach (string part in parts)
+    {
+        if (!string.IsNullOrWhiteSpace(part))
+            result.Add(part);
+    }
+
+    return result;
+}
 
     public static void SaveGame()
     {
@@ -122,6 +164,7 @@ public static class SaveSystem
         PlayerPrefs.DeleteKey(SavePosZKey);
         PlayerPrefs.DeleteKey(SaveRotYKey);
         PlayerPrefs.DeleteKey(CollectiblesKey);
+        PlayerPrefs.DeleteKey(ActivatedLeversKey);
         PlayerPrefs.Save();
     }
 }

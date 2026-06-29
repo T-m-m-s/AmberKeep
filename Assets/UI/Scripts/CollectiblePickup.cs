@@ -21,6 +21,8 @@ public class CollectiblePickup : MonoBehaviour
   private bool playerInside;
   private bool collected;
 
+  public string CollectibleId => collectibleData != null ? collectibleData.id : string.Empty;
+
   private void Awake()
   {
     Collider col = GetComponent<Collider>();

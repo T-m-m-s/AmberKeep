@@ -5445,6 +5445,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1130597940}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Past2
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.58
@@ -21513,6 +21517,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1130597940}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: LEver_Past5
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -62.5
@@ -61345,6 +61353,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1130597940}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Past1
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -125.09033
@@ -71392,8 +71404,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseRoot: {fileID: 536667329}
   collectibleMenu: {fileID: 1739753192}
-  mainMenuSceneName: MainMenu
-  starterAssetsInputs: {fileID: 0}
+  mainMenuSceneName: Main Menu
+  starterAssetsInputs: {fileID: 1795646818}
 --- !u!1001 &1299814027
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -75687,6 +75699,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1130597940}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Past3
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -56.82
@@ -110037,6 +110053,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1130597940}
     m_Modifications:
+    - target: {fileID: 6787904102950441935, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
+      propertyPath: leverId
+      value: Lever_Past4
+      objectReference: {fileID: 0}
     - target: {fileID: 8275838874238957987, guid: 4327bb6903ed4b9fcade470027c741ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -131.5

@@ -8,6 +8,11 @@ public class LevelLeverManager : MonoBehaviour
 
     private int activatedCount;
 
+    private void Start()
+{
+    RefreshState();
+}
+
     private void Awake()
     {
         activatedCount = 0;
@@ -55,6 +60,20 @@ public class LevelLeverManager : MonoBehaviour
             );
         }
     }
+
+private void RefreshState()
+{
+    activatedCount = 0;
+
+    foreach (var lever in levers)
+    {
+        if (lever != null && lever.IsActivated)
+            activatedCount++;
+    }
+
+    if (activatedCount >= levers.Count && bossDoor != null)
+        bossDoor.UnlockAndOpen();
+}
 
     public int ActivatedCount => activatedCount;
     public int TotalLevers => levers.Count;

@@ -46,6 +46,9 @@ public class MainMenuManager : MonoBehaviour
   {
     SaveSystem.ClearSave();
 
+    if (CollectiblesInventory.Instance != null)
+        CollectiblesInventory.Instance.ClearAll();
+
     if (storySequenceUI != null && newGameSequence != null)
     {
       storySequenceUI.ShowSequence(newGameSequence, () =>
