@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 5244659817251609050}
   - component: {fileID: 4703413329513132220}
   - component: {fileID: 7739132468819761320}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BathTub
-  m_TagString: Untagged
+  m_TagString: SurfaceWood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

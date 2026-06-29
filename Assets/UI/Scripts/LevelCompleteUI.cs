@@ -21,6 +21,9 @@ public class LevelCompleteUI : MonoBehaviour
     [Header("Input")]
     [SerializeField] private StarterAssetsInputs starterAssetsInputs;
 
+    [SerializeField] private StorySequenceUI storySequenceUI;
+[SerializeField] private StorySequenceData storySequence;
+
     private bool shown;
 
     private void Start()
@@ -58,27 +61,32 @@ public class LevelCompleteUI : MonoBehaviour
         Show();
     }
 
-    public void Show()
+public void Show()
+{
+    shown = true;
+
+    MusicManager.Instance?.StopMusic();
+
+    if (storySequenceUI != null && storySequence != null)
     {
-        shown = true;
-
-        if (titleText != null)
-            titleText.text = "Level Completed";
-
-        if (detailsText != null)
-            detailsText.text = "Time Shard collected";
-
-        if (root != null)
-            root.SetActive(true);
-        
-        MusicManager.Instance?.StopMusic();
-
-        Time.timeScale = 0f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        SetLookInputEnabled(false);
+        storySequenceUI.ShowSequence(storySequence, GoToNextLevel);
+        return;
     }
 
+    if (titleText != null)
+        titleText.text = "Level Completed";
+
+    if (detailsText != null)
+        detailsText.text = "Time Shard collected";
+
+    if (root != null)
+        root.SetActive(true);
+
+    Time.timeScale = 0f;
+    Cursor.lockState = CursorLockMode.None;
+    Cursor.visible = true;
+    SetLookInputEnabled(false);
+}
     public void GoToNextLevel()
     {
         Debug.Log("--- IL BOTTONE FUNZIONA! Tentativo di caricamento scena: " + nextSceneName); // <--- AGGIUNGI QUESTO

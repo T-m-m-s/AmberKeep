@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 6442893645948660110}
   - component: {fileID: 4740065241720467663}
   - component: {fileID: 145994921721049261}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_Staircase
-  m_TagString: Untagged
+  m_TagString: SurfaceStone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

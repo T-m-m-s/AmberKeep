@@ -3,15 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class PrologueBossTransition : MonoBehaviour
 {
-    [SerializeField] private StoryTransitionUI transitionUI;
+    [SerializeField] private StorySequenceUI storySequenceUI;
+    [SerializeField] private StorySequenceData storySequence;
     [SerializeField] private string nextSceneName = "Present";
-
-    [Header("Testi")]
-    [SerializeField] private string screenTitle = "Amber Keep";
-    [TextArea(2, 6)]
-    [SerializeField] private string screenMessage =
-        "You were not meant to win this battle.\nYour fall fractures time.";
-    [SerializeField] private string buttonLabel = "Wake Up";
 
     private bool triggered;
 
@@ -22,16 +16,15 @@ public class PrologueBossTransition : MonoBehaviour
 
         triggered = true;
 
-        // SFUMA LA MUSICA DEL BOSS!
         MusicManager.Instance?.StopMusic();
 
-        if (transitionUI == null)
+        if (storySequenceUI != null && storySequence != null)
         {
-            SceneManager.LoadScene(nextSceneName);
+            storySequenceUI.ShowSequence(storySequence, LoadNextScene);
             return true;
         }
 
-        transitionUI.Show(screenTitle, screenMessage, buttonLabel, LoadNextScene);
+        LoadNextScene();
         return true;
     }
 

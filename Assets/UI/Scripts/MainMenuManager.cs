@@ -3,51 +3,63 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
-    [Header("Panels")]
-    [SerializeField] private GameObject menuBox;
-    [SerializeField] private GameObject optionsPanel;
-    [SerializeField] private GameObject loadGamePanel;
+  [Header("Panels")]
+  [SerializeField] private GameObject menuBox;
+  [SerializeField] private GameObject optionsPanel;
+  [SerializeField] private GameObject loadGamePanel;
 
-    [Header("Scenes")]
-    [SerializeField] private string firstGameplaySceneName = "Tutorial";
+  [Header("Scenes")]
+  [SerializeField] private string firstGameplaySceneName = "Tutorial";
+  [SerializeField] private StorySequenceUI storySequenceUI;
+  [SerializeField] private StorySequenceData newGameSequence;
 
-    private void Start()
+  private void Start()
+  {
+    GameSettings.Apply();
+    ShowMainMenu();
+  }
+
+  public void ShowMainMenu()
+  {
+    menuBox.SetActive(true);
+    optionsPanel.SetActive(false);
+    loadGamePanel.SetActive(false);
+  }
+
+  public void OpenOptions()
+  {
+    menuBox.SetActive(false);
+    optionsPanel.SetActive(true);
+    loadGamePanel.SetActive(false);
+  }
+
+  public void OpenLoadGame()
+  {
+    if (!SaveSystem.HasSave())
+      return;
+
+    SaveSystem.RequestLoad();
+    SceneManager.LoadScene(SaveSystem.GetSavedScene());
+  }
+
+  public void NewGame()
+  {
+    SaveSystem.ClearSave();
+
+    if (storySequenceUI != null && newGameSequence != null)
     {
-        GameSettings.Apply();
-        ShowMainMenu();
+      storySequenceUI.ShowSequence(newGameSequence, () =>
+          {
+          SceneManager.LoadScene(firstGameplaySceneName);
+          });
+      return;
     }
 
-    public void ShowMainMenu()
-    {
-        menuBox.SetActive(true);
-        optionsPanel.SetActive(false);
-        loadGamePanel.SetActive(false);
-    }
+    SceneManager.LoadScene(firstGameplaySceneName);
+  }
 
-    public void OpenOptions()
-    {
-        menuBox.SetActive(false);
-        optionsPanel.SetActive(true);
-        loadGamePanel.SetActive(false);
-    }
-
-    public void OpenLoadGame()
-    {
-        if (!SaveSystem.HasSave())
-            return;
-
-        SaveSystem.RequestLoad();
-        SceneManager.LoadScene(SaveSystem.GetSavedScene());
-    }
-
-    public void NewGame()
-    {
-        SaveSystem.ClearSave();
-        SceneManager.LoadScene(firstGameplaySceneName);
-    }
-
-    public void QuitGame()
-    {
-        Application.Quit();
-    }
+  public void QuitGame()
+  {
+    Application.Quit();
+  }
 }
