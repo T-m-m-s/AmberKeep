@@ -20,7 +20,7 @@ MonoBehaviour:
 '
   icon: {fileID: 21300000, guid: 913d1d3fb6fcd75ed83fe1ba963fcf55, type: 3}
   effectType: 2
-  effectValue: 0.15
+  effectValue: 0.2
   hasSecondaryEffect: 0
   secondaryEffectType: 0
   secondaryEffectValue: 0.1
