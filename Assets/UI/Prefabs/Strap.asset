@@ -18,7 +18,7 @@ MonoBehaviour:
     and endurance. (Buff: +10% Max Stamina)'
   icon: {fileID: 21300000, guid: 9563858fbcc0663ac997aaacaebcb954, type: 3}
   effectType: 2
-  effectValue: 0.1
+  effectValue: 0.15
   hasSecondaryEffect: 0
   secondaryEffectType: 0
   secondaryEffectValue: 0.1
