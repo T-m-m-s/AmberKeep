@@ -22,7 +22,7 @@ public class LevelCompleteUI : MonoBehaviour
     [SerializeField] private StarterAssetsInputs starterAssetsInputs;
 
     [SerializeField] private StorySequenceUI storySequenceUI;
-[SerializeField] private StorySequenceData storySequence;
+    [SerializeField] private StorySequenceData storySequence;
 
     private bool shown;
 

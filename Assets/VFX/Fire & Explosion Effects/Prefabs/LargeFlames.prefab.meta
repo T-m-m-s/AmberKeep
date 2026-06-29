@@ -1,8 +1,16 @@
 fileFormatVersion: 2
-guid: e82acb0ca17b517339d1c17dc1a2474b
+guid: bb98861c48ad2024ca93498c7dd93a6c
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 100100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Prefabs/LargeFlames.prefab
+  uploadId: 691001

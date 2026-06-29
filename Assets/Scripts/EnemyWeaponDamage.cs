@@ -47,6 +47,8 @@ public class EnemyWeaponDamage : MonoBehaviour
             Debug.Log($"Il Player ha subito {damageAmount} danni!");
             hasHitThisAttack = true;
 
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.getHitClip);
+
             PlayerStats pStats = other.GetComponent<PlayerStats>();
             if (pStats != null)
             {

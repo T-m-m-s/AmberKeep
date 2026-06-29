@@ -158,6 +158,8 @@ namespace StarterAssets
 
             ComputeRollDirection();
 
+            AudioManager.Instance.PlaySFXVaried(AudioManager.Instance.rollClip);
+
             _animator.SetBool("Blocking", false);
             _animator.ResetTrigger("Roll");
             _animator.SetTrigger("Roll");

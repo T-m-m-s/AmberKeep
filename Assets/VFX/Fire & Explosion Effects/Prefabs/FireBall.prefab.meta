@@ -1,8 +1,16 @@
 fileFormatVersion: 2
-guid: 8b216ff6bd4a785b7a8e90a6df359a34
+guid: a990e3ac1318b834488c784d851f42a9
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 100100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Prefabs/FireBall.prefab
+  uploadId: 691001

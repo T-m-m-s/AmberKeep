@@ -1086,7 +1086,7 @@ MonoBehaviour:
   player: {fileID: 0}
   meleeRange: 8
   spitRange: 20
-  timeBetweenAttacks: 1.6
+  timeBetweenAttacks: 2
   weaponCollider: {fileID: 195833751414026650}
   playerLayer:
     serializedVersion: 2

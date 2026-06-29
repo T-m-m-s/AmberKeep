@@ -42,6 +42,8 @@ namespace StarterAssets
           if (_isDead) return;
           _isDead = true;
 
+          AudioManager.Instance.PlaySFX(AudioManager.Instance.enemyKillClip);
+
           OnDeath?.Invoke();
           Debug.Log($"{gameObject.name} è stato sconfitto!");
 

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9406cbb8547d42a7680bff54c7d9f101
+guid: dea2509f9a4d25646855f7b8fedfe191
 TextureImporter:
   fileIDToRecycleName: {}
   externalObjects: {}
@@ -93,3 +93,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/Ramp02.png
+  uploadId: 691001

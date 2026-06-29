@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ae8070efd887f61a7833fc6a42f1079a
+guid: abae5aff661c865459feb3f058a09ae9
 TextureImporter:
   fileIDToRecycleName: {}
   externalObjects: {}
@@ -84,3 +84,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/MedumFlame02.tif
+  uploadId: 691001

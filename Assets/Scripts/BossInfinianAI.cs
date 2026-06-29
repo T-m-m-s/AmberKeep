@@ -107,55 +107,68 @@ public class BossInfinianAI : MonoBehaviour
     }
 
     public void CastSpellFromHand(int handIndex)
-{
-    if (handIndex < 0 || handIndex >= handCastPoints.Length) return;
-    if (handCastPoints[handIndex] == null || basicProjectilePrefab == null) return;
-
-    Vector3 aimDir = (player.position + Vector3.up * 1.5f) - handCastPoints[handIndex].position;
-    GameObject spell = Instantiate(
-        basicProjectilePrefab,
-        handCastPoints[handIndex].position,
-        Quaternion.LookRotation(aimDir)
-    );
-
-    spell.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
-}
-
-public void CastMassiveSpell()
-{
-    if (massiveProjectilePrefab != null && chestCastPoint != null)
     {
-        Vector3 aimDir = (player.position + Vector3.up * 1.5f) - chestCastPoint.position;
+        if (handIndex < 0 || handIndex >= handCastPoints.Length) return;
+        if (handCastPoints[handIndex] == null || basicProjectilePrefab == null) return;
+
+        Vector3 aimDir = (player.position + Vector3.up * 1.5f) - handCastPoints[handIndex].position;
         GameObject spell = Instantiate(
-            massiveProjectilePrefab,
-            chestCastPoint.position,
+            basicProjectilePrefab,
+            handCastPoints[handIndex].position,
             Quaternion.LookRotation(aimDir)
         );
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.casterProjectileClip);
 
         spell.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
     }
-}
 
-public void CastSelfAoE()
-{
-    if (selfAoEPrefab != null)
+    public void CastMassiveSpell()
     {
-        GameObject aoe = Instantiate(selfAoEPrefab, transform.position, Quaternion.identity);
-        aoe.GetComponent<InstantAoE>()?.SetOwner(gameObject);
-    }
-}
+        if (massiveProjectilePrefab != null && chestCastPoint != null)
+        {
+            Vector3 aimDir = (player.position + Vector3.up * 1.5f) - chestCastPoint.position;
+            GameObject spell = Instantiate(
+                massiveProjectilePrefab,
+                chestCastPoint.position,
+                Quaternion.LookRotation(aimDir)
+            );
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.casterProjectileClip);
 
-public void CastDelayedGroundAoE()
-{
-    if (delayedGroundAoEPrefab != null && player != null)
+            spell.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
+        }
+    }
+
+    public void CastSelfAoE()
     {
-        Vector3 targetPos = player.position;
-        targetPos.y = 0f;
-
-        GameObject aoe = Instantiate(delayedGroundAoEPrefab, targetPos, Quaternion.identity);
-        aoe.GetComponent<DelayedAoE>()?.SetOwner(gameObject);
+        if (selfAoEPrefab != null)
+        {            
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.casterAoeExplosionClip);
+            GameObject aoe = Instantiate(selfAoEPrefab, transform.position, Quaternion.identity);
+            aoe.GetComponent<InstantAoE>()?.SetOwner(gameObject);
+        }
     }
-}
+
+    public void CastDelayedGroundAoE()
+    {
+        if (delayedGroundAoEPrefab != null && player != null)
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.casterAoeMarkerClip);
+
+            Vector3 targetPos = player.position;
+            targetPos.y = 0f;
+
+            GameObject aoe = Instantiate(delayedGroundAoEPrefab, targetPos, Quaternion.identity);
+            aoe.GetComponent<DelayedAoE>()?.SetOwner(gameObject);
+            
+            float delayTime = 2f;
+            Invoke("PlayDelayedExplosionSound", delayTime);
+        }
+    }
+
+    private void PlayDelayedExplosionSound()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.casterAoeExplosionClip);
+    }
 
     public void FinishAttack()
     {

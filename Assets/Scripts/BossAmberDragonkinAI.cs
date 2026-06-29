@@ -173,6 +173,7 @@ public class BossAmberDragonkinAI : MonoBehaviour
         if (projectilePrefab != null && shootSpawnPoint != null)
         {
             Vector3 aimDir = (player.position + Vector3.up * 1.5f) - shootSpawnPoint.position;
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.dragonCastClip);
             Instantiate(projectilePrefab, shootSpawnPoint.position, Quaternion.LookRotation(aimDir));
         }
     }

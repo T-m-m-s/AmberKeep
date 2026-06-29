@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5dad4dfa3557cb565adea3636be376ad
+guid: d3c9883e2f0eef44f9241b6f8428f9fc
 timeCreated: 1472824605
 licenseType: Store
 TextureImporter:
@@ -74,3 +74,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/SmokePuff02.png
+  uploadId: 691001

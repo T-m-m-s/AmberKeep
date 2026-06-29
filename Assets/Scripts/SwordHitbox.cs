@@ -41,6 +41,7 @@ namespace StarterAssets
                 {
                     alreadyHit.Add(enemyHealth);
                     enemyHealth.TakeDamage(damage);
+                    AudioManager.Instance.PlaySFXVaried(AudioManager.Instance.attackHitClip);
                 }
             }
         }

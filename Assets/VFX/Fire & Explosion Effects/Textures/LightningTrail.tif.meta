@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 423991804683163c08149d99034e09b6
+guid: 06e4a78c75e10c145a9156e32089ec9c
 timeCreated: 1472052523
 licenseType: Store
 TextureImporter:
@@ -66,3 +66,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/LightningTrail.tif
+  uploadId: 691001

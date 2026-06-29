@@ -109,6 +109,8 @@ public class CollectiblePickup : MonoBehaviour
 
     if (!added)
       return;
+    
+    AudioManager.Instance.PlaySFX(AudioManager.Instance.pickUpClip);
 
     collected = true;
     playerInside = false;

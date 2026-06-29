@@ -1159,7 +1159,7 @@ MonoBehaviour:
   chestCastPoint: {fileID: 8129029062879350333}
   basicProjectilePrefab: {fileID: 8066010643159964484, guid: 6bf2b5f1ba2eee09184da61b4780ac88, type: 3}
   massiveProjectilePrefab: {fileID: 8066010643159964484, guid: 8850ade9b0cf7c5f990f257769c61544, type: 3}
-  selfAoEPrefab: {fileID: 1334949685295160618, guid: 4dc6ae3c89b73d7d4ab922a2930a7b47, type: 3}
+  selfAoEPrefab: {fileID: 1334949685295160618, guid: c1ae1a5fd95888e09942690343b9fea7, type: 3}
   delayedGroundAoEPrefab: {fileID: 9196263868338821585, guid: 2409b221d1a041e24a240b9c24b15527, type: 3}
 --- !u!136 &992289592441342256
 CapsuleCollider:

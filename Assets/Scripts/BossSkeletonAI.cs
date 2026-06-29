@@ -151,7 +151,7 @@ public class BossSkeletonAI : MonoBehaviour
         if (spitPrefab != null && mouthSpawnPoint != null)
         {
             Vector3 aimDir = (player.position + Vector3.up * 1.5f) - mouthSpawnPoint.position;
-            
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.spitCastClip);
             Instantiate(spitPrefab, mouthSpawnPoint.position, Quaternion.LookRotation(aimDir));
         }
     }

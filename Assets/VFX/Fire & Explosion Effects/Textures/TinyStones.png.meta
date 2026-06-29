@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8f79e7872adf17305878802ace58e0a6
+guid: ce97ed62c0a56e84ab25e22c8dfd5bca
 TextureImporter:
   fileIDToRecycleName:
     21300000: TinyStones_0
@@ -181,3 +181,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/TinyStones.png
+  uploadId: 691001

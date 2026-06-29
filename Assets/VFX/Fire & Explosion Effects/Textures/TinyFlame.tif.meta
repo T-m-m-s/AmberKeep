@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f46eb47015aa3034c8054ce79939ab10
+guid: 4aa9e9c9f98c7a449ac023f74184d0b0
 TextureImporter:
   fileIDToRecycleName: {}
   externalObjects: {}
@@ -84,3 +84,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/TinyFlame.tif
+  uploadId: 691001

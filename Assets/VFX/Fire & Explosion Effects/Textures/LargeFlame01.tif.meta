@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 26abed6ba59c9f50b8bda3c868d375b4
+guid: a0a243891db69d743aa08a4066effb00
 TextureImporter:
   fileIDToRecycleName: {}
   externalObjects: {}
@@ -84,3 +84,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/LargeFlame01.tif
+  uploadId: 691001

@@ -519,22 +519,8 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.39811912
-        functionName: EnableWeaponHitbox
-        data: 
-        objectReferenceParameter: {instanceID: 0}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
-      - time: 0.4047318
+      - time: 0.45261914
         functionName: ExecuteSlamImpact
-        data: 
-        objectReferenceParameter: {instanceID: 0}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
-      - time: 0.6896552
-        functionName: DisableWeaponHitbox
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

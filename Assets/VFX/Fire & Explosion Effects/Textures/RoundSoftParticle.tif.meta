@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 20e1346e583735a65a7e38c8c323cb29
+guid: 82c211cd7b28abb4a9e4ee77e8bd1b03
 timeCreated: 1473078551
 licenseType: Store
 TextureImporter:
@@ -66,3 +66,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/RoundSoftParticle.tif
+  uploadId: 691001

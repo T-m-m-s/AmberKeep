@@ -1,8 +1,16 @@
 fileFormatVersion: 2
-guid: fd0756041e1cc2f32b3adf7c93848c71
+guid: b5387d3c2ba98fc44a0f5744f94ce48c
+timeCreated: 1473155171
+licenseType: Store
 NativeFormatImporter:
-  externalObjects: {}
-  mainObjectFileID: 2100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Materials/PlasmaFire.mat
+  uploadId: 691001

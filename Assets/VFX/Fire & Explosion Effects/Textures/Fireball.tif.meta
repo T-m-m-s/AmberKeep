@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 73f1028bac4d991dd946db81d999b299
+guid: 8de8e22f7a7bd4442994c4abcb489b97
 TextureImporter:
   fileIDToRecycleName: {}
   externalObjects: {}
@@ -84,3 +84,11 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 127325
+  packageName: Particle Pack
+  packageVersion: 3.1
+  assetPath: Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion
+    Effects/Textures/Fireball.tif
+  uploadId: 691001
