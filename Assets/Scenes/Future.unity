@@ -11818,6 +11818,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 5937184077160381653}
     m_Modifications:
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Size.x
+      value: 12.427464
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Size.y
       value: 6.504776
       objectReference: {fileID: 0}
@@ -11827,7 +11831,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.x
-      value: 0.000000058797188
+      value: -6.0887375
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.y
@@ -11835,7 +11839,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.z
-      value: -0.018062603
+      value: -0.018062118
       objectReference: {fileID: 0}
     - target: {fileID: 7324705577624711914, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_LocalScale.x
@@ -11905,6 +11909,26 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c405e6e609590212bac8d1e861ae92c8, type: 2}
+    - target: {fileID: 9105854698657379725, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Size.x
+      value: 15.582432
+      objectReference: {fileID: 0}
+    - target: {fileID: 9105854698657379725, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Size.y
+      value: 4.405917
+      objectReference: {fileID: 0}
+    - target: {fileID: 9105854698657379725, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Center.x
+      value: -7.6662235
+      objectReference: {fileID: 0}
+    - target: {fileID: 9105854698657379725, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Center.y
+      value: 2.2029586
+      objectReference: {fileID: 0}
+    - target: {fileID: 9105854698657379725, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Center.z
+      value: 1.5020866
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

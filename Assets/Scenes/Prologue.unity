@@ -249,7 +249,7 @@ MonoBehaviour:
     it and activate it. Then, see the lever on that wall between the two torches?
     Go near it.'
   playerTag: Player
-  showOnce: 1
+  showOnce: 0
   hideOnExit: 1
 --- !u!65 &5835060
 BoxCollider:
@@ -7035,7 +7035,7 @@ MonoBehaviour:
     Always keep an eye on your stamina.
     When you are ready, try to kill that enemy.'
   playerTag: Player
-  showOnce: 1
+  showOnce: 0
   hideOnExit: 1
 --- !u!65 &131031324
 BoxCollider:
@@ -12110,16 +12110,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 5937184077160381653}
     m_Modifications:
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Size.x
+      value: 20.718523
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Size.y
       value: 6.4087505
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Size.z
-      value: 4.781119
+      value: 4.7811184
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.x
-      value: 0.000000032360294
+      value: -10.234271
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.y
@@ -12127,7 +12131,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.z
-      value: -0.6094397
+      value: -0.6094391
       objectReference: {fileID: 0}
     - target: {fileID: 7324705577624711914, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_LocalScale.x
@@ -23708,7 +23712,7 @@ MonoBehaviour:
     After you see the pop-up, backtrack toward the LEFT
     of the fountain, facing the tree.'
   playerTag: Player
-  showOnce: 1
+  showOnce: 0
   hideOnExit: 1
 --- !u!65 &405228335
 BoxCollider:
@@ -26979,7 +26983,7 @@ MonoBehaviour:
 
     Then press TAB to open the menu and see what it does.'
   playerTag: Player
-  showOnce: 1
+  showOnce: 0
   hideOnExit: 1
 --- !u!65 &458783958
 BoxCollider:
@@ -30189,7 +30193,7 @@ MonoBehaviour:
   content: In every level except this one, every closed door can be opened in one
     way or another. You just need to find the right angle, maybe...
   playerTag: Player
-  showOnce: 1
+  showOnce: 0
   hideOnExit: 1
 --- !u!65 &516039371
 BoxCollider:
@@ -111300,7 +111304,7 @@ MonoBehaviour:
   content: This is the last lever of the prologue. Pull it and open the door that
     leads to the level boss. Good luck.
   playerTag: Player
-  showOnce: 1
+  showOnce: 0
   hideOnExit: 1
 --- !u!65 &2037108704
 BoxCollider:

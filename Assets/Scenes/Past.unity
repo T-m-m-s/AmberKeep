@@ -12230,6 +12230,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 5937184077160381653}
     m_Modifications:
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
+      propertyPath: m_Size.x
+      value: 19.366058
+      objectReference: {fileID: 0}
+    - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Size.y
       value: 5.7150297
       objectReference: {fileID: 0}
@@ -12239,7 +12243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.x
-      value: 0.000000043575653
+      value: -9.558039
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.y
@@ -12247,7 +12251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1277700310800588604, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_Center.z
-      value: -0.358559
+      value: -0.3585581
       objectReference: {fileID: 0}
     - target: {fileID: 7324705577624711914, guid: 9eb847ab97b24024588682c8601254cf, type: 3}
       propertyPath: m_LocalScale.x
