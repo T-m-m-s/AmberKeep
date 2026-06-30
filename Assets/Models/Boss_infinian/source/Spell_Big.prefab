@@ -49,7 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 8
   lifeTime: 4
-  damage: 45
+  damage: 60
 --- !u!135 &2944675636134863790
 SphereCollider:
   m_ObjectHideFlags: 0

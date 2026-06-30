@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "AmberKeep.slnx",
+    "dotnet.defaultSolution": "ep2526-tt-trentin-ciscato.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }

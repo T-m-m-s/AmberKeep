@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 4
-  damage: 100
+  damage: 80
   visualLifeTime: 2
   playerLayer:
     serializedVersion: 2

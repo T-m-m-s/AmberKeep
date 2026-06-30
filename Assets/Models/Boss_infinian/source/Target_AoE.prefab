@@ -49,7 +49,7 @@ MonoBehaviour:
   delayBeforeExplosion: 2
   radius: 4
   columnHeight: 15
-  damage: 40
+  damage: 100
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
