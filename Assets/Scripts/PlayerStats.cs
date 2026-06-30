@@ -22,6 +22,9 @@ public class PlayerStats : MonoBehaviour
   [SerializeField] private int baseHealCharges = 3;
   [SerializeField] private TMP_Text healChargesText;
 
+  [Header("Death")]
+[SerializeField] private DeathScreenUI deathScreenUI;
+
   [Header("Rigenerazione Stamina")]
   public float staminaRegenRate = 15f;
   public float staminaRegenDelay = 1.5f;
@@ -409,24 +412,33 @@ private void Die()
         return;
 
     Debug.Log("Il Player è Morto!");
+
+    if (deathScreenUI != null)
+    {
+        deathScreenUI.Show(RespawnFromDeathScreen);
+        return;
+    }
+
+    StartCoroutine(RespawnRoutine());
+}
+private void RespawnFromDeathScreen()
+{
     StartCoroutine(RespawnRoutine());
 }
 
-  private IEnumerator RespawnRoutine()
-  {
-    yield return new WaitForSeconds(respawnDelay);
+private IEnumerator RespawnRoutine()
+{
+    yield return null;
 
     LockOnSystem lockOn = GetComponent<LockOnSystem>();
     if (lockOn != null)
-    {
         lockOn.ForceReset();
-    }
 
     if (CheckpointManager.Instance != null)
-      CheckpointManager.Instance.RespawnPlayer(this);
+        CheckpointManager.Instance.RespawnPlayer(this);
 
     isDead = false;
-  }
+}
 
   private void ResizeBarsUI()
   {
