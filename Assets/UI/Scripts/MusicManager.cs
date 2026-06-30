@@ -7,6 +7,7 @@ public class MusicManager : MonoBehaviour
 
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private float defaultFadeDuration = 1.5f;
+    [SerializeField] [Range(0f, 1f)] private float musicVolume = 0.2f;
 
     private Coroutine fadeCoroutine;
     private AudioClip currentClip;
@@ -60,7 +61,7 @@ public class MusicManager : MonoBehaviour
         musicSource.Play();
         currentClip = newClip;
 
-        yield return FadeTo(1f, fadeDuration * 0.5f);
+        yield return FadeTo(musicVolume, fadeDuration * 0.5f);
     }
 
     private IEnumerator FadeOutRoutine(float fadeDuration)

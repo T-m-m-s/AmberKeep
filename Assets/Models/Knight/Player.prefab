@@ -377,8 +377,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5119612838837132533, guid: 470356ff0373c1a958fbeebfe6abcaff, type: 3}
+      propertyPath: isAttacking
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5119612838837132533, guid: 470356ff0373c1a958fbeebfe6abcaff, type: 3}
       propertyPath: rollCooldown
       value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 5119612838837132533, guid: 470356ff0373c1a958fbeebfe6abcaff, type: 3}
+      propertyPath: canCancelAttack
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5119612838837132533, guid: 470356ff0373c1a958fbeebfe6abcaff, type: 3}
       propertyPath: rollStaminaCost
