@@ -38,17 +38,6 @@ Players assume the role of an armored champion traversing three interconnected t
 
 ---
 
-## Boss Encounters & AI
-
-| Boss Encounter | Era / Setting | Combat Style & Capabilities |
-| :--- | :--- | :--- |
-| **Prologue Lord** | Prologue | Introduces core combat mechanics through a scripted narrative duel. |
-| **The Skeleton Lord** | Present | Relentless physical aggressor equipped with aggressive charge slams, sweeping melee strikes, and ranged spit projectiles. |
-| **Infinian (The Caster)** | Future | Four-armed sorcerer wielding quad-hand projectile barrages, a high-damage chest-focused beam, close-range area-of-effect bursts, and delayed ground detonations. |
-| **Amber Dragonkin** | Past | Winged final boss combining dual-wing sweep hitboxes, airborne impact slams, and homing projectile attacks. |
-
----
-
 ## Technical Stack & Systems
 
 * **Game Engine:** Unity 6 (`6000.0.74f1`)
