@@ -5,6 +5,8 @@ public class BossAmberDragonkinAI : BossAI
     [Header("Distanze di Combattimento")]
     public float meleeRange = 4.5f;
     public float projectileRange = 12f;
+    // Just under the slam's measured reach (3.0 m on the prefab).
+    public float slamRange = 2.8f;
 
     [Header("Gestione Hitbox Ali (Melee)")]
     public Collider[] leftWingColliders;          
@@ -65,7 +67,8 @@ public class BossAmberDragonkinAI : BossAI
 
         if (attackTimer <= 0f)
         {
-            DecideAttack(DistanceToPlayer());
+            float distanceToPlayer = DistanceToPlayer();
+            if (distanceToPlayer <= projectileRange) DecideAttack(distanceToPlayer);
         }
     }
 
@@ -75,15 +78,12 @@ public class BossAmberDragonkinAI : BossAI
 
         if (distance <= meleeRange)
         {
-            TriggerAttack(Random.Range(0, 3));
-        }
-        else if (distance <= projectileRange)
-        {
-            TriggerAttack(4);
+            // 0-2 wing swings, 3 the slam, offered only when it can reach.
+            TriggerAttack(Random.Range(0, distance <= slamRange ? 4 : 3));
         }
         else
         {
-            TriggerAttack(3);
+            TriggerAttack(4);
         }
     }
 

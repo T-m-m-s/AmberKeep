@@ -20,12 +20,19 @@ public class BossSkeletonAI : BossAI
     public float slamRadius = 1.5f;            
     public int slamDamage = 30;              
 
+    // Just under the slam's measured reach (4.5 m on the prefab).
+    public float slamRange = 4.2f;
+    public float maxChargeTime = 6f;
+
     // Variabili di stato
     private bool isCharging = false; 
+    private float chargeTime;
+    private float stoppingDistance;
 
     protected override void Start()
     {
         base.Start();
+        stoppingDistance = agent.stoppingDistance;
 
         if (weaponCollider != null)
         {
@@ -44,11 +51,13 @@ public class BossSkeletonAI : BossAI
 
         agent.isStopped = false;
         agent.SetDestination(player.position);
+        chargeTime += Time.deltaTime;
 
-        if (DistanceToPlayer() <= meleeRange)
+        if (DistanceToPlayer() <= slamRange || chargeTime >= maxChargeTime)
         {
             isCharging = false; 
             agent.isStopped = true;
+            agent.velocity = Vector3.zero;
             anim.SetTrigger("Slam");
         }
     }
@@ -85,7 +94,17 @@ public class BossSkeletonAI : BossAI
 
     protected override void TriggerAttack(int attackType)
     {
-        isCharging = attackType == 3;
+        if (attackType == 3)
+        {
+            StartChargeMovement();
+            // The prefab's stopping distance leaves almost no margin to reach slamRange.
+            agent.stoppingDistance = Mathf.Min(stoppingDistance, slamRange - 1f);
+        }
+        else
+        {
+            isCharging = false;
+        }
+
         base.TriggerAttack(attackType);
     }
 
@@ -119,6 +138,7 @@ public class BossSkeletonAI : BossAI
     public void StartChargeMovement()
     {
         isCharging = true;
+        chargeTime = 0f;
     }
 
     public void StopChargeMovement()
@@ -139,6 +159,7 @@ public class BossSkeletonAI : BossAI
         base.FinishAttack();
         anim.ResetTrigger("Slam");
         isCharging = false;
+        agent.stoppingDistance = stoppingDistance;
         DisableWeaponHitbox(); 
     }
 
