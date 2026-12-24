@@ -403,6 +403,20 @@ public static class Phase1Checks5
         await rig.Tap(Key.Q);
         await Look(rig);
         await rig.Tap(Key.Q); await Seconds(1f);
+        // A near enemy off to the side loses to a farther one at the centre.
+        await rig.Tap(Key.Q);
+        foreach (var t in new[] { a, b, c }) t.position += Vector3.forward * 100f; // out of range
+        var nearSide = Spawn(Regular[3], rig.home + new Vector3(3f, 0f, 6f)).transform; nearSide.name = "near-side";
+        var farCentre = Spawn(Regular[3], rig.home + Vector3.forward * 11f).transform; farCentre.name = "far-centre";
+        await Look(rig);
+        await rig.Tap(Key.Q); await Seconds(0.8f);
+        Is(farCentre, "centre beats nearer");
+        await rig.Flick(1f); Is(nearSide, "the near one was on screen");
+        await rig.Tap(Key.Q);
+        Object.Destroy(nearSide.gameObject); Object.Destroy(farCentre.gameObject);
+        foreach (var t in new[] { a, b, c }) t.position -= Vector3.forward * 100f;
+        await Frames(3);
+
         Directory.CreateDirectory("Screenshots/phase1");
         rig.icon.gameObject.SetActive(false);
         rig.lockOn.lockOnIcon = null; // the picture shows the game as it is
