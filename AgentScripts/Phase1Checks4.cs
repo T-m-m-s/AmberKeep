@@ -299,11 +299,15 @@ public static class Phase1Checks4
         }
 
         var enemy = Object.FindObjectsByType<EnemyAI>().OrderBy(e => Vector3.Distance(e.transform.position, home)).First();
+        // Open floor 4 m from the enemy: a spot against a wall makes the game refuse the lock, rightly.
+        var clear = Enumerable.Range(0, 24).Select(i => i * 15f).First(a =>
+            UnityEngine.AI.NavMesh.SamplePosition(enemy.transform.position - Quaternion.Euler(0f, a, 0f) * Vector3.forward * 4f, out var hit, 0.5f, UnityEngine.AI.NavMesh.AllAreas)
+            && !UnityEngine.AI.NavMesh.Raycast(enemy.transform.position, hit.position, out _, UnityEngine.AI.NavMesh.AllAreas));
         foreach (var control in new[] { "k.Q", "m.Middle", "p.RightStick" })
         {
             await Reset();
-            Teleport(enemy.transform.position + Vector3.back * 5f + Vector3.up * 0.1f, Quaternion.identity);
-            yaw.SetValue(move, 0f);
+            Teleport(enemy.transform.position - Quaternion.Euler(0f, clear, 0f) * Vector3.forward * 4f + Vector3.up * 0.1f, Quaternion.Euler(0f, clear, 0f));
+            yaw.SetValue(move, clear);
             await Seconds(2f);
             await Tap(rig, control);
             var target = lockOn.GetCurrentTarget();
