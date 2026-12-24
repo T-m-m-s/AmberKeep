@@ -10,6 +10,7 @@ public class EnemyAnimationEvents : MonoBehaviour
         if (weaponCollider != null)
         {
             weaponDamageScript = weaponCollider.GetComponent<EnemyWeaponDamage>();
+            weaponCollider.enabled = false;
         }
     }
 

@@ -46,6 +46,7 @@ public class BossSkeletonAI : MonoBehaviour
         if (weaponCollider != null)
         {
             bossWeaponDamage = weaponCollider.GetComponent<EnemyWeaponDamage>();
+            weaponCollider.enabled = false;
         }
     }
 
@@ -171,11 +172,7 @@ public class BossSkeletonAI : MonoBehaviour
         if (slamImpactPoint == null) return;
 
         Collider[] hits = Physics.OverlapSphere(slamImpactPoint.position, slamRadius, playerLayer);
-        
-        foreach (Collider hit in hits)
-        {
-            Debug.Log("Slam ha colpito: " + hit.name);
-        }
+        PlayerStats.HitArea(hits, slamDamage, slamImpactPoint.position, gameObject);
     }
 
     public void FinishAttack()

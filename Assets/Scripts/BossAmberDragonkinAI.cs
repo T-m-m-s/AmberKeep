@@ -61,6 +61,21 @@ public class BossAmberDragonkinAI : MonoBehaviour
             if (rightWingColliders[i] != null)
                 rightWingDamages[i] = rightWingColliders[i].GetComponent<EnemyWeaponDamage>();
         }
+
+        ShareGuard(leftWingDamages);
+        ShareGuard(rightWingDamages);
+        DisableLeftWingHitbox();
+        DisableRightWingHitbox();
+    }
+
+    // One swing of a wing hits once, whichever of its colliders touches first.
+    static void ShareGuard(EnemyWeaponDamage[] wing)
+    {
+        EnemyWeaponDamage first = System.Array.Find(wing, damage => damage != null);
+        foreach (EnemyWeaponDamage damage in wing)
+        {
+            if (damage != null) damage.ShareGuard(first);
+        }
     }
 
     void Update()
@@ -185,11 +200,7 @@ public class BossAmberDragonkinAI : MonoBehaviour
         if (slamImpactPoint == null) return;
 
         Collider[] hits = Physics.OverlapSphere(slamImpactPoint.position, slamRadius, playerLayer);
-        
-        foreach (Collider hit in hits)
-        {
-            Debug.Log("L'onda d'urto del boss alato ha colpito: " + hit.name);
-        }
+        PlayerStats.HitArea(hits, slamDamage, slamImpactPoint.position, gameObject);
     }
 
     // --- DEBUG VISIVO ---
