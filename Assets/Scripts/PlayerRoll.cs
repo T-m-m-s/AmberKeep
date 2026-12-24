@@ -11,6 +11,7 @@ namespace StarterAssets
         public float rollDuration = 0.55f;
         public float rollGravity = -12f;
         public float rollStaminaCost = 25f;
+        public float iframeDuration = 0.36f;
 
         [Header("Buffer & Cooldown")]
         public float inputBufferWindow = 0.3f; 
@@ -22,7 +23,7 @@ namespace StarterAssets
         public bool canCancelAttack = false;
 
         [Header("Debug")]
-        public bool debugLogs = true;
+        public bool debugLogs = false;
 
         private Animator _animator;
         private CharacterController _controller;
@@ -34,8 +35,11 @@ namespace StarterAssets
         private bool _isRolling;
         public bool IsRolling => _isRolling;
 
-        private bool _iframesActive;
-        public bool IFramesActive => _iframesActive;
+        private float _iframesEnd;
+        public bool IFramesActive => _isRolling && Time.time < _iframesEnd;
+        private PlayerAttack _attack;
+        private float _standHeight;
+        private Vector3 _standCenter;
 
         private Vector3 _rollDirection;
         private Coroutine _rollRoutine;
@@ -51,6 +55,9 @@ namespace StarterAssets
             _movementScript = GetComponent<ThirdPersonController>();
             _input = GetComponent<StarterAssetsInputs>();
             _stats = GetComponent<PlayerStats>();
+            _attack = GetComponent<PlayerAttack>();
+            _standHeight = _controller.height;
+            _standCenter = _controller.center;
             _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             Log("INIT completed.");
         }
@@ -61,27 +68,16 @@ namespace StarterAssets
             if (_isRolling && Time.time - _lastRollStartTime > (rollCooldown + 1.0f))
             {
                 Debug.LogWarning($"[PlayerRoll] DEADLOCK RILEVATO al roll id={_rollId}! Forzatura sblocco di emergenza.");
-                
-                _isRolling = false;
-                
-                if (_rollRoutine != null) StopCoroutine(_rollRoutine);
-                
-                if (_controller != null)
-                {
-                    _controller.height = 3.0f; // RIPRISTINATO A 3.0 come richiesto
-                    _controller.center = new Vector3(0f, 1.5f, 0f); 
-                }
-                
-                _animator.applyRootMotion = false;
-                _animator.ResetTrigger("Roll");
+                ForceEndRoll("Deadlock");
             }
 
-            if (Keyboard.current != null && Keyboard.current.leftAltKey.wasPressedThisFrame)
+            if (Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.leftAltKey.wasPressedThisFrame)
             {
                 RequestRoll();
             }
 
-            if (_groundBufferTimer > 0f)
+            // A press made during a roll is kept until that roll ends.
+            if (_groundBufferTimer > 0f && !_isRolling)
                 _groundBufferTimer -= Time.deltaTime;
 
             // Il roll successivo può partire SOLO SE _isRolling è diventato falso
@@ -150,7 +146,8 @@ namespace StarterAssets
             _lastRollStartTime = Time.time;
 
             _isRolling = true;
-            _iframesActive = false;
+            _iframesEnd = 0f;
+            _attack?.CancelAttack();
 
             ComputeRollDirection();
 
@@ -158,6 +155,9 @@ namespace StarterAssets
 
             // --- CAMBIAMENTO: Usiamo il bool invece del trigger ---
             _animator.SetBool("IsRolling", true); 
+            // Still in the last roll's state: restart the clip, or its end events cut this roll short.
+            if (_animator.GetCurrentAnimatorStateInfo(0).IsName("RollForward"))
+                _animator.Play("RollForward", 0, 0f);
 
             if (_rollRoutine != null) StopCoroutine(_rollRoutine);
             _rollRoutine = StartCoroutine(RollRoutine(thisRoll));
@@ -190,13 +190,7 @@ namespace StarterAssets
             // --- FASE 2: RIPRISTINO COLLIDER E FINE I-FRAMES ---
             if (thisRoll == _rollId)
             {
-                if (_controller != null)
-                {
-                    _controller.height = 3.0f; // RIPRISTINATO A 3.0
-                    _controller.center = new Vector3(0f, 1.5f, 0f);
-                }
-                _iframesActive = false;
-                _animator.SetTrigger("EndRoll");
+                RestoreCapsule();
             }
 
             // --- FASE 3: ATTESA FINE ANIMAZIONE (Recovery) ---
@@ -219,7 +213,7 @@ namespace StarterAssets
             Log($"ROLL END ({reason}) id={_rollId}");
             
             _isRolling = false; 
-            _iframesActive = false;
+            _iframesEnd = 0f;
             _animator.SetBool("IsRolling", false); 
 
             if (_rollRoutine != null)
@@ -228,16 +222,16 @@ namespace StarterAssets
                 _rollRoutine = null;
             }
             
-            // Ripristino collider
-            if (_controller != null)
-            {
-                _controller.height = 3.0f; 
-                _controller.center = new Vector3(0f, 1.5f, 0f); 
-            }
-            
-            // --- RIMOSSO TryConsumeRollRequest() ---
-            // Non richiamarlo qui! Impedisce che si auto-riavvii a raffica.
-            _groundBufferTimer = 0f; 
+            RestoreCapsule();
+
+            // Non richiamare TryConsumeRollRequest() qui! Update consuma il buffer, una sola volta per pressione.
+        }
+
+        private void RestoreCapsule()
+        {
+            if (_controller == null) return;
+            _controller.height = _standHeight;
+            _controller.center = _standCenter;
         }
 
         private void ComputeRollDirection()
@@ -269,11 +263,17 @@ namespace StarterAssets
             _rollDirection = transform.forward;
         }
 
-        public void OpenInvincibilityWindow(string _ = "") { _iframesActive = true; Log($"I-FRAMES ON id={_rollId}"); }
-        public void CloseInvincibilityWindow(string _ = "") { _iframesActive = false; Log($"I-FRAMES OFF id={_rollId}"); }
+        public void OpenInvincibilityWindow(string _ = "")
+        {
+            if (!_isRolling) return;
+            _iframesEnd = Time.time + iframeDuration * (_stats != null ? _stats.GetDodgeWindowMultiplier() : 1f);
+            Log($"I-FRAMES ON id={_rollId}");
+        }
+        public void CloseInvincibilityWindow(string _ = "") { _iframesEnd = 0f; Log($"I-FRAMES OFF id={_rollId}"); }
         public void EndRollPhysicalMovement(string _ = "") { if (_isRolling) ForceEndRoll("AnimEvent"); }
 
-        public void StartAttack(string _ = "") { isAttacking = true; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = false; }
+        // Attack clips still fire events while they blend into a roll: ignore those that open something.
+        public void StartAttack(string _ = "") { if (_isRolling) return; isAttacking = true; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = false; }
         public void AllowRollCancel(string _ = "") { canCancelAttack = true; }
         public void EndAttack(string _ = "") { isAttacking = false; canCancelAttack = false; if (_movementScript != null) _movementScript.enabled = true; }
 

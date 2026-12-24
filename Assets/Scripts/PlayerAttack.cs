@@ -122,8 +122,19 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    public void CancelAttack()
+    {
+        CloseWeaponHitbox();
+        animator.applyRootMotion = false;
+        animator.ResetTrigger("Attack");
+        animator.ResetTrigger("Attack_H");
+        _lightAttackBufferTimer = 0f;
+        _heavyAttackBufferTimer = 0f;
+    }
+
     public void OpenWeaponHitbox(int damage)
     {
+        if (rollScript != null && rollScript.IsRolling) return;
         if (swordCollider != null)
         {
             swordCollider.enabled = true;
@@ -147,6 +158,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void StartForwardLeapAttack()
     {
+        if (rollScript != null && rollScript.IsRolling) return;
         if (movementScript != null) movementScript.enabled = false;
         animator.applyRootMotion = true;
     }
