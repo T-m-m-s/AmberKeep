@@ -323,29 +323,40 @@ public static class Phase1Checks3
         await rig.Start();
         rig.Home();
         var sb = new StringBuilder();
-        var hand = rig.anim.GetBoneTransform(HumanBodyBones.LeftHand);
-        Vector3 Hand() => rig.stats.transform.InverseTransformPoint(hand.position);
+        var shield = rig.stats.GetComponentsInChildren<BoxCollider>(true).First(c => c.name == "shield").transform;
+        Quaternion Shield() => Quaternion.Inverse(rig.stats.transform.rotation) * shield.rotation;
         HitResult Hit() => rig.stats.ReceiveHit(10f, rig.stats.transform.position + rig.stats.transform.forward, null);
 
         rig.Block(true);
         await Seconds(1f);
-        for (var n = 1; n <= 3; n++)
+        // The largest turn of the shield in half a second: without a hit (control) it only breathes.
+        async Task<float> Turn(Action during)
         {
-            var held = Hand();
-            var result = Hit();
-            var played = await Until(() => InState(rig.anim, 2, "Block_Hit"), 0.15f);
-            var moved = 0f;
-            var shot = false;
-            var from = Time.time;
+            var rest = Shield(); var most = 0f; var from = Time.time;
             while (Time.time - from < 0.5f)
             {
-                moved = Mathf.Max(moved, Vector3.Distance(held, Hand()));
-                if (n == 1 && !shot && Time.time - from > 0.2f) { Picture(rig.stats.transform, "Screenshots/phase1/1d-block-hit.png"); shot = true; }
                 await Awaitable.NextFrameAsync();
+                most = Mathf.Max(most, Quaternion.Angle(rest, Shield()));
+                during?.Invoke();
             }
+            return most;
+        }
+        var idle = 0f;
+        for (var n = 0; n < 3; n++) { idle = Mathf.Max(idle, await Turn(null)); await Seconds(0.6f); }
+        sb.AppendLine($"{Verdict(idle < 8f)} no hit: shieldTurn={idle:F1}deg");
+        for (var n = 1; n <= 3; n++)
+        {
+            var result = Hit();
+            var played = await Until(() => InState(rig.anim, 2, "Block_Hit"), 0.15f);
+            var shot = false;
+            var from = Time.time;
+            var turned = await Turn(() =>
+            {
+                if (n == 1 && !shot && Time.time - from > 0.2f) { Picture(rig.stats.transform, "Screenshots/phase1/1d-block-hit.png"); shot = true; }
+            });
             await Seconds(0.6f);
             var back = InState(rig.anim, 2, "Block") && !InState(rig.anim, 2, "Block_Hit") && rig.anim.GetBool("Blocking");
-            sb.AppendLine($"{Verdict(result == HitResult.Blocked && played && back && moved > 0.03f)} block {n}: {result} played={played} handMoved={moved:F2}m heldAfter={back}");
+            sb.AppendLine($"{Verdict(result == HitResult.Blocked && played && back && turned > 10f)} block {n}: {result} played={played} shieldTurn={turned:F1}deg heldAfter={back}");
         }
 
         // A second hit while the reaction is still playing restarts it.
