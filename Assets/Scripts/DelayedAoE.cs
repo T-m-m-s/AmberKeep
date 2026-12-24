@@ -40,33 +40,7 @@ public void SetOwner(GameObject newOwner)
         Vector3 topPoint = transform.position + Vector3.up * columnHeight;
 
         Collider[] hits = Physics.OverlapCapsule(bottomPoint, topPoint, radius, playerLayer);
-        foreach (Collider hit in hits)
-        {
-            PlayerStats pStats = hit.GetComponent<PlayerStats>();
-            if (pStats == null) pStats = hit.GetComponentInParent<PlayerStats>();
-            if (pStats == null) pStats = hit.GetComponentInChildren<PlayerStats>();
-
-            if (pStats != null)
-            {
-                PlayerRoll rollScript = pStats.GetComponent<PlayerRoll>();
-                Animator playerAnimator = pStats.GetComponent<Animator>();
-
-                if (rollScript != null && rollScript.IsRolling) continue;
-
-                bool isBlocking = playerAnimator != null && playerAnimator.GetBool("Blocking");
-                if (isBlocking)
-                {
-                    Vector3 dirToExplosion = (transform.position - pStats.transform.position).normalized;
-                    if (Vector3.Angle(pStats.transform.forward, dirToExplosion) < 90f)
-                    {
-                        playerAnimator.SetTrigger("HitBlock");
-                        continue;
-                    }
-                }
-
-                pStats.TakeDamage(damage, owner != null ? owner : gameObject);
-            }
-        }
+        PlayerStats.HitArea(hits, damage, transform.position, owner != null ? owner : gameObject);
 
         Destroy(gameObject, 2f);
     }

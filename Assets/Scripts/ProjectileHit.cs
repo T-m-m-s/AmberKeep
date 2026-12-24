@@ -29,50 +29,16 @@ public void SetOwner(GameObject newOwner)
 
     void OnTriggerEnter(Collider other)
     {
-        PlayerStats pStats = other.GetComponent<PlayerStats>();
-        if (pStats == null) pStats = other.GetComponentInParent<PlayerStats>();
-        if (pStats == null) pStats = other.GetComponentInChildren<PlayerStats>();
+        PlayerStats player = PlayerStats.FromBody(other);
 
-        bool isPlayerTag = other.CompareTag("Player");
-
-        if (isPlayerTag || pStats != null)
+        if (player != null)
         {
-            if (pStats == null)
-            {
-                Debug.LogWarning($"[{Time.time}] BUG SCOVERTO: Il proiettile ha colpito '{other.name}' (ha il Tag Player, ma non ha PlayerStats!).");
-                Destroy(gameObject);
-                return;
-            }
-
-            PlayerRoll rollScript = pStats.GetComponent<PlayerRoll>();
-            Animator playerAnimator = pStats.GetComponent<Animator>();
-
-            if (rollScript != null && rollScript.IsRolling)
-            {
-                Debug.Log($"[{Time.time}] Sputo schivato magistralmente!");
-                Destroy(gameObject); 
-                return;
-            }
-
-            bool isBlocking = playerAnimator != null && playerAnimator.GetBool("Blocking");
-            if (isBlocking)
-            {
-                Vector3 directionToProjectile = (transform.position - other.transform.position).normalized;
-                float angle = Vector3.Angle(pStats.transform.forward, directionToProjectile);
-
-                if (angle < 90f) 
-                {
-                    Debug.Log($"[{Time.time}] Sputo parato dallo scudo!");
-                    playerAnimator.SetTrigger("HitBlock"); 
-                    Destroy(gameObject); 
-                    return; 
-                }
-            }
-
-            pStats.TakeDamage(damage, owner != null ? owner : gameObject);
-            Debug.Log($"[{Time.time}] Il Player si è beccato {damage} danni! (Salute attuale: {pStats.currentHealth})");
-            
+            player.ReceiveHit(damage, transform.position, owner != null ? owner : gameObject);
             Destroy(gameObject);
+        }
+        else if (other.GetComponentInParent<PlayerStats>() != null)
+        {
+            // Shield or sword: fly on to the body.
         }
         else if (other.gameObject.layer != LayerMask.NameToLayer("Enemy"))
         {

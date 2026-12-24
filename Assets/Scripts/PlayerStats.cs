@@ -5,6 +5,8 @@ using TMPro;
 using StarterAssets;
 using System.Collections;
 
+public enum HitResult { Ignored, Dodged, Blocked, Damaged }
+
 public class PlayerStats : MonoBehaviour
 {
   [Header("Salute")]
@@ -320,6 +322,45 @@ public class PlayerStats : MonoBehaviour
         staminaRegenBonus += value;
         break;
     }
+  }
+
+// Only the body counts as a hit: the shield and sword are child colliders of the player.
+  public static PlayerStats FromBody(Collider other) => other.GetComponent<PlayerStats>();
+
+  // One hit per area attack, however many colliders overlap.
+  public static void HitArea(Collider[] overlaps, float damage, Vector3 hitOrigin, GameObject source)
+  {
+    foreach (Collider other in overlaps)
+    {
+      PlayerStats player = FromBody(other);
+      if (player == null) continue;
+
+      player.ReceiveHit(damage, hitOrigin, source);
+      return;
+    }
+  }
+
+  // The one rule for every enemy attack: dodge, then block, then damage.
+  public HitResult ReceiveHit(float damage, Vector3 hitOrigin, GameObject source)
+  {
+    if (isDead)
+      return HitResult.Ignored;
+
+    if (playerRoll != null && playerRoll.IFramesActive)
+      return HitResult.Dodged;
+
+    if (animator != null && animator.GetBool("Blocking") &&
+        Vector3.Angle(transform.forward, hitOrigin - transform.position) < 90f)
+    {
+      animator.SetTrigger("HitBlock");
+      return HitResult.Blocked;
+    }
+
+    if (AudioManager.Instance != null)
+      AudioManager.Instance.PlaySFX(AudioManager.Instance.getHitClip);
+
+    TakeDamage(damage, source);
+    return HitResult.Damaged;
   }
 
 public void TakeDamage(float damage)
