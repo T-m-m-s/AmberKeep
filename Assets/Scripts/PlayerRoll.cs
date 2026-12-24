@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace StarterAssets
 {
@@ -71,7 +70,7 @@ namespace StarterAssets
                 ForceEndRoll("Deadlock");
             }
 
-            if (Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.leftAltKey.wasPressedThisFrame)
+            if (GameInput.Pressed("Roll"))
             {
                 RequestRoll();
             }

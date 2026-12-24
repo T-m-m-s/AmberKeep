@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using TMPro;
 using StarterAssets;
 using System.Collections;
@@ -117,16 +116,7 @@ public class PlayerStats : MonoBehaviour
 
   private void HandleHealInput()
   {
-    bool keyboard = Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
-
-    bool gamepad =
-      Gamepad.current != null &&
-      (
-       Gamepad.current.buttonNorth.wasPressedThisFrame ||
-       Gamepad.current.dpad.up.wasPressedThisFrame
-      );
-
-    if (keyboard || gamepad)
+    if (GameInput.Pressed("Heal"))
       TryUseHeal();
   }
 

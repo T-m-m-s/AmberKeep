@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(SphereCollider))]
 public class Checkpoint : MonoBehaviour
@@ -52,19 +51,7 @@ public class Checkpoint : MonoBehaviour
     }
   }
 
-  private bool InteractPressed()
-  {
-    bool keyboard = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
-
-    bool gamepad =
-      Gamepad.current != null &&
-      (
-       Gamepad.current.buttonWest.wasPressedThisFrame ||
-       Gamepad.current.buttonSouth.wasPressedThisFrame
-      );
-
-    return keyboard || gamepad;
-  }
+  private bool InteractPressed() => GameInput.Pressed("Interact");
 
   public void Activate()
   {

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using StarterAssets;
 
 public class PlayerAttack : MonoBehaviour
@@ -65,7 +64,7 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        if (Mouse.current != null && Time.timeScale > 0f)
+        if (Time.timeScale > 0f)
         {
             if (isRolling)
             {
@@ -73,17 +72,15 @@ public class PlayerAttack : MonoBehaviour
             }
             else
             {
-                bool wantsToBlock = Mouse.current.rightButton.isPressed;
+                bool wantsToBlock = GameInput.Held("Block");
                 animator.SetBool("Blocking", wantsToBlock && !IsAttacking);
                 bool isBlocking = animator.GetBool("Blocking");
                 if (!isBlocking) animator.ResetTrigger("HitBlock"); // no stale reaction on the next block
-                if (Mouse.current.leftButton.wasPressedThisFrame)
-                {
-                    if (Keyboard.current.shiftKey.isPressed)
-                        _heavyAttackBufferTimer = inputBufferWindow;
-                    else
-                        _lightAttackBufferTimer = inputBufferWindow;
-                }
+                // Shift + click fires both actions: heavy wins.
+                if (GameInput.Pressed("HeavyAttack"))
+                    _heavyAttackBufferTimer = inputBufferWindow;
+                else if (GameInput.Pressed("Attack"))
+                    _lightAttackBufferTimer = inputBufferWindow;
                 if (!isBlocking)
                 {
                     if ((_lightAttackBufferTimer > 0f || _heavyAttackBufferTimer > 0f) && _attackCooldown <= 0f)

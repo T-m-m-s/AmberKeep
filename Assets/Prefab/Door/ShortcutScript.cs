@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class DoorInteractable : MonoBehaviour
 {
@@ -62,12 +61,7 @@ public class DoorInteractable : MonoBehaviour
       }
     }
 
-    private bool InteractPressed()
-    {
-      bool keyboard = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
-      bool gamepad = Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame;
-      return keyboard || gamepad;
-    }
+    private bool InteractPressed() => GameInput.Pressed("Interact");
 
     private bool IsPlayerOnAllowedSide()
     {

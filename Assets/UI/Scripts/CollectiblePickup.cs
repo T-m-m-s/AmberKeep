@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider))]
 public class CollectiblePickup : MonoBehaviour
@@ -71,19 +70,7 @@ public class CollectiblePickup : MonoBehaviour
     visualRoot.localPosition = pos;
   }
 
-  private bool InteractPressed()
-  {
-    bool keyboard = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
-
-    bool gamepad =
-      Gamepad.current != null &&
-      (
-       Gamepad.current.buttonWest.wasPressedThisFrame ||
-       Gamepad.current.buttonSouth.wasPressedThisFrame
-      );
-
-    return keyboard || gamepad;
-  }
+  private bool InteractPressed() => GameInput.Pressed("Interact");
 
   private void Collect()
   {

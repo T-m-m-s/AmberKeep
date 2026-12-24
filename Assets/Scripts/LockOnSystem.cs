@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using StarterAssets;
 
@@ -100,9 +99,7 @@ public class LockOnSystem : MonoBehaviour
             }
         }
         
-        if (Time.timeScale > 0f &&
-            (Keyboard.current.qKey.wasPressedThisFrame ||
-             (Mouse.current != null && Mouse.current.middleButton.wasPressedThisFrame)))
+        if (GameInput.Pressed("LockOn"))
         {
             ToggleLockOn();
         }

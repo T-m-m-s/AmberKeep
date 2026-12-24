@@ -36,7 +36,7 @@ namespace StarterAssets
 
 		public void OnJump(InputValue value)
 		{
-			JumpInput(value.isPressed);
+			JumpInput(value.isPressed && !GameInput.Paused);
 		}
 
 		public void OnSprint(InputValue value)
@@ -68,7 +68,7 @@ namespace StarterAssets
 
 		private void OnApplicationFocus(bool hasFocus)
 		{
-			SetCursorState(cursorLocked);
+			SetCursorState(cursorLocked && Time.timeScale > 0f); // an open menu keeps the cursor
 		}
 
 		private void SetCursorState(bool newState)

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class LeverInteractable : MonoBehaviour
@@ -40,15 +39,7 @@ public class LeverInteractable : MonoBehaviour
     }
   }
 
-  private bool InteractPressed()
-  {
-    bool keyboard = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
-    bool gamepad = Gamepad.current != null &&
-      (Gamepad.current.buttonWest.wasPressedThisFrame ||
-       Gamepad.current.buttonSouth.wasPressedThisFrame);
-
-    return keyboard || gamepad;
-  }
+  private bool InteractPressed() => GameInput.Pressed("Interact");
 
 
   public void Activate()

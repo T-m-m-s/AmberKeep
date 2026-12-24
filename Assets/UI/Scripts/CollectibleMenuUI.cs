@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class CollectibleMenuUI : MonoBehaviour
@@ -32,7 +31,7 @@ public class CollectibleMenuUI : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+        if (GameInput.Find("Inventory")?.WasPressedThisFrame() ?? false)
         {
             ToggleMenu();
         }

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class RegularDoor : MonoBehaviour
 {
@@ -39,19 +38,7 @@ public class RegularDoor : MonoBehaviour
     }
   }
 
-  private bool InteractPressed()
-  {
-    bool keyboard = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
-
-    bool gamepad =
-      Gamepad.current != null &&
-      (
-       Gamepad.current.buttonWest.wasPressedThisFrame ||
-       Gamepad.current.buttonSouth.wasPressedThisFrame
-      );
-
-    return keyboard || gamepad;
-  }
+  private bool InteractPressed() => GameInput.Pressed("Interact");
 
   private IEnumerator RotateDoor(Quaternion targetRotation)
   {
