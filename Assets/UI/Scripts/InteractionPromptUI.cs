@@ -52,15 +52,11 @@ public class InteractionPromptUI : MonoBehaviour
     private void Update()
     {
         // The device can change while a prompt is on screen.
-        if (shownForPad != GameInput.UsingGamepad)
-            Refresh();
-    }
+        if (shownForPad == GameInput.UsingGamepad)
+            return;
 
-    private void Refresh()
-    {
         shownForPad = GameInput.UsingGamepad;
-        if (promptText != null)
-            promptText.text = GameInput.Localize(rawText);
+        Refresh();
 
         // Key hints that are fixed labels on the same canvas.
         foreach (TMP_Text label in transform.root.GetComponentsInChildren<TMP_Text>(true))
@@ -71,6 +67,12 @@ public class InteractionPromptUI : MonoBehaviour
                     label.text = shownForPad ? pad : keys;
             }
         }
+    }
+
+    private void Refresh()
+    {
+        if (promptText != null)
+            promptText.text = GameInput.Localize(rawText);
     }
 
     public void Hide()
