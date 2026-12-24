@@ -48,6 +48,10 @@ public class PauseMenuUI : MonoBehaviour
 
     public void OpenPauseMenu()
     {
+      // Only the screen that paused the game may unpause it, so never open on top of one.
+      if (Time.timeScale == 0f)
+        return;
+
       isPaused = true;
 
       if (pauseRoot != null)

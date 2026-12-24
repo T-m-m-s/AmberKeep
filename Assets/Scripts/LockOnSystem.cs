@@ -100,8 +100,9 @@ public class LockOnSystem : MonoBehaviour
             }
         }
         
-        if (Keyboard.current.qKey.wasPressedThisFrame ||
-            (Mouse.current != null && Mouse.current.middleButton.wasPressedThisFrame))
+        if (Time.timeScale > 0f &&
+            (Keyboard.current.qKey.wasPressedThisFrame ||
+             (Mouse.current != null && Mouse.current.middleButton.wasPressedThisFrame)))
         {
             ToggleLockOn();
         }

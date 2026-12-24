@@ -65,7 +65,7 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        if (Mouse.current != null)
+        if (Mouse.current != null && Time.timeScale > 0f)
         {
             if (isRolling)
             {

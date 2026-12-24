@@ -60,6 +60,10 @@ public class CollectibleMenuUI : MonoBehaviour
 
 public void OpenMenu()
 {
+    // Only the screen that paused the game may unpause it, so never open on top of one.
+    if (Time.timeScale == 0f)
+        return;
+
     isOpen = true;
     menuRoot.SetActive(true);
     RefreshList();
