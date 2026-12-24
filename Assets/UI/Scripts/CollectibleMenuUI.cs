@@ -23,6 +23,10 @@ public class CollectibleMenuUI : MonoBehaviour
 
     private void Start()
     {
+        // The list must grow with its entries, or the last ones are clipped and nothing can scroll to them.
+        if (contentParent != null && contentParent.GetComponent<ContentSizeFitter>() == null)
+            contentParent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
         if (menuRoot != null)
             menuRoot.SetActive(false);
 

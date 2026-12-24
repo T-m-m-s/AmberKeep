@@ -22,7 +22,11 @@ public class PauseMenuUI : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
+        // East closes the open menu; it never opens one.
+        bool back = (isPaused || (collectibleMenu != null && collectibleMenu.IsOpen)) &&
+                    Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
+
+        if (!back && !(GameInput.Find("Pause")?.WasPressedThisFrame() ?? false))
             return;
 
         if (collectibleMenu != null && collectibleMenu.IsOpen)
