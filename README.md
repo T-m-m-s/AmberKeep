@@ -40,7 +40,7 @@ Players assume the role of an armored champion traversing three interconnected t
 
 ## Technical Stack & Systems
 
-* **Game Engine:** Unity 6 (`6000.0.74f1`)
+* **Game Engine:** Unity 6 (`6000.7.1f1`)
 * **Render Pipeline:** Universal Render Pipeline (URP) with custom post-processing and volume profiles.
 * **Input Architecture:** Unity New Input System (`com.unity.inputsystem`), supporting seamless runtime switching between Keyboard/Mouse and Gamepad.
 * **Camera Architecture:** Cinemachine 3 (`com.unity.cinemachine`), leveraging multi-priority virtual cameras with smooth look-at dampening for lock-on and free-look states.
@@ -65,6 +65,7 @@ Players assume the role of an armored champion traversing three interconnected t
 | Block | Right Mouse Button (Hold) |
 | Roll / Dodge | Left Alt |
 | Lock-On Target | Q / Middle Mouse Click |
+| Switch Lock-On Target | Mouse Wheel |
 | Interact (Bonfire, Doors, Levers, Items) | E |
 | Use Healing Flask | R |
 | Inspect Collectibles / Inventory | Tab |
@@ -83,6 +84,7 @@ Players assume the role of an armored champion traversing three interconnected t
 | Block | LB / L1 (Hold) |
 | Roll / Dodge | B / Circle |
 | Lock-On Target | Right Stick Click (R3) |
+| Switch Lock-On Target | Right Stick Left / Right |
 | Interact (Bonfire, Doors, Levers, Items) | X / Square |
 | Use Healing Flask | Y / Triangle or D-Pad Up |
 | Inspect Collectibles / Inventory | Select / Share |
