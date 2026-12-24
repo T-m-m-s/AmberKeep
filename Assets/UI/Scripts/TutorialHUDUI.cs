@@ -9,6 +9,9 @@ public class TutorialHUDUI : MonoBehaviour
     [SerializeField] private TMP_Text labelText;
     [SerializeField] private TMP_Text contentText;
 
+    private string rawContent;
+    private bool shownForPad;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -51,11 +54,24 @@ public class TutorialHUDUI : MonoBehaviour
         if (labelText != null)
             labelText.text = label;
 
-        if (contentText != null)
-            contentText.text = content;
+        rawContent = content;
+        Refresh();
 
         if (root != null)
             root.SetActive(true);
+    }
+
+    private void Update()
+    {
+        if (shownForPad != GameInput.UsingGamepad)
+            Refresh();
+    }
+
+    private void Refresh()
+    {
+        shownForPad = GameInput.UsingGamepad;
+        if (contentText != null)
+            contentText.text = GameInput.Localize(rawContent);
     }
 
     public void Hide()
