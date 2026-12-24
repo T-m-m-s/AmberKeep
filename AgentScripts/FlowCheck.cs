@@ -46,7 +46,8 @@ public static class FlowCheck
     static string Done(StringBuilder sb)
     {
         if (Taps.Count > 0) sb.AppendLine("taps: " + string.Join("; ", Taps));
-        System.IO.File.AppendAllText("/tmp/claude-1000/s/056444465934/scratchpad/flow.txt", sb.ToString());
+        System.IO.Directory.CreateDirectory("Logs");
+        System.IO.File.AppendAllText("Logs/flow.txt", sb.ToString());
         return sb.ToString();
     }
 
