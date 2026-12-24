@@ -64,7 +64,7 @@ public class LockOnSystem : MonoBehaviour
     {
         mainCamera = Camera.main;
         attackScript = GetComponent<PlayerAttack>();
-        eyeHeight = GetComponent<CharacterController>().bounds.max.y - transform.position.y - 0.2f;
+        eyeHeight = GetComponent<Animator>().GetBoneTransform(HumanBodyBones.Head).position.y - transform.position.y;
 
         if (cameraLookAtTarget == null)
         {
