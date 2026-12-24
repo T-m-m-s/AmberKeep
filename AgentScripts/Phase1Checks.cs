@@ -229,36 +229,61 @@ public static class Phase1Checks
         weapon.AddComponent<Rigidbody>().isKinematic = true;
         var weaponDamage = weapon.AddComponent<EnemyWeaponDamage>();
 
-        // origin is relative to the player, side is +1 in front and -1 behind. Returns the expected damage.
-        var sources = new (string name, Func<float, float> deliver)[]
+        var body = player.GetComponent<CharacterController>();
+        var guard = typeof(EnemyWeaponDamage).GetField("hasHitThisAttack", Private);
+        var exploded = false;
+        Application.LogCallback onLog = (m, t, k) => { if (m.Contains("esploso")) exploded = true; };
+        bool Overlaps(Vector3 centre, float radius) => Physics.OverlapSphere(centre, radius, 1 << player.gameObject.layer).Contains(body);
+
+        // side is +1 in front of the player and -1 behind. Each source returns its damage and a proof that it
+        // reached the body, so that "no damage" cannot mean "missed".
+        var sources = new (string name, Func<float, (float damage, Func<bool> contact)> deliver)[]
         {
             ("weapon", side =>
             {
                 box.enabled = false;
                 weapon.transform.position = player.transform.position + Vector3.up + facing * (side * 0.8f);
                 weaponDamage.ClearHit(); box.enabled = true;
-                return weaponDamage.damageAmount;
+                return (weaponDamage.damageAmount, () => (bool)guard.GetValue(weaponDamage));
             }),
             ("projectile", side =>
             {
-                var from = player.transform.position + Vector3.up * 1.6f + facing * (side * 2.5f);
-                var go = Object.Instantiate(projectile, from, Quaternion.LookRotation(facing * -side));
-                return go.GetComponent<ProjectileHit>().damage;
+                // Steeply down at the body, so a shot reaches even the lowered capsule before the floor. A rolling
+                // body moves, so the shot drops straight onto where it will be.
+                var from = body.bounds.center + facing * (side * 1.5f) + Vector3.up * 2f;
+                var aim = body.bounds.center;
+                if (roll.IsRolling)
+                {
+                    aim += facing * (roll.rollForceSpeed * 1.5f / projectile.GetComponent<ProjectileHit>().speed);
+                    from = aim + Vector3.up * 1.5f;
+                }
+                var go = Object.Instantiate(projectile, from, Quaternion.LookRotation(aim - from));
+                return (go.GetComponent<ProjectileHit>().damage, () => !go && !exploded);
             }),
-            ("instantAoE", side => Area<InstantAoE>(player, facing * side).damage),
-            ("delayedAoE", side => Area<DelayedAoE>(player, facing * side).damage),
+            ("instantAoE", side =>
+            {
+                var reached = Overlaps(player.transform.position + facing * side, 4f);
+                return (Area<InstantAoE>(player, facing * side).damage, () => reached);
+            }),
+            ("delayedAoE", side =>
+            {
+                var reached = Overlaps(player.transform.position + facing * side, 4f);
+                return (Area<DelayedAoE>(player, facing * side).damage, () => reached);
+            }),
             ("slam", side =>
             {
                 slamPoint.position = player.transform.position + Vector3.up * 0.3f + facing * (side * 0.8f);
+                var reached = Overlaps(slamPoint.position, skeleton ? skeleton.slamRadius : dragon.slamRadius);
                 if (skeleton) skeleton.ExecuteSlamImpact(); else dragon.ExecuteAoESlam();
-                return skeleton ? skeleton.slamDamage : dragon.slamDamage;
+                return (skeleton ? skeleton.slamDamage : dragon.slamDamage, () => reached);
             }),
         };
 
+        Application.logMessageReceived += onLog;
         try
         {
             foreach (var (name, deliver) in sources)
-                foreach (var scenario in new[] { "iframes", "rollLate", "blockFront", "blockBehind" })
+                foreach (var scenario in new[] { "iframes", "rollEarly", "rollLate", "blockFront", "blockBehind" })
                 {
                     box.enabled = false;
                     anim.SetBool("Blocking", false);
@@ -267,38 +292,113 @@ public static class Phase1Checks
                     Place(player, home, facing);
                     player.currentStamina = player.maxStamina;
                     var side = scenario == "blockBehind" ? -1f : 1f;
-                    var rolling = scenario == "iframes" || scenario == "rollLate";
+                    var rolling = scenario == "iframes" || scenario.StartsWith("roll");
                     if (rolling)
                     {
                         Call(roll, "RequestRoll");
                         var start = Time.time;
-                        while (Time.time - start < 1f && !(scenario == "iframes" ? roll.IFramesActive : roll.IsRolling && !roll.IFramesActive && Time.time - start > 0.65f))
-                            await Awaitable.NextFrameAsync();
+                        bool Ready() => scenario == "iframes" ? roll.IFramesActive
+                            : roll.IsRolling && !roll.IFramesActive && (scenario == "rollEarly" || Time.time - start > 0.65f);
+                        while (Time.time - start < 1f && !Ready()) await Awaitable.NextFrameAsync();
                     }
                     else
                     {
                         anim.SetBool("Blocking", true);
                         await Frames(5);
                     }
-                    var state = $"rolling={roll.IsRolling} iframes={roll.IFramesActive} blocking={anim.GetBool("Blocking")}";
+                    var state = $"rolling={roll.IsRolling} iframes={roll.IFramesActive} blocking={anim.GetBool("Blocking")} capsule={body.height}";
+                    exploded = false;
                     var before = player.currentHealth;
-                    var damage = deliver(side);
-                    await Seconds(0.2f);
+                    var (damage, contact) = deliver(side);
+                    await Seconds(scenario == "rollEarly" ? 0.1f : 0.2f);
+                    var reached = contact();
                     var lost = before - player.currentHealth;
-                    var expected = scenario == "rollLate" || scenario == "blockBehind" ? Taken(player, damage) : 0f;
+                    var expected = scenario.StartsWith("roll") || scenario == "blockBehind" ? Taken(player, damage) : 0f;
                     var stateOk = scenario == "iframes" ? state.Contains("iframes=True")
-                        : scenario == "rollLate" ? state.StartsWith("rolling=True iframes=False")
+                        : rolling ? state.StartsWith("rolling=True iframes=False")
                         : state.Contains("blocking=True");
-                    sb.AppendLine($"{Verdict(stateOk && Mathf.Approximately(lost, expected))} {name} {scenario}: {state} lost={lost} expected={expected}");
+                    sb.AppendLine($"{Verdict(stateOk && reached && Mathf.Approximately(lost, expected))} {name} {scenario}: {state} reachedBody={reached} lost={lost} expected={expected}");
                     foreach (var p in Object.FindObjectsByType<ProjectileHit>()) Object.Destroy(p.gameObject);
                 }
+
+            // The bosses aim 1.5 m above the player's feet: does a flat shot at that height pass over a fresh roll?
+            box.enabled = false;
+            await Seconds(1.5f);
+            Place(player, home, facing);
+            player.currentStamina = player.maxStamina;
+            Call(roll, "RequestRoll");
+            while (!roll.IsRolling) await Awaitable.NextFrameAsync();
+            var shotFrom = player.transform.position + Vector3.up * 1.5f + facing * 2.5f;
+            var healthBefore = player.currentHealth;
+            var height = body.height;
+            exploded = false;
+            Object.Instantiate(projectile, shotFrom, Quaternion.LookRotation(-facing));
+            await Seconds(0.18f);
+            sb.AppendLine($"INFO flat shot 1.5 m up during the first 0.2 s of a roll: capsule={height} lost={healthBefore - player.currentHealth} explodedElsewhere={exploded}");
         }
         finally
         {
+            Application.logMessageReceived -= onLog;
             Time.captureDeltaTime = 0f;
             attack.enabled = true;
             Object.Destroy(weapon);
         }
+        return sb.ToString();
+    }
+
+    // Present. The skeleton boss's three melee attacks against a player standing still at melee range.
+    public static async Task<string> BossMelee()
+    {
+        var player = Player();
+        var boss = Object.FindAnyObjectByType<BossSkeletonAI>();
+        var timer = typeof(BossSkeletonAI).GetField("attackTimer", Private);
+        var startsOff = !boss.weaponCollider.enabled;
+        var damage = boss.weaponCollider.GetComponent<EnemyWeaponDamage>().damageAmount;
+        var sb = new StringBuilder();
+        var total = 0;
+        var clean = true;
+        Time.captureDeltaTime = 1f / 60f;
+        try
+        {
+            foreach (var distance in new[] { 2.5f, 3.5f })
+                foreach (var type in new[] { 0, 1, 2 })
+                {
+                    // Let whatever the boss is doing end by itself: cutting a charge short leaves its animator looping.
+                    var wait = Time.time + 15f;
+                    do
+                    {
+                        timer.SetValue(boss, 1000f);
+                        Place(player, boss.transform.position + boss.transform.forward * distance + Vector3.up * 0.1f);
+                        player.RestoreFull();
+                        await Awaitable.NextFrameAsync();
+                    } while (Field<bool>(boss, "isAttacking") && Time.time < wait);
+                    await Seconds(1f);
+                    var forward = boss.transform.forward; forward.y = 0; forward.Normalize();
+                    Place(player, boss.transform.position + forward * distance + Vector3.up * 0.1f, -forward);
+                    await Seconds(0.3f);
+                    player.RestoreFull();
+                    var last = player.currentHealth;
+                    var steps = new List<float>();
+                    var opens = 0;
+                    var was = false;
+                    Call(boss, "TriggerAttack", type);
+                    var until = Time.time + 3f;
+                    while (Time.time < until)
+                    {
+                        timer.SetValue(boss, 1000f);
+                        await Awaitable.NextFrameAsync();
+                        if (boss.weaponCollider.enabled && !was) opens++;
+                        was = boss.weaponCollider.enabled;
+                        if (player.currentHealth < last) steps.Add(last - player.currentHealth);
+                        last = player.currentHealth;
+                    }
+                    total += steps.Count;
+                    clean &= opens == 1 && steps.Count <= 1 && steps.All(x => Mathf.Approximately(x, Taken(player, damage)));
+                    sb.AppendLine($"attack {type} distance={distance}: swings={opens} steps=[{string.Join(",", steps)}]");
+                }
+        }
+        finally { Time.captureDeltaTime = 0f; }
+        sb.AppendLine($"{Verdict(startsOff && clean && total > 0)} skeleton boss melee: weaponStartsOff={startsOff} hits={total} ({damage} per hit)");
         return sb.ToString();
     }
 
