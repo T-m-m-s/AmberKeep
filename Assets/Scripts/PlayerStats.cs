@@ -328,16 +328,16 @@ public class PlayerStats : MonoBehaviour
   public static PlayerStats FromBody(Collider other) => other.GetComponent<PlayerStats>();
 
   // One hit per area attack, however many colliders overlap.
-  public static void HitArea(Collider[] overlaps, float damage, Vector3 hitOrigin, GameObject source)
+  public static HitResult HitArea(Collider[] overlaps, float damage, Vector3 hitOrigin, GameObject source)
   {
     foreach (Collider other in overlaps)
     {
       PlayerStats player = FromBody(other);
       if (player == null) continue;
 
-      player.ReceiveHit(damage, hitOrigin, source);
-      return;
+      return player.ReceiveHit(damage, hitOrigin, source);
     }
+    return HitResult.Ignored;
   }
 
   // The one rule for every enemy attack: dodge, then block, then damage.
