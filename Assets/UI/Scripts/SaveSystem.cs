@@ -92,7 +92,7 @@ private static HashSet<string> GetSavedLeverEntries()
         }
         else
         {
-            PlayerStats player = Object.FindFirstObjectByType<PlayerStats>();
+            PlayerStats player = Object.FindAnyObjectByType<PlayerStats>();
             if (player != null)
             {
                 pos = player.transform.position;

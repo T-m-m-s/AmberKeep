@@ -17,7 +17,7 @@ public class SaveGameLoader : MonoBehaviour
     {
       CollectiblesInventory.Instance.LoadFromIds(SaveSystem.GetSavedCollectibleIds());
 
-      var pickups = FindObjectsByType<CollectiblePickup>(FindObjectsSortMode.None);
+      var pickups = FindObjectsByType<CollectiblePickup>();
       foreach (var pickup in pickups)
       {
         if (!string.IsNullOrEmpty(pickup.CollectibleId) &&
@@ -30,7 +30,7 @@ public class SaveGameLoader : MonoBehaviour
 
     yield return null;
 
-    PlayerStats player = FindFirstObjectByType<PlayerStats>();
+    PlayerStats player = FindAnyObjectByType<PlayerStats>();
     if (player != null)
     {
       CharacterController controller = player.GetComponent<CharacterController>();
