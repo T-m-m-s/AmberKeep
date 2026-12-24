@@ -6,14 +6,15 @@ Read this first in a new session, then continue from the next approved phase.
 
 | Phase | State |
 |---|---|
-| 0 Audit | Done on branch `audit`, waiting for approval |
-| 0.5 Upgrade to Unity 6.7 LTS | Not started |
+| 0 Audit | Done and approved, branch `audit` |
+| 0.5 Upgrade to Unity 6.7 LTS | In progress on `upgrade-6.7` (target 6000.7.1f1). Restore point: tag `pre-upgrade` |
 | 1 to 4 | Not started |
 
 ## Decisions
 
 - 2026-12-24: `com.unity.pipeline` 1.2.0 added and Unity CLI updated to 1.4.0, both approved by the user.
 - 2026-12-24: `Assets/_LocalAssets` and the other git-ignored asset folders are leftovers of early test models (user, "99% sure"). The castle kit once lived there and is now in `Assets/Castle`; the audit found no castle asset missing.
+- 2026-12-24: the project stays unlinked from Unity Cloud (`--no-cloud`). The user allowed accepting the Unity Editor Software Terms for 6000.7.1f1 if the editor asks.
 - `upgrade-6.7` must branch from `audit`, so the agents, capture scripts and these notes carry forward.
 
 ## Working setup
@@ -54,7 +55,7 @@ Read this first in a new session, then continue from the next approved phase.
 
 ### New problems
 
-1. 13 `.meta` files contain committed merge-conflict markers. Unity uses the first GUID in all 13 (checked with `AssetDatabase.AssetPathToGUID`), and that is the one assets reference. Three stale override targets in `Prologue.unity` point to a second GUID.
+1. Fixed before the upgrade: 13 `.meta` files contained committed merge-conflict markers. Unity uses the first GUID in all 13 (checked with `AssetDatabase.AssetPathToGUID`), and that is the one assets reference. Three stale override targets in `Prologue.unity` point to a second GUID.
 2. Enemy weapon colliders start enabled.
 3. Each Dragonkin wing has 9 damage colliders with separate hit guards, so one swing hits many times (confirmed in Play mode).
 4. AoE damage applies twice, because the shield is a second collider (confirmed in Play mode).
@@ -115,5 +116,5 @@ Effort: S, M, L. Risk: chance of breaking something that works.
 ## Open questions
 
 - Blender is not installed (not on PATH, in pacman or in flatpak). Claude's Blender tools are present but need it. Needed only in Phase 4.
-- May the 13 `.meta` files be cleaned by hand, before the `pre-upgrade` tag?
+
 - Should Space roll and jump move to another key, or should the README change?
