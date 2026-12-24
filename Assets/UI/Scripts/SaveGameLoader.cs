@@ -48,6 +48,8 @@ public class SaveGameLoader : MonoBehaviour
         controller.enabled = true;
     }
 
+    CheckpointManager.Instance?.RestoreCheckpoint(SaveSystem.GetSavedPosition());
+
     SaveSystem.FinishLoad();
   }
 }

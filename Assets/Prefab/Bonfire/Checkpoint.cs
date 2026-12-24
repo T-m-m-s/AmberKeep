@@ -92,6 +92,7 @@ public class Checkpoint : MonoBehaviour
   public void SetCurrent(bool value)
   {
     isCurrent = value;
+    hasBeenActivated |= value;
     SetVisualState(value);
   }
 

@@ -34,6 +34,19 @@ public class CheckpointManager : MonoBehaviour
         currentCheckpoint.SetCurrent(true);
     }
 
+    // A save stores the current checkpoint's spawn position, so the position identifies it, also in old saves.
+    public void RestoreCheckpoint(Vector3 savedSpawnPosition)
+    {
+        foreach (Checkpoint checkpoint in FindObjectsByType<Checkpoint>())
+        {
+            if ((checkpoint.GetSpawnPosition() - savedSpawnPosition).sqrMagnitude < 0.01f)
+            {
+                SetCheckpoint(checkpoint);
+                return;
+            }
+        }
+    }
+
     public Vector3 GetRespawnPosition()
     {
         if (currentCheckpoint != null)
