@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 
 // Gameplay actions are read from the player's input asset.
 public static class GameInput
@@ -17,6 +19,11 @@ public static class GameInput
     public static bool Pressed(string name) => !Paused && (Find(name)?.WasPressedThisFrame() ?? false);
 
     public static bool Held(string name) => !Paused && (Find(name)?.IsPressed() ?? false);
+
+    // The menus' Cancel action: East on a pad, Escape on a keyboard.
+    public static bool CancelPressed =>
+        EventSystem.current != null && EventSystem.current.currentInputModule is InputSystemUIInputModule ui &&
+        ui.cancel != null && ui.cancel.action.WasPressedThisFrame();
 
     // Prompts and tutorial texts are written for keyboard and mouse. Longer names come first.
     static readonly (string keys, string pad)[] PadNames =

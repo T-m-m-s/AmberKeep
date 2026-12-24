@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PauseMenuUI : MonoBehaviour
@@ -22,9 +21,8 @@ public class PauseMenuUI : MonoBehaviour
 
     private void Update()
     {
-        // East closes the open menu; it never opens one.
-        bool back = (isPaused || (collectibleMenu != null && collectibleMenu.IsOpen)) &&
-                    Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
+        // Cancel closes the open menu; it never opens one.
+        bool back = (isPaused || (collectibleMenu != null && collectibleMenu.IsOpen)) && GameInput.CancelPressed;
 
         if (!back && !(GameInput.Find("Pause")?.WasPressedThisFrame() ?? false))
             return;

@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Gamepad focus for every menu: selects the first button on top, marks the selected one, and lets East press Back.
+// Gamepad focus for every menu: selects the first button on top, marks the selected one, and lets Cancel press Back.
 public class PadMenuFocus : MonoBehaviour
 {
     static readonly Color Mark = new Color(1f, 0.65f, 0.1f);
@@ -46,7 +45,7 @@ public class PadMenuFocus : MonoBehaviour
         }
         SetMarked(selected);
 
-        if (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)
+        if (GameInput.CancelPressed)
             PressBack();
     }
 
