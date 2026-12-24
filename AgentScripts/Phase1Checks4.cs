@@ -1,7 +1,7 @@
 // Phase 1e checks: input actions, gamepad, paused game, menus with a pad. Run each entry in a fresh Play session
 // (scenes are loaded by the entry itself):
 //   unity command script run --file AgentScripts/Phase1Checks4.cs --entry Phase1Checks4.<Name> --timeout 600
-// Entries: Table, Attacks, Paused, PadOnly, Screens, Switching. PadOnly removes keyboard and mouse and puts them back.
+// Entries: Table, Attacks, Paused, PadOnly, Screens, Switching, SaveExit. PadOnly removes keyboard and mouse and puts them back.
 // They write the real PlayerPrefs, so back the prefs file up first.
 using System;
 using System.Collections.Generic;
@@ -721,6 +721,66 @@ public static class Phase1Checks4
         sb.AppendLine($"{Verdict(Selected == "QuitGame")} final screen selected={Selected}");
         Time.timeScale = 1f;
 
+        sb.AppendLine($"errors: {rig.errors.Count} {string.Join(" / ", rig.errors.Take(5))}");
+        return sb.ToString();
+    }
+
+    // Pause, Save And Exit, then A on Main Menu must load the save, not erase it with New Game.
+    public static async Task<string> SaveExit()
+    {
+        using var rig = new Rig();
+        var sb = new StringBuilder();
+        await Release(rig);
+        string Calls() => EventSystem.current?.currentSelectedGameObject?.GetComponent<Button>() is Button b && b.onClick.GetPersistentEventCount() > 0
+            ? b.onClick.GetPersistentMethodName(0) : "none";
+        string Scene() => SceneManager.GetActiveScene().name;
+        async Task ToSaveAndExit()
+        {
+            await Tap(rig, "p.Start");
+            for (var i = 0; i < 6 && Calls() != "SaveAndExit"; i++) await Tap(rig, "p.DpadDown");
+        }
+
+        foreach (var held in new[] { false, true })
+        {
+            await LoadPrologue();
+            var bonfire = Object.FindObjectsByType<Checkpoint>().First(c => c.name == "Bonfire (1)");
+            Teleport(bonfire.transform.position + Vector3.up * 0.2f);
+            await Frames(10);
+            await Tap(rig, "p.West");
+            var expected = bonfire.GetSpawnPosition();
+            await Seconds(1f);
+            await ToSaveAndExit();
+            sb.AppendLine($"pause selected={Selected} calls {Calls()}");
+            if (held)
+            {
+                Set(rig, "p.South", true);
+                await Frames(60);
+                sb.AppendLine($"{Verdict(Scene() == "Main Menu" && Calls() == "OpenLoadGame" && SaveSystem.HasSave())} A held for 60 frames: scene={Scene()} selected={Selected} save={SaveSystem.HasSave()}");
+                Set(rig, "p.South", false);
+                await Frames(5);
+                sb.AppendLine($"{Verdict(Scene() == "Main Menu")} after release: scene={Scene()}");
+                // The mouse keeps its old behaviour: nothing is selected for it.
+                Pending.Enqueue(() => InputSystem.QueueDeltaStateEvent(Mouse.current.delta, new Vector2(10f, 0f)));
+                await Frames(3);
+                sb.AppendLine($"{Verdict(Selected == "none")} mouse moved: selected={Selected}");
+            }
+            else
+            {
+                for (var i = 0; i < 3; i++) await Tap(rig, "p.South", 2);
+                await Frames(60);
+                var d = Vector3.Distance(Player.transform.position, expected);
+                sb.AppendLine($"{Verdict(SaveSystem.HasSave() && Scene() == "Prologue" && d < 1.5f)} A three times: save={SaveSystem.HasSave()} scene={Scene()} distance from bonfire={d:F2}");
+            }
+        }
+
+        SaveSystem.ClearSave();
+        SceneManager.LoadScene("Main Menu");
+        await Frames(20);
+        await Tap(rig, "p.DpadUp");
+        var first = Calls();
+        await Tap(rig, "p.South");
+        var story = Get<GameObject>(Find<StorySequenceUI>(), "root");
+        sb.AppendLine($"{Verdict(first == "NewGame" && story.activeSelf)} no save: first={first}, A opens the New Game story={story.activeSelf}");
         sb.AppendLine($"errors: {rig.errors.Count} {string.Join(" / ", rig.errors.Take(5))}");
         return sb.ToString();
     }

@@ -70,6 +70,11 @@ public class PadMenuFocus : MonoBehaviour
             if (!OnTop(s))
                 continue;
 
+            // With a save, start on Load Game: a stray A on New Game would erase it.
+            if (s is Button button && button.onClick.GetPersistentEventCount() > 0 &&
+                button.onClick.GetPersistentMethodName(0) == nameof(MainMenuManager.OpenLoadGame) && SaveSystem.HasSave())
+                return s;
+
             Vector3 pos = Center(s);
             if (best == null || pos.y > bestPos.y + 1f || (pos.y > bestPos.y - 1f && pos.x < bestPos.x))
             {
