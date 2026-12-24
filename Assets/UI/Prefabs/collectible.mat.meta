@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Models/Boss_amber_dragonkin/animator/Boss_amber_dragonkin_controller.controller.meta
 guid: 64759874cb78bb56580510f5e85c855b
-========
-guid: 6dbef59c787407647a64e6c96281ec82
->>>>>>>> origin/main:Assets/UI/Prefabs/collectible.mat.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 9100000
