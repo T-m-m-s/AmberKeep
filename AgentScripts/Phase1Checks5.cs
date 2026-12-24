@@ -417,6 +417,10 @@ public static class Phase1Checks5
         foreach (var t in new[] { a, b, c }) t.position -= Vector3.forward * 100f;
         await Frames(3);
 
+        await Look(rig);
+        await rig.Tap(Key.Q); await Seconds(1f);
+        Is(b, "locked for the picture");
+
         Directory.CreateDirectory("Screenshots/phase1");
         rig.icon.gameObject.SetActive(false);
         rig.lockOn.lockOnIcon = null; // the picture shows the game as it is
