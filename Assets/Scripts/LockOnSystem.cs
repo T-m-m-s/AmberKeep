@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using StarterAssets;
 
@@ -7,6 +8,10 @@ public class LockOnSystem : MonoBehaviour
     [Header("Rilevamento")]
     public float lockOnRadius = 15f;
     public LayerMask enemyLayer;
+    [Tooltip("Layers that block sight. Excludes TransparentFX (invisible walls), Enemy, Player, UI.")]
+    public LayerMask sightBlockers = ~((1 << 1) | (1 << 2) | (1 << 5) | (1 << 6) | (1 << 7));
+    public float lostSightGrace = 1.5f;
+    public float wheelSwitchCooldown = 0.25f;
 
     [Header("UI Target")]
     public RectTransform lockOnIcon;
@@ -47,11 +52,19 @@ public class LockOnSystem : MonoBehaviour
     private Transform targetPointCache;
     private Camera mainCamera;
     private PlayerAttack attackScript;
+    private EnemyHealth targetHealth;
+    private bool locked; // stays true when the target object is destroyed
+    private float eyeHeight;
+    private float lostSightTime;
+    private float nextWheelSwitch;
+    private bool stickArmed = true;
+    private readonly Collider[] hits = new Collider[256];
 
     void Start()
     {
         mainCamera = Camera.main;
         attackScript = GetComponent<PlayerAttack>();
+        eyeHeight = GetComponent<CharacterController>().bounds.max.y - transform.position.y - 0.2f;
 
         if (cameraLookAtTarget == null)
         {
@@ -90,38 +103,69 @@ public class LockOnSystem : MonoBehaviour
 
     void Update()
     {
-        if (lockOnIcon != null && lockOnIcon.gameObject.activeSelf) 
-        {
-            if (currentTarget == null || !currentTarget.gameObject.activeInHierarchy)
-            {
-                DisableLockOn(); 
-                return; 
-            }
-        }
-        
         if (GameInput.Pressed("LockOn"))
         {
             ToggleLockOn();
         }
 
-        if (currentTarget != null)
-        {
-            EnemyHealth targetHealth = currentTarget.GetComponent<EnemyHealth>();
-            bool isTargetDead = targetHealth != null && targetHealth.IsDead;
+        if (locked) TrackTarget();
+        ReadSwitchInput();
 
-            if (!currentTarget.gameObject.activeInHierarchy ||
-                Vector3.Distance(transform.position, currentTarget.position) > lockOnRadius ||
-                isTargetDead) 
-            {
-                DisableLockOn();
-            }
-            else
-            {
-                UpdateLockOnUI();
-            }
+        if (locked) UpdateLockOnUI();
+        UpdateCameraLookAtTarget();
+    }
+
+    void TrackTarget()
+    {
+        if (currentTarget == null || !currentTarget.gameObject.activeInHierarchy)
+        {
+            DisableLockOn();
+        }
+        else if (targetHealth.IsDead)
+        {
+            EnemyHealth next = FindTarget(0);
+            DisableLockOn();
+            if (next != null) Lock(next);
+        }
+        else if (Vector3.Distance(transform.position, currentTarget.position) > lockOnRadius)
+        {
+            DisableLockOn();
+        }
+        else
+        {
+            lostSightTime = HasLineOfSight(TargetPoint(currentTarget)) ? 0f : lostSightTime + Time.deltaTime;
+            if (lostSightTime > lostSightGrace) DisableLockOn();
+        }
+    }
+
+    // One flick or wheel notch is one step. Wheel up and stick right go right.
+    void ReadSwitchInput()
+    {
+        var action = GameInput.Find("SwitchTarget");
+        if (action == null || GameInput.Paused) return;
+
+        float value = action.ReadValue<float>();
+        if (value != 0f && action.activeControl?.device is Mouse)
+        {
+            if (Time.time < nextWheelSwitch) return;
+            nextWheelSwitch = Time.time + wheelSwitchCooldown;
+        }
+        else if (Mathf.Abs(value) < 0.3f)
+        {
+            stickArmed = true;
+            return;
+        }
+        else
+        {
+            if (!stickArmed || Mathf.Abs(value) < 0.6f) return;
+            stickArmed = false;
         }
 
-        UpdateCameraLookAtTarget();
+        if (!locked) return;
+        EnemyHealth next = FindTarget(value > 0f ? 1 : -1);
+        if (next == null) return;
+        DisableLockOn();
+        Lock(next);
     }
 
     void UpdateCameraLookAtTarget()
@@ -144,62 +188,85 @@ public class LockOnSystem : MonoBehaviour
 
     void ToggleLockOn()
     {
-        if (currentTarget != null) DisableLockOn();
-        else AttemptLockOn();
+        if (locked) DisableLockOn();
+        else
+        {
+            EnemyHealth best = FindTarget(0);
+            if (best != null) Lock(best);
+        }
     }
 
-    void AttemptLockOn()
+    // side 0: lowest (distance from screen centre + 0.3 * distance / radius).
+    // side -1 or 1: the next one left or right of the current target on screen.
+    EnemyHealth FindTarget(int side)
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, lockOnRadius, enemyLayer);
-        Transform closestEnemy = null;
-        float closestDistance = Mathf.Infinity;
-
         if (mainCamera == null) mainCamera = Camera.main;
 
-        foreach (Collider hit in hits)
+        float currentX = side != 0 ? mainCamera.WorldToViewportPoint(TargetPoint(currentTarget)).x : 0f;
+        int count = Physics.OverlapSphereNonAlloc(transform.position, lockOnRadius, hits, enemyLayer);
+        EnemyHealth best = null;
+        float bestScore = Mathf.Infinity;
+
+        for (int i = 0; i < count; i++)
         {
-            Transform enemy = hit.transform;
-            float distance = Vector3.Distance(transform.position, enemy.position);
+            EnemyHealth enemy = hits[i].GetComponentInParent<EnemyHealth>();
+            if (enemy == null || enemy.IsDead || enemy.transform == currentTarget) continue;
 
-            Transform p = enemy.Find("LockOn");
-            Vector3 checkPos = (p != null) ? p.position : enemy.position + Vector3.up * enemyLookOffsetY;
+            float distance = Vector3.Distance(transform.position, enemy.transform.position);
+            if (distance > lockOnRadius) continue;
 
-            Vector3 viewport = mainCamera.WorldToViewportPoint(checkPos);
-            bool isVisible = viewport.z > 0f &&
-                             viewport.x > 0f && viewport.x < 1f &&
-                             viewport.y > 0f && viewport.y < 1f;
+            Vector3 point = TargetPoint(enemy.transform);
+            Vector3 viewport = mainCamera.WorldToViewportPoint(point);
+            if (viewport.z <= 0f || viewport.x <= 0f || viewport.x >= 1f || viewport.y <= 0f || viewport.y >= 1f)
+                continue;
 
-            if (isVisible && distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestEnemy = enemy;
-            }
+            float score = side == 0
+                ? Vector2.Distance(viewport, new Vector2(0.5f, 0.5f)) + 0.3f * distance / lockOnRadius
+                : (viewport.x - currentX) * side;
+            if (score <= 0f || score >= bestScore || !HasLineOfSight(point)) continue;
+
+            best = enemy;
+            bestScore = score;
         }
 
-        if (closestEnemy == null) return;
+        return best;
+    }
 
-        currentTarget = closestEnemy;
+    Vector3 TargetPoint(Transform enemy)
+    {
+        Transform point = enemy == currentTarget ? targetPointCache : enemy.Find("LockOn");
+        return point != null ? point.position : enemy.position + Vector3.up * enemyLookOffsetY;
+    }
+
+    bool HasLineOfSight(Vector3 point) =>
+        !Physics.Linecast(transform.position + Vector3.up * eyeHeight, point, sightBlockers, QueryTriggerInteraction.Ignore);
+
+    void Lock(EnemyHealth enemy)
+    {
+        targetHealth = enemy;
+        currentTarget = enemy.transform;
         targetPointCache = currentTarget.Find("LockOn");
         lookAtVelocity = Vector3.zero;
+        lostSightTime = 0f;
+        locked = true;
 
         if (lockOnIcon != null) lockOnIcon.gameObject.SetActive(true);
         if (attackScript != null) attackScript.lockedTarget = currentTarget;
-        
-        if (currentTarget != null)
-        {
-            currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(true);
-        }
+
+        currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(true);
 
         SetLockCamera(true);
     }
 
     void DisableLockOn()
     {
-        if (currentTarget != null)
+        if (currentTarget != null && currentTarget.gameObject.activeInHierarchy)
         {
             currentTarget.GetComponent<EnemyHealthBar>()?.SetLockOnState(false);
         }
 
+        locked = false;
+        targetHealth = null;
         currentTarget = null;
         targetPointCache = null;
         lookAtVelocity = Vector3.zero;
@@ -225,12 +292,7 @@ public class LockOnSystem : MonoBehaviour
 
         if (currentTarget != null)
         {
-            if (targetPointCache == null)
-                targetPointCache = currentTarget.Find("LockOn");
-
-            desired = (targetPointCache != null)
-                ? targetPointCache.position
-                : currentTarget.position + Vector3.up * enemyLookOffsetY;
+            desired = TargetPoint(currentTarget);
         }
         else
         {
@@ -256,11 +318,7 @@ public class LockOnSystem : MonoBehaviour
 
         if (mainCamera == null) mainCamera = Camera.main;
 
-        Vector3 targetPos = (targetPointCache != null)
-            ? targetPointCache.position
-            : currentTarget.position + Vector3.up * enemyLookOffsetY;
-
-        Vector3 screenPos = mainCamera.WorldToScreenPoint(targetPos);
+        Vector3 screenPos = mainCamera.WorldToScreenPoint(TargetPoint(currentTarget));
 
         if (screenPos.z < 0f)
         {
