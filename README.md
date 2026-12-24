@@ -56,12 +56,14 @@ Players assume the role of an armored champion traversing three interconnected t
 
 | Action | Input Mapping |
 | :--- | :--- |
-| Move | W / A / S / D |
+| Move | W / A / S / D or Arrow Keys |
 | Camera Look | Mouse Movement |
+| Jump | Space |
+| Sprint | Left Shift (Hold) |
 | Light Attack | Left Mouse Button |
-| Heavy Attack | Left Shift + Left Mouse Button |
+| Heavy Attack | Shift + Left Mouse Button |
 | Block | Right Mouse Button (Hold) |
-| Roll / Dodge | Left Alt / Space |
+| Roll / Dodge | Left Alt |
 | Lock-On Target | Q / Middle Mouse Click |
 | Interact (Bonfire, Doors, Levers, Items) | E |
 | Use Healing Flask | R |
@@ -74,10 +76,18 @@ Players assume the role of an armored champion traversing three interconnected t
 | :--- | :--- |
 | Move | Left Stick |
 | Camera Look | Right Stick |
-| Interact / Context Action | Button South (A / Cross) / Button West (X / Square) |
-| Use Healing Flask | Button North (Y / Triangle) / D-Pad Up |
+| Jump | A / Cross |
+| Sprint | LT / L2 (Hold) or L3 (Hold) |
+| Light Attack | RB / R1 |
+| Heavy Attack | RT / R2 |
+| Block | LB / L1 (Hold) |
+| Roll / Dodge | B / Circle |
 | Lock-On Target | Right Stick Click (R3) |
-| Pause Menu | Start / Menu Button |
+| Interact (Bonfire, Doors, Levers, Items) | X / Square |
+| Use Healing Flask | Y / Triangle or D-Pad Up |
+| Inspect Collectibles / Inventory | Select / Share |
+| Pause Menu | Start / Options |
+| Menus: move / confirm / back | Left Stick or D-Pad / A / B |
 
 ---
 
