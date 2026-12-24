@@ -76,6 +76,7 @@ public class PlayerAttack : MonoBehaviour
                 bool wantsToBlock = Mouse.current.rightButton.isPressed;
                 animator.SetBool("Blocking", wantsToBlock && !IsAttacking);
                 bool isBlocking = animator.GetBool("Blocking");
+                if (!isBlocking) animator.ResetTrigger("HitBlock"); // no stale reaction on the next block
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
                     if (Keyboard.current.shiftKey.isPressed)
