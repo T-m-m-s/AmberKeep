@@ -7,14 +7,17 @@ Read this first in a new session, then continue from the next approved phase.
 | Phase | State |
 |---|---|
 | 0 Audit | Done and approved, branch `audit` |
-| 0.5 Upgrade to Unity 6.7 LTS | In progress on `upgrade-6.7` (target 6000.7.1f1). Restore point: tag `pre-upgrade` |
-| 1 to 4 | Not started |
+| 0.5 Upgrade to Unity 6.7 LTS | Done on `upgrade-6.7` (6000.7.1f1). Restore point: tag `pre-upgrade` |
+| 1 Foundations | In progress on `revamp`, created from `upgrade-6.7` |
+| 2 to 4 | Not started |
 
 ## Decisions
 
 - 2026-12-24: `com.unity.pipeline` 1.2.0 added and Unity CLI updated to 1.4.0, both approved by the user.
 - 2026-12-24: `Assets/_LocalAssets` and the other git-ignored asset folders are leftovers of early test models (user, "99% sure"). The castle kit once lived there and is now in `Assets/Castle`; the audit found no castle asset missing.
 - 2026-12-24: the project stays unlinked from Unity Cloud (`--no-cloud`). The user allowed accepting the Unity Editor Software Terms for 6000.7.1f1 if the editor asks.
+- 2026-12-24: `com.unity.charactercontroller` removed (user left the choice to Claude). It is the DOTS package; nothing used it. The player uses the built-in `CharacterController`.
+- 2026-12-24: the user allowed going on to later phases without waiting for an OK while away. Not covered: pushing, new packages, downloads, deletions. Game feel still needs a playtest.
 - `upgrade-6.7` must branch from `audit`, so the agents, capture scripts and these notes carry forward.
 
 ## Working setup
@@ -26,6 +29,8 @@ Read this first in a new session, then continue from the next approved phase.
 - A level opened directly has no `CollectiblesInventory` (it exists only in Main Menu). Pickups fail there, and resting at a bonfire deletes the saved collectibles key.
 - `AgentScripts/CaptureViews.cs` renders the fixed "before" views again; its header lists the steps. The images are in `Screenshots/before/` (55 MB), kept only on this machine: `.git/info/exclude` ignores the folder.
 - The machine has 13 GB of RAM and an integrated Radeon 680M. With the editor open it swaps. Run one heavy job at a time.
+- Start Unity inside a memory limit: `systemd-run --user --scope -q -p MemoryMax=9G -p MemorySwapMax=3G -- <command>`. On 2026-12-24 a build made from inside the open editor used up all memory, and Linux killed the Burst compiler and the Claude app.
+- Make player builds in batch mode with the editor closed. After a build, `PC_RPAsset.asset` and `UniversalRenderPipelineGlobalSettings.asset` hold build-only data: restore them with `git checkout`.
 
 ## Audit results
 
@@ -87,6 +92,23 @@ Editor only. The game caps itself at 60 fps, so the measured 17 to 22 ms per fra
 ### Not covered
 
 Levels were opened directly, not played through from Main Menu. No player build was made. Nobody has judged game feel.
+
+## Phase 0.5 results (Unity 6000.7.1f1)
+
+- Compiles with 0 errors. No pink materials (101 materials, 5 scenes). Fixed for 6.7: `Crystal.shader` cluster light keywords and two renamed find calls in the save scripts.
+- All four levels and Main Menu match the Phase 0 screenshots, apart from character poses.
+- Editor checks with simulated input passed: New Game, move, attacks, roll, block, heal, lock-on, bonfire save, Load Game, one regular enemy, the Present and Future bosses.
+- Linux development build (Mono, 5 scenes): 0 errors, 6 warnings, 1.23 GB. All 5 scenes ran without exceptions at about 60 fps, and brightness is within 3 of 255 of the editor.
+- The reviewer found nothing serious.
+- Build checks with simulated input: the Prologue boss approaches, casts, kills the player, and the story then loads Present. Load Game works. Every enemy in all levels stands on the NavMesh.
+- The build logs `Failed to create agent because there is no valid NavMesh` once per Prologue load; the editor does not. Source unknown, no effect found.
+- One regular Future enemy attacked for 20 s from 3.5 m and did no damage. Cause unknown; check it with the shared damage path (1a).
+- Not tested: a release or IL2CPP build, gamepad, audio, the Past boss, killing the Prologue boss.
+- The test player contains the Pipeline server. Do not ship that build.
+- Later warnings from Unity: Read/Write is off on 4 meshes and pre-baked collision on 52; future versions stop fixing this during the build.
+- `ProjectSettings/EntitiesClientSettings.asset` is left over from the removed package. Harmless; delete it when the user agrees.
+- `DefaultVolumeProfile.asset` now has SSR and Surface Cache settings. Adding either renderer feature in Phase 3 turns the effect on at once.
+- Lock-on can target an enemy's weapon collider, because it accepts any collider on the enemy layer. Old bug; fix with 1f.
 
 ## Plan
 
