@@ -49,27 +49,11 @@ namespace StarterAssets
 
           BossShardDrop shardDrop = GetComponent<BossShardDrop>();
 
-          BossAmberDragonkinAI amberBoss = GetComponent<BossAmberDragonkinAI>();
-          if (amberBoss != null)
+          BossAI boss = GetComponent<BossAI>();
+          if (boss != null)
           {
             shardDrop?.DropShard();
-            amberBoss.Die();
-            return;
-          }
-
-          BossSkeletonAI skeletonBoss = GetComponent<BossSkeletonAI>();
-          if (skeletonBoss != null)
-          {
-            shardDrop?.DropShard();
-            skeletonBoss.Die();
-            return;
-          }
-
-          BossInfinianAI casterBoss = GetComponent<BossInfinianAI>();
-          if (casterBoss != null)
-          {
-            shardDrop?.DropShard();
-            casterBoss.Die();
+            boss.Die();
             return;
           }
 

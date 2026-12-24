@@ -1,21 +1,10 @@
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.InputSystem;
 
-public class BossAmberDragonkinAI : MonoBehaviour
+public class BossAmberDragonkinAI : BossAI
 {
-    [Header("Riferimenti")]
-    public Transform player;
-    private NavMeshAgent agent;
-    private Animator anim;
-
     [Header("Distanze di Combattimento")]
     public float meleeRange = 4.5f;
     public float projectileRange = 12f;
-    
-    [Header("Tempi")]
-    public float timeBetweenAttacks = 2.5f;
-    private float attackTimer;
 
     [Header("Gestione Hitbox Ali (Melee)")]
     public Collider[] leftWingColliders;          
@@ -33,20 +22,11 @@ public class BossAmberDragonkinAI : MonoBehaviour
     public float slamRadius = 3.5f;            
     public int slamDamage = 40;              
     public LayerMask playerLayer;     
-    private bool isAttacking = false;
-    private bool isDead = false;
 
-    void Start()
+    protected override void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
-        anim = GetComponent<Animator>();
-        
-        if (player == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) player = p.transform;
-        }
-            
+        base.Start();
+
         // Inizializza i danni delle due ali
         leftWingDamages = new EnemyWeaponDamage[leftWingColliders.Length];
         for (int i = 0; i < leftWingColliders.Length; i++)
@@ -78,63 +58,33 @@ public class BossAmberDragonkinAI : MonoBehaviour
         }
     }
 
-    void Update()
+    protected override void UpdateIdle()
     {
-        if (isDead || player == null) return;
-
-        anim.SetFloat("Speed", agent.velocity.magnitude);
-
-        if (isAttacking)
-        {
-            // Usa Keyboard.current.spaceKey.wasPressedThisFrame per il nuovo sistema
-            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) 
-            {
-                Debug.Log("Forzato sblocco manuale!");
-                FinishAttack();
-            }
-            
-            agent.isStopped = true; 
-            return; 
-        }
-
-        attackTimer -= Time.deltaTime;
-
         agent.isStopped = false;
         agent.SetDestination(player.position);
 
         if (attackTimer <= 0f)
         {
-            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-            DecideAttack(distanceToPlayer);
+            DecideAttack(DistanceToPlayer());
         }
     }
 
     void DecideAttack(float distance)
     {
-        Vector3 direction = player.position - transform.position;
-        direction.y = 0f;
+        FacePlayer();
 
-        if (direction.sqrMagnitude > 0.0001f)
-            transform.rotation = Quaternion.LookRotation(direction.normalized);
-
-        // resto invariato...
-        if (distance <= meleeRange) {
-            int randomMelee = Random.Range(0, 3);
-            TriggerAttack(randomMelee);
-        } else if (distance <= projectileRange) {
+        if (distance <= meleeRange)
+        {
+            TriggerAttack(Random.Range(0, 3));
+        }
+        else if (distance <= projectileRange)
+        {
             TriggerAttack(4);
-        } else {
+        }
+        else
+        {
             TriggerAttack(3);
         }
-    }
-
-    void TriggerAttack(int attackType)
-    {
-        isAttacking = true;
-        anim.SetInteger("AttackType", attackType);
-        anim.SetTrigger("Attack");
-        
-        attackTimer = timeBetweenAttacks;
     }
 
     // --- EVENTI ANIMAZIONE: ALA SINISTRA ---
@@ -173,12 +123,11 @@ public class BossAmberDragonkinAI : MonoBehaviour
         }
     }
 
-    public void FinishAttack()
+    public override void FinishAttack()
     {
-        isAttacking = false;
+        base.FinishAttack();
         DisableLeftWingHitbox();
         DisableRightWingHitbox(); 
-        anim.ResetTrigger("Attack");
     }
 
     // --- EVENTO ANIMAZIONE DA METTERE NELL'ATTACCO RANGED (4) ---
@@ -212,32 +161,5 @@ public class BossAmberDragonkinAI : MonoBehaviour
             Gizmos.color = Color.magenta;
             Gizmos.DrawWireSphere(slamImpactPoint.position, slamRadius);
         }
-    }
-
-    // --- GESTIONE MORTE ---
-
-    public void Die()
-    {
-        if (isDead) return;
-        isDead = true;
-        
-        // 1. Ferma AI e Animator
-        agent.isStopped = true;
-        agent.enabled = false; 
-        anim.SetTrigger("Death"); // Parte l'animazione
-        
-        // 2. Disabilita TUTTI i collider del boss (non solo quello principale)
-        // Questo impedisce che il corpo morto blocchi il cammino del giocatore
-        Collider[] colliders = GetComponentsInChildren<Collider>();
-        foreach (Collider col in colliders)
-        {
-            col.enabled = false;
-        }
-
-        // 3. Disabilita lo script per evitare che Update() continui a girare inutilmente
-        this.enabled = false; 
-        
-        // 4. Distruggi dopo 5 secondi
-        Destroy(gameObject, 5f); 
     }
 }

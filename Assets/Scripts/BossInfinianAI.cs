@@ -1,21 +1,10 @@
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.InputSystem;
 
-public class BossInfinianAI : MonoBehaviour
+public class BossInfinianAI : BossAI
 {
-    [Header("Riferimenti")]
-    public Transform player;
-    private NavMeshAgent agent;
-    private Animator anim;
-
     [Header("Distanze di Combattimento")]
     public float attackRange = 18f;
     
-    [Header("Tempi")]
-    public float timeBetweenAttacks = 2.5f;
-    private float attackTimer;
-
     [Header("Punti di Lancio (Spawn Points)")]
     [Tooltip("Inserire i Transform figli delle mani. Indici suggeriti:\n0 = Top Right\n1 = Top Left\n2 = Bottom Right\n3 = Bottom Left")]
     public Transform[] handCastPoints; 
@@ -27,42 +16,9 @@ public class BossInfinianAI : MonoBehaviour
     public GameObject selfAoEPrefab;
     public GameObject delayedGroundAoEPrefab;
 
-    private bool isAttacking = false;
-    private bool isDead = false;
-
-    void Start()
+    protected override void UpdateIdle()
     {
-        agent = GetComponent<NavMeshAgent>();
-        anim = GetComponent<Animator>();
-        
-        if (player == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) player = p.transform;
-        }
-    }
-
-    void Update()
-    {
-        if (isDead || player == null) return;
-
-        anim.SetFloat("Speed", agent.velocity.magnitude);
-
-        if (isAttacking)
-        {
-            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) 
-            {
-                Debug.Log("Forzato sblocco manuale!");
-                FinishAttack();
-            }
-            
-            agent.isStopped = true; 
-            return; 
-        }
-
-        attackTimer -= Time.deltaTime;
-
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        float distanceToPlayer = DistanceToPlayer();
 
         if (distanceToPlayer > attackRange)
         {
@@ -72,11 +28,7 @@ public class BossInfinianAI : MonoBehaviour
         else
         {
             agent.isStopped = true;
-            Vector3 direction = player.position - transform.position;
-            direction.y = 0f;
-            
-            if (direction.sqrMagnitude > 0.0001f)
-                transform.rotation = Quaternion.LookRotation(direction.normalized);
+            FacePlayer();
         }
 
         if (attackTimer <= 0f && distanceToPlayer <= attackRange)
@@ -95,15 +47,6 @@ public class BossInfinianAI : MonoBehaviour
         }
 
         TriggerAttack(randomAttack);
-    }
-
-    void TriggerAttack(int attackType)
-    {
-        isAttacking = true;
-        anim.SetInteger("AttackType", attackType);
-        anim.SetTrigger("Attack");
-        
-        attackTimer = timeBetweenAttacks;
     }
 
     public void CastSpellFromHand(int handIndex)
@@ -168,31 +111,5 @@ public class BossInfinianAI : MonoBehaviour
     private void PlayDelayedExplosionSound()
     {
         AudioManager.Instance.PlaySFX(AudioManager.Instance.casterAoeExplosionClip);
-    }
-
-    public void FinishAttack()
-    {
-        isAttacking = false;
-        anim.ResetTrigger("Attack");
-    }
-
-    public void Die()
-    {
-        if (isDead) return;
-        isDead = true;
-        
-        isAttacking = false;
-        agent.isStopped = true;
-        agent.enabled = false; 
-        anim.SetTrigger("Death"); 
-        
-        Collider[] colliders = GetComponentsInChildren<Collider>();
-        foreach (Collider col in colliders)
-        {
-            col.enabled = false;
-        }
-
-        this.enabled = false; 
-        Destroy(gameObject, 5f); 
     }
 }

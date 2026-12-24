@@ -1,20 +1,10 @@
 using UnityEngine;
-using UnityEngine.AI;
 
-public class BossSkeletonAI : MonoBehaviour
+public class BossSkeletonAI : BossAI
 {
-    [Header("Riferimenti")]
-    public Transform player;
-    private NavMeshAgent agent;
-    private Animator anim;
-
     [Header("Distanze di Combattimento")]
     public float meleeRange = 4f;
     public float spitRange = 12f;
-
-    [Header("Tempi")]
-    public float timeBetweenAttacks = 2.5f;
-    private float attackTimer;
 
     [Header("Gestione Hitbox e Attacchi")]
     public Collider weaponCollider;          
@@ -31,18 +21,12 @@ public class BossSkeletonAI : MonoBehaviour
     public int slamDamage = 30;              
 
     // Variabili di stato
-    private bool isAttacking = false;
     private bool isCharging = false; 
-    private bool isDead = false;
 
-    void Start()
+    protected override void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
-        anim = GetComponent<Animator>();
-        
-        if (player == null)
-            player = GameObject.FindGameObjectWithTag("Player").transform;
-            
+        base.Start();
+
         if (weaponCollider != null)
         {
             bossWeaponDamage = weaponCollider.GetComponent<EnemyWeaponDamage>();
@@ -50,51 +34,39 @@ public class BossSkeletonAI : MonoBehaviour
         }
     }
 
-    void Update()
+    protected override void UpdateAttack()
     {
-        if (isDead || player == null) return;
-
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-
-        anim.SetFloat("Speed", agent.velocity.magnitude);
-
-        if (isAttacking)
+        if (!isCharging)
         {
-            if (isCharging)
-            {
-                agent.isStopped = false;
-                agent.SetDestination(player.position);
-
-                if (distanceToPlayer <= meleeRange)
-                {
-                    isCharging = false; 
-                    agent.isStopped = true;
-                    anim.SetTrigger("Slam");
-                }
-            }
-            else
-            {
-                agent.isStopped = true; 
-            }
-            return; 
+            agent.isStopped = true; 
+            return;
         }
 
-        attackTimer -= Time.deltaTime;
+        agent.isStopped = false;
+        agent.SetDestination(player.position);
 
+        if (DistanceToPlayer() <= meleeRange)
+        {
+            isCharging = false; 
+            agent.isStopped = true;
+            anim.SetTrigger("Slam");
+        }
+    }
+
+    protected override void UpdateIdle()
+    {
         agent.isStopped = false;
         agent.SetDestination(player.position);
 
         if (attackTimer <= 0f)
         {
-            DecideAttack(distanceToPlayer);
+            DecideAttack(DistanceToPlayer());
         }
     }
 
     void DecideAttack(float distance)
     {
-        Vector3 direction = (player.position - transform.position).normalized;
-        direction.y = 0;
-        transform.rotation = Quaternion.LookRotation(direction);
+        FacePlayer();
 
         if (distance <= meleeRange)
         {
@@ -111,23 +83,10 @@ public class BossSkeletonAI : MonoBehaviour
         }
     }
 
-    void TriggerAttack(int attackType)
+    protected override void TriggerAttack(int attackType)
     {
-        isAttacking = true;
-        
-        if (attackType == 3)
-        {
-            isCharging = true;
-        }
-        else
-        {
-            isCharging = false;
-        }
-        
-        anim.SetInteger("AttackType", attackType);
-        anim.SetTrigger("Attack");
-
-        attackTimer = timeBetweenAttacks;
+        isCharging = attackType == 3;
+        base.TriggerAttack(attackType);
     }
 
     public void EnableWeaponHitbox()
@@ -175,9 +134,10 @@ public class BossSkeletonAI : MonoBehaviour
         PlayerStats.HitArea(hits, slamDamage, slamImpactPoint.position, gameObject);
     }
 
-    public void FinishAttack()
+    public override void FinishAttack()
     {
-        isAttacking = false;
+        base.FinishAttack();
+        anim.ResetTrigger("Slam");
         isCharging = false;
         DisableWeaponHitbox(); 
     }
@@ -195,25 +155,5 @@ public class BossSkeletonAI : MonoBehaviour
 
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, spitRange);
-    }
-
-    public void Die()
-    {
-        if (isDead) return;
-        isDead = true;
-        
-        agent.isStopped = true;
-        agent.enabled = false; 
-        anim.SetTrigger("Death");
-        
-        Collider[] colliders = GetComponentsInChildren<Collider>();
-        foreach (Collider col in colliders)
-        {
-            col.enabled = false;
-        }
-
-        this.enabled = false; 
-        
-        Destroy(gameObject, 5f); 
     }
 }
