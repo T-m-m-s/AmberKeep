@@ -131,7 +131,8 @@ public class BossSkeletonAI : BossAI
         {
             Vector3 aimDir = (player.position + Vector3.up * 1.5f) - mouthSpawnPoint.position;
             AudioManager.Instance.PlaySFX(AudioManager.Instance.spitCastClip);
-            Instantiate(spitPrefab, mouthSpawnPoint.position, Quaternion.LookRotation(aimDir));
+            GameObject spit = Instantiate(spitPrefab, mouthSpawnPoint.position, Quaternion.LookRotation(aimDir));
+            spit.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
         }
     }
 

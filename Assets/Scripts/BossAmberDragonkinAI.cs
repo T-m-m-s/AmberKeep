@@ -138,7 +138,8 @@ public class BossAmberDragonkinAI : BossAI
         {
             Vector3 aimDir = (player.position + Vector3.up * 1.5f) - shootSpawnPoint.position;
             AudioManager.Instance.PlaySFX(AudioManager.Instance.dragonCastClip);
-            Instantiate(projectilePrefab, shootSpawnPoint.position, Quaternion.LookRotation(aimDir));
+            GameObject fireball = Instantiate(projectilePrefab, shootSpawnPoint.position, Quaternion.LookRotation(aimDir));
+            fireball.GetComponent<ProjectileHit>()?.SetOwner(gameObject);
         }
     }
 
