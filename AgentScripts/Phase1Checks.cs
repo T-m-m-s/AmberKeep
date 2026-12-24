@@ -12,6 +12,9 @@ using System.Threading.Tasks;
 using StarterAssets;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
@@ -151,7 +154,8 @@ public static class Phase1Checks
         return sb.ToString();
     }
 
-    // Future. Back to the boss, so nothing is blocked. A "window" is a stretch with at least one wing enabled.
+    // Future. Back to the boss, so nothing is blocked. Each hit is attributed to its wing collider, and a swing
+    // lasts until the same wing is enabled again, so two hits in one swing cannot hide behind a missed one.
     public static async Task<string> Wing(float distance)
     {
         var player = Player();
@@ -159,46 +163,49 @@ public static class Phase1Checks
         var timer = typeof(BossAmberDragonkinAI).GetField("attackTimer", Private);
         player.maxHealth = player.currentHealth = 100000f;
         Time.captureDeltaTime = 1f / 60f;
-        int swings = 0, hit = 0, hits = 0, worst = 0;
+        var swings = new int[2];
+        var hits = new int[2];
+        var inSwing = new int[2];
+        int worst = 0, unattributed = 0;
         try
         {
             timer.SetValue(boss, 1000f);
             boss.FinishAttack();
             await Frames(90);
-            for (var n = 0; swings < 20 && n < 30; n++)
+            for (var n = 0; swings.Sum() < 20 && n < 30; n++)
             {
                 timer.SetValue(boss, 1000f);
                 var forward = boss.transform.forward; forward.y = 0; forward.Normalize();
                 Place(player, boss.transform.position + forward * distance + Vector3.up * 0.1f, forward);
                 await Frames(10);
-                bool left = false, right = false;
-                int opened = 0, landed = 0;
+                var was = new bool[2];
                 var last = player.currentHealth;
-                void Close()
-                {
-                    if (opened == 0) return;
-                    swings += opened; hits += landed; hit += Mathf.Min(landed, opened); worst = Mathf.Max(worst, landed - opened);
-                    opened = landed = 0;
-                }
                 Call(boss, "TriggerAttack", n % 3);
                 for (var f = 0; f < 270; f++)
                 {
                     await Awaitable.NextFrameAsync();
                     timer.SetValue(boss, 1000f);
-                    var l = boss.leftWingColliders[0].enabled;
-                    var r = boss.rightWingColliders[0].enabled;
-                    if (l && !left) opened++;
-                    if (r && !right) opened++;
-                    left = l; right = r;
-                    landed += Mathf.RoundToInt((last - player.currentHealth) / Taken(player, 20f));
+                    var wings = new[] { boss.leftWingColliders, boss.rightWingColliders };
+                    for (var w = 0; w < 2; w++)
+                    {
+                        var on = wings[w][0].enabled;
+                        if (on && !was[w]) { swings[w]++; inSwing[w] = 0; }
+                        was[w] = on;
+                    }
+                    var landed = Mathf.RoundToInt((last - player.currentHealth) / Taken(player, 20f));
                     last = player.currentHealth;
-                    if (!l && !r && f % 10 == 0) Close(); // the grace lets a hit from the last physics step arrive
+                    if (landed <= 0) continue;
+                    var source = Field<GameObject>(player, "lastDamageSource");
+                    var side = Array.FindIndex(wings, wing => wing.Any(c => c && c.gameObject == source));
+                    if (side < 0) { unattributed += landed; continue; }
+                    inSwing[side] += landed;
+                    hits[side] += landed;
+                    worst = Mathf.Max(worst, inSwing[side] - 1);
                 }
-                Close();
             }
         }
         finally { Time.captureDeltaTime = 0f; }
-        return $"{Verdict(swings >= 20 && worst <= 0 && hits > 0)} wing d={distance}: swings={swings} swingsThatHit={hit} totalHits={hits} mostExtraHitsInAWindow={worst}";
+        return $"{Verdict(swings.Sum() >= 20 && worst == 0 && unattributed == 0 && hits.Sum() > 0)} wing d={distance}: left swings={swings[0]} hits={hits[0]}; right swings={swings[1]} hits={hits[1]}; mostExtraHitsInOneSwing={worst} unattributed={unattributed}";
     }
 
     // Present or Future. Every source against i-frames, the late part of a roll, and a block from both sides.
@@ -540,5 +547,347 @@ public static class Phase1Checks
         }
         finally { Time.captureDeltaTime = 0f; }
         return $"{Verdict(startsOff && hits > 0 && extra == 0)} {enemy.name}: targetFoundByEnemy={found} weaponStartsOff={startsOff} swings={opens} hits={hits} extraHits={extra} lost={5000f - player.currentHealth} ({damage.damageAmount} per hit)";
+    }
+
+    // ---- Phase 1c. Real boss AI in Present, Future or Prologue; a fixed 1/30 s step at timeScale 1. ----
+
+    sealed class Arena
+    {
+        public PlayerStats player;
+        public BossAI boss;
+        public Animator anim;
+        public NavMeshAgent agent;
+        public Vector3 home;
+
+        public bool Attacking => Get<bool>("isAttacking");
+        public int Type => anim.GetInteger("AttackType");
+        public T Get<T>(string name) => (T)typeof(BossAI).GetField(name, Private).GetValue(boss);
+        public void Set(string name, object value) => typeof(BossAI).GetField(name, Private).SetValue(boss, value);
+
+        // The boss back at its spawn point, the player on the ground `distance` in front of it.
+        public void Reset(float distance)
+        {
+            agent.Warp(home);
+            for (var angle = 0; angle < 360; angle += 30)
+            {
+                var wanted = home + Quaternion.Euler(0, angle, 0) * Vector3.forward * distance;
+                var path = new NavMeshPath();
+                if (!NavMesh.SamplePosition(wanted, out var spot, 1f, NavMesh.AllAreas)) continue;
+                if (NavMesh.Raycast(home, spot.position, out _, NavMesh.AllAreas)) continue;
+                boss.transform.rotation = Quaternion.LookRotation(Quaternion.Euler(0, angle, 0) * Vector3.forward);
+                Place(player, spot.position + Vector3.up * 0.05f, home - spot.position);
+                return;
+            }
+            throw new InvalidOperationException($"No clear ground {distance} m from the boss.");
+        }
+
+        // Keeps the third-person camera behind the player, looking at the boss.
+        public void Look()
+        {
+            var controller = player.GetComponent<ThirdPersonController>();
+            var to = boss.transform.position - player.transform.position;
+            typeof(ThirdPersonController).GetField("_cinemachineTargetYaw", Private).SetValue(controller, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg);
+        }
+
+        public async Task<bool> Until(Func<bool> done, float seconds)
+        {
+            var until = Time.time + seconds;
+            while (Time.time < until && !done()) await Awaitable.NextFrameAsync();
+            return done();
+        }
+    }
+
+    static async Task<Arena> Enter()
+    {
+        var player = Player();
+        foreach (var story in Object.FindObjectsByType<StorySequenceUI>())
+            for (var i = 0; i < 30 && Time.timeScale == 0f; i++) Call(story, "HandleNext");
+        foreach (var e in Object.FindObjectsByType<EnemyAI>()) e.gameObject.SetActive(false);
+        var boss = Object.FindAnyObjectByType<BossAI>(FindObjectsInactive.Include);
+        boss.gameObject.SetActive(true);
+        Time.captureDeltaTime = 1f / 30f;
+        await Frames(10);
+        boss.player = player.transform;
+        player.maxHealth = player.currentHealth = 100000f;
+        var arena = new Arena { player = player, boss = boss, anim = boss.GetComponent<Animator>(), agent = boss.GetComponent<NavMeshAgent>(), home = boss.transform.position };
+        // The boss attacks as soon as it spawns: let that one end, so that every check starts from a clean state.
+        arena.Set("attackTimer", 1000f);
+        await arena.Until(() => !arena.Attacking, 12f);
+        await Seconds(1f);
+        arena.Set("attackTimer", 0f);
+        return arena;
+    }
+
+    // ScreenCapture does nothing in batch mode, where the camera is rendered directly (no HUD in the picture).
+    static void Snapshot(string path)
+    {
+        if (!Application.isBatchMode) { ScreenCapture.CaptureScreenshot(path); return; }
+        var target = new RenderTexture(1280, 720, 24);
+        RenderPipeline.SubmitRenderRequest(Camera.main, new RenderPipeline.StandardRequest { destination = target });
+        RenderTexture.active = target;
+        var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+        image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+        RenderTexture.active = null;
+        File.WriteAllBytes(path, image.EncodeToPNG());
+        Object.Destroy(image);
+        Object.Destroy(target);
+    }
+
+    // The player stands still; between attacks both go back to their starting places.
+    public static async Task<string> Fight(float distance, float minutes)
+    {
+        var a = await Enter();
+        var slam = a.boss is BossSkeletonAI || a.boss is BossAmberDragonkinAI ? 3 : -1;
+        var shot = $"Screenshots/phase1/1c-{(a.boss is BossSkeletonAI ? "skeleton" : "dragonkin")}-slam.png";
+        var rows = new SortedDictionary<int, (int chosen, int hit, float longest, int recovered, int timedOut)>();
+        var type = -1;
+        bool was = false, landed = false, shoot = slam >= 0;
+        var last = a.player.currentHealth;
+        var from = 0f;
+        try
+        {
+            a.Reset(distance);
+            var until = Time.time + minutes * 60f;
+            while (Time.time < until || was)
+            {
+                await Awaitable.NextFrameAsync();
+                a.Look();
+                var now = a.Attacking;
+                if (now && !was)
+                {
+                    type = a.Type; landed = false; from = Flat(a.boss.transform.position, a.player.transform.position);
+                    rows.TryGetValue(type, out var r); r.chosen++; rows[type] = r;
+                }
+                if (a.player.currentHealth < last && type >= 0 && !landed)
+                {
+                    landed = true;
+                    var r = rows[type]; r.hit++; rows[type] = r;
+                    if (type == slam && shoot) { Directory.CreateDirectory("Screenshots/phase1"); Snapshot(shot); shoot = false; }
+                }
+                last = a.player.currentHealth;
+                if (!now && was)
+                {
+                    var r = rows[type];
+                    var length = a.Get<float>("attackTime");
+                    r.longest = Mathf.Max(r.longest, length);
+                    if (a.Get<float>("idleTime") > 0.5f) r.recovered++;
+                    else if (length > a.Get<float>("maxAttackDuration")) r.timedOut++;
+                    rows[type] = r;
+                    a.player.currentHealth = last = 100000f;
+                    a.Reset(distance);
+                }
+                was = now;
+            }
+        }
+        finally { Time.captureDeltaTime = 0f; }
+        return $"{a.boss.name} d={distance} minutes={minutes} " + string.Join(" | ", rows.Select(p => $"type {p.Key}: chosen={p.Value.chosen} hit={p.Value.hit} longest={p.Value.longest:F2}s recovered={p.Value.recovered} timedOut={p.Value.timedOut}"));
+    }
+
+    // Present. Charge slams by the boss's own AI against a player standing still beyond spitRange.
+    public static async Task<string> Charges(float distance, int tries)
+    {
+        var a = await Enter();
+        int charged = 0, hit = 0;
+        var gaps = new List<string>();
+        try
+        {
+            for (var i = 0; i < tries; i++)
+            {
+                a.player.currentHealth = 100000f;
+                a.Set("attackTimer", 0f);
+                a.Reset(distance);
+                if (!await a.Until(() => a.Attacking && a.Type == 3, 5f)) continue;
+                charged++;
+                await a.Until(() => !a.Attacking, 15f);
+                if (a.player.currentHealth < 100000f) hit++;
+                gaps.Add(Flat(a.boss.transform.position, a.player.transform.position).ToString("F1"));
+                a.Set("attackTimer", 1000f);
+                await Seconds(1f);
+            }
+        }
+        finally { Time.captureDeltaTime = 0f; }
+        return $"{Verdict(charged == tries)} charge slam from {distance} m: charges={charged} hit={hit} gapAtEnd=[{string.Join(",", gaps)}]";
+    }
+
+    // Present. The player walks (CharacterController.Move) straight away from the charging skeleton.
+    public static async Task<string> Retreat(float speed)
+    {
+        var a = await Enter();
+        var boss = (BossSkeletonAI)a.boss;
+        var body = a.player.GetComponent<CharacterController>();
+        var charging = typeof(BossSkeletonAI).GetField("isCharging", Private);
+        try
+        {
+            a.Set("attackTimer", 0f);
+            a.Reset(22f);
+            var charged = await a.Until(() => a.Attacking && a.Type == 3, 5f);
+            var start = a.player.transform.position;
+            var began = Time.time;
+            var slamAt = -1f;
+            var gap = 0f;
+            while (a.Attacking && Time.time - began < 15f)
+            {
+                var away = a.player.transform.position - boss.transform.position; away.y = 0f;
+                body.Move(away.normalized * speed * Time.deltaTime);
+                await Awaitable.NextFrameAsync();
+                if (slamAt < 0f && !(bool)charging.GetValue(boss)) { slamAt = Time.time - began; gap = Flat(boss.transform.position, a.player.transform.position); }
+            }
+            return $"{Verdict(charged && !a.Attacking && slamAt >= 0f && slamAt <= boss.maxChargeTime + 0.2f)} retreat speed={speed}: playerWalked={Flat(start, a.player.transform.position):F1} m slamTriggeredAfter={slamAt:F2}s gapThen={gap:F2} attackEnded={!a.Attacking} attackLasted={a.Get<float>("attackTime"):F2}s";
+        }
+        finally { Time.captureDeltaTime = 0f; }
+    }
+
+    // Animation events off for one attack; then, on the skeleton, a forced cut in the middle of a charge.
+    public static async Task<string> Stuck()
+    {
+        var a = await Enter();
+        var sb = new StringBuilder();
+        try
+        {
+            a.Reset(3f);
+            await a.Until(() => a.Attacking, 8f);
+            var type = a.Type;
+            a.anim.fireEvents = false;
+            await a.Until(() => !a.Attacking, 20f);
+            var length = a.Get<float>("attackTime");
+            var recovered = !a.Attacking && a.Get<float>("idleTime") > 0.5f;
+            a.anim.fireEvents = true;
+            var began = Time.time;
+            a.Reset(3f);
+            var again = await a.Until(() => a.Attacking, 8f);
+            var wait = Time.time - began;
+            var moved = await a.Until(() => !a.anim.GetCurrentAnimatorStateInfo(0).IsName("Locomotion"), 2f);
+            sb.AppendLine($"{Verdict(recovered && again && moved)} {a.boss.name} lost FinishAttack on type {type}: recoveredAfter={length:F2}s from the start of the attack; next attack {wait:F2}s later, animatorLeftLocomotion={moved}");
+
+            if (a.boss is BossSkeletonAI skeleton)
+            {
+                await a.Until(() => !a.Attacking, 20f);
+                var range = skeleton.slamRange;
+                skeleton.slamRange = -1f;
+                a.Set("maxAttackDuration", 2f);
+                a.Set("attackTimer", 0f);
+                a.Reset(22f);
+                var charged = await a.Until(() => a.Attacking && a.Type == 3, 5f);
+                await a.Until(() => !a.Attacking, 5f);
+                var cut = a.Get<float>("attackTime");
+                a.Set("maxAttackDuration", 10f);
+                skeleton.slamRange = range;
+                a.Set("attackTimer", 1000f);
+                await Seconds(1f);
+                var home = a.anim.GetCurrentAnimatorStateInfo(0).IsName("Locomotion");
+                a.Set("attackTimer", 0f);
+                a.Reset(3f);
+                var next = await a.Until(() => a.anim.GetCurrentAnimatorStateInfo(0).IsName("Attack_1") || a.anim.GetCurrentAnimatorStateInfo(0).IsName("Attack_2") || a.anim.GetCurrentAnimatorStateInfo(0).IsName("Attack_3"), 5f);
+                sb.AppendLine($"{Verdict(charged && home && next)} charge cut by maxAttackDuration=2: endedAfter={cut:F2}s backInLocomotion={home} nextAttackPlayed={next}");
+            }
+        }
+        finally { a.anim.fireEvents = true; Time.captureDeltaTime = 0f; }
+        return sb.ToString();
+    }
+
+    // Dragonkin or Infinian: Space pressed over and over during one attack.
+    public static async Task<string> SpaceKey()
+    {
+        var a = await Enter();
+        var background = InputSystem.settings.backgroundBehavior;
+        var view = InputSystem.settings.editorInputBehaviorInPlayMode;
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        InputSystem.EnableDevice(Keyboard.current);
+        var frame = 0;
+        void Feed()
+        {
+            if (InputState.currentUpdateType == InputUpdateType.Dynamic)
+                InputSystem.QueueStateEvent(Keyboard.current, frame++ % 6 < 3 ? new KeyboardState(Key.Space) : new KeyboardState());
+        }
+        try
+        {
+            a.Reset(3f);
+            await a.Until(() => a.Attacking, 8f);
+            var type = a.Type;
+            InputSystem.onBeforeUpdate += Feed;
+            var presses = 0;
+            while (a.Attacking)
+            {
+                await Awaitable.NextFrameAsync();
+                if (Keyboard.current.spaceKey.wasPressedThisFrame) presses++;
+            }
+            var length = a.Get<float>("attackTime");
+            var info = a.anim.GetCurrentAnimatorStateInfo(0);
+            return $"{Verdict(presses > 3 && length > 1f)} {a.boss.name} type {type}: spacePressesDuringAttack={presses} attackLasted={length:F2}s endState={(info.IsName("Locomotion") ? "Locomotion" : "attack clip")} at {info.normalizedTime:F2}";
+        }
+        finally
+        {
+            InputSystem.onBeforeUpdate -= Feed;
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+            InputSystem.settings.backgroundBehavior = background;
+            InputSystem.settings.editorInputBehaviorInPlayMode = view;
+            Time.captureDeltaTime = 0f;
+        }
+    }
+
+    // Kills the boss in the middle of an attack.
+    public static async Task<string> Death()
+    {
+        var a = await Enter();
+        try
+        {
+            var hud = Object.FindAnyObjectByType<BossHealthHUD>(FindObjectsInactive.Include);
+            var health = a.boss.GetComponent<EnemyHealth>();
+            GameObject bar = null;
+            if (hud)
+            {
+                hud.SetBoss(health, "check");
+                bar = Field<GameObject>(hud, "root");
+                bar.SetActive(true);
+            }
+            var drop = a.boss.GetComponent<BossShardDrop>();
+            var shard = drop ? Field<GameObject>(drop, "shardPrefab") : null;
+            int Shards() => shard ? Object.FindObjectsByType<Transform>().Count(t => t.name == shard.name + "(Clone)") : 0;
+            var before = Shards();
+            a.Reset(3f);
+            await a.Until(() => a.Attacking, 8f);
+            await Seconds(0.5f);
+            var boss = a.boss.gameObject;
+            var name = boss.name;
+            var began = Time.time;
+            health.TakeDamage(1000000);
+            await Seconds(0.5f);
+            var info = a.anim.GetCurrentAnimatorStateInfo(0);
+            var dying = info.IsName("Death") || info.IsName("TillagemonBoss01_Damage_Die");
+            var solid = boss.GetComponentsInChildren<Collider>().Count(c => c.enabled);
+            var dropped = Shards() - before;
+            var barGone = !bar || !bar.activeInHierarchy;
+            await a.Until(() => !boss, 8f);
+            var gone = Time.time - began;
+            return $"{Verdict(dying && solid == 0 && dropped == (shard ? 1 : 0) && barGone && !boss)} {name} death: deathAnimation={dying} enabledColliders={solid} shardConfigured={(bool)shard} shardsDropped={dropped} hud={(bool)hud} barGone={barGone} destroyedAfter={gone:F2}s";
+        }
+        finally { Time.captureDeltaTime = 0f; }
+    }
+
+    // Prologue. The boss's own AI kills the player, and the story then loads Present.
+    public static async Task<string> KilledByBoss()
+    {
+        var a = await Enter();
+        try
+        {
+            a.Reset(6f);
+            a.player.currentHealth = 1f;
+            var giveUp = Time.unscaledTime + 60f;
+            while (Time.timeScale > 0f && Time.unscaledTime < giveUp) await Awaitable.NextFrameAsync();
+            await Frames(5);
+            var died = Field<bool>(a.player, "isDead");
+            var type = a.Type;
+            var story = Object.FindAnyObjectByType<StorySequenceUI>();
+            var presses = 0;
+            for (var i = 0; i < 600 && SceneManager.GetActiveScene().name != "Present"; i++)
+            {
+                if (story && Time.timeScale == 0f && presses < 30) { Call(story, "HandleNext"); presses++; }
+                await Awaitable.NextFrameAsync();
+            }
+            var scene = SceneManager.GetActiveScene().name;
+            return $"{Verdict(died && scene == "Present")} killed by attack type {type}: died={died} storyPresses={presses} scene={scene}";
+        }
+        finally { Time.captureDeltaTime = 0f; }
     }
 }
