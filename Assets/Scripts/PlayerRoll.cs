@@ -224,7 +224,7 @@ namespace StarterAssets
             
             RestoreCapsule();
 
-            // Non richiamare TryConsumeRollRequest() qui! Update consuma il buffer, una sola volta per pressione.
+            // Do not call TryConsumeRollRequest() here: Update consumes the buffer, once per press.
         }
 
         private void RestoreCapsule()
