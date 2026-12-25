@@ -890,4 +890,118 @@ public static class Phase1Checks
         }
         finally { Time.captureDeltaTime = 0f; }
     }
+
+    // Present, Future or Past. An enemy that runs up to a still player must stop in range and swing.
+    public static async Task<string> Approach(string type)
+    {
+        var player = Player();
+        var enemy = Object.FindObjectsByType<EnemyAI>().Where(e => e.name.StartsWith(type) && Mathf.Abs(e.transform.position.y) < 1f)
+            .OrderBy(e => Vector3.Distance(e.transform.position, player.transform.position)).First();
+        foreach (var other in Object.FindObjectsByType<EnemyAI>()) if (other != enemy) other.gameObject.SetActive(false);
+        var weapon = enemy.GetComponentInChildren<EnemyWeaponDamage>(true).GetComponent<Collider>();
+        enemy.player = player.transform;
+        player.maxHealth = player.currentHealth = 5000f;
+        var spot = default(NavMeshHit);
+        var clear = Enumerable.Range(0, 24).Any(i => NavMesh.SamplePosition(enemy.transform.position + Quaternion.Euler(0f, i * 15f, 0f) * Vector3.forward * 8f, out spot, 0.5f, NavMesh.AllAreas)
+            && !NavMesh.Raycast(enemy.transform.position, spot.position, out _, NavMesh.AllAreas));
+        if (!clear) throw new InvalidOperationException($"No clear ground 8 m from {enemy.name}.");
+        Place(player, spot.position + Vector3.up * 0.05f, enemy.transform.position - spot.position);
+        Time.captureDeltaTime = 1f / 30f;
+        int swings = 0, hits = 0;
+        var was = false;
+        var last = player.currentHealth;
+        try
+        {
+            var until = Time.time + 20f;
+            while (Time.time < until)
+            {
+                await Awaitable.FixedUpdateAsync();
+                if (weapon.enabled && !was) swings++;
+                was = weapon.enabled;
+                if (player.currentHealth < last) hits++;
+                last = player.currentHealth;
+            }
+        }
+        finally { Time.captureDeltaTime = 0f; }
+        return $"{Verdict(swings >= 2)} {enemy.name} from 8 m: swings={swings} hits={hits} distance={Flat(enemy.transform.position, player.transform.position):F2} attackRange={enemy.attackRange}";
+    }
+
+    // Any level. Copies of the boss and of one enemy per type die just before and just after each attack's first
+    // event, with the player standing on them until the body is destroyed.
+    public static async Task<string> DeadAttacks()
+    {
+        var player = Player();
+        foreach (var story in Object.FindObjectsByType<StorySequenceUI>())
+            for (var i = 0; i < 30 && Time.timeScale == 0f; i++) Call(story, "HandleNext");
+        var subjects = Object.FindObjectsByType<EnemyAI>().GroupBy(e => e.name.Split(' ', '(')[0]).Select(g => (Component)g.First()).ToList();
+        subjects.AddRange(Object.FindObjectsByType<BossAI>(FindObjectsInactive.Include).Take(1));
+        foreach (var e in Object.FindObjectsByType<EnemyAI>()) e.gameObject.SetActive(false);
+        foreach (var b in Object.FindObjectsByType<BossAI>()) b.gameObject.SetActive(false);
+        var sb = new StringBuilder();
+        Time.captureDeltaTime = 1f / 60f;
+        try
+        {
+            foreach (var subject in subjects)
+            {
+                var isBoss = subject is BossAI;
+                var types = isBoss ? new[] { 0, 1, 2, 3, 4 } : new[] { 1, 2 };
+                foreach (var type in types)
+                    foreach (var moment in new[] { -0.1f, 0.05f })
+                    {
+                        var copy = Object.Instantiate(subject.gameObject, subject.transform.position, subject.transform.rotation);
+                        copy.SetActive(true);
+                        var anim = copy.GetComponent<Animator>();
+                        var boss = copy.GetComponent<BossAI>();
+                        var ai = copy.GetComponent<EnemyAI>();
+                        var weapons = copy.GetComponentsInChildren<EnemyWeaponDamage>(true).Select(w => w.GetComponent<Collider>()).ToArray();
+                        var front = copy.transform.position + copy.transform.forward * (isBoss ? 3.5f : 1.8f) + Vector3.up * 0.1f;
+                        if (boss) { boss.player = player.transform; typeof(BossAI).GetField("attackTimer", Private).SetValue(boss, 1000f); }
+                        else { ai.player = player.transform; ai.enabled = false; }
+                        Place(player, front, copy.transform.position - front);
+                        player.maxHealth = player.currentHealth = 100000f;
+                        await Seconds(0.5f);
+                        if (boss) { typeof(BossAI).GetField("attackTimer", Private).SetValue(boss, 1000f); boss.GetType().GetMethod("TriggerAttack", Private).Invoke(boss, new object[] { type }); }
+                        else anim.SetTrigger("Attack" + type);
+                        AnimationClip clip = null;
+                        var first = 0f;
+                        var until = Time.time + 8f;
+                        while (Time.time < until)
+                        {
+                            await Awaitable.NextFrameAsync();
+                            var next = anim.GetNextAnimatorClipInfo(0);
+                            var infos = next.Length > 0 ? next : anim.GetCurrentAnimatorClipInfo(0);
+                            var state = next.Length > 0 ? anim.GetNextAnimatorStateInfo(0) : anim.GetCurrentAnimatorStateInfo(0);
+                            clip = infos.Length > 0 ? infos[0].clip : null;
+                            var ev = clip ? clip.events.FirstOrDefault(e => e.functionName != "FinishAttack") : null;
+                            if (ev == null) continue;
+                            first = ev.time;
+                            if (state.normalizedTime * clip.length >= ev.time + moment) break;
+                        }
+                        var open = weapons.Any(w => w.enabled);
+                        var flying = Object.FindObjectsByType<ProjectileHit>().Length + Object.FindObjectsByType<DelayedAoE>().Length;
+                        var before = player.currentHealth;
+                        copy.GetComponent<EnemyHealth>().TakeDamage(1000000);
+                        int frames = 0, live = 0;
+                        var deadline = Time.time + 8f;
+                        while (copy && Time.time < deadline)
+                        {
+                            var w = weapons.Length > 0 && weapons[0] ? weapons[0] : null;
+                            Place(player, w ? w.transform.position - Vector3.up : copy.transform.position + copy.transform.forward);
+                            await Awaitable.NextFrameAsync();
+                            if (!copy) break;
+                            frames++;
+                            if (weapons.Any(c => c && c.enabled)) live++;
+                        }
+                        var lost = before - player.currentHealth;
+                        var what = $"{subject.name.Split('(')[0]} attack {type} ({(clip ? clip.name : "none")}) killed {(moment < 0f ? "before" : "after")} the event at {first:F2}s: weaponOpenAtKill={open} framesWithOpenWeapon={live}/{frames} damageAfterDeath={lost} inFlightAtKill={flying} destroyed={!copy}";
+                        sb.AppendLine($"{(flying > 0 ? "INFO" : Verdict(!copy && live == 0 && lost == 0f && first > 0f))} {what}");
+                        foreach (var p in Object.FindObjectsByType<ProjectileHit>()) Object.Destroy(p.gameObject);
+                        foreach (var p in Object.FindObjectsByType<DelayedAoE>()) Object.Destroy(p.gameObject);
+                        foreach (var p in Object.FindObjectsByType<InstantAoE>()) Object.Destroy(p.gameObject);
+                    }
+            }
+        }
+        finally { Time.captureDeltaTime = 0f; }
+        return sb.ToString();
+    }
 }
