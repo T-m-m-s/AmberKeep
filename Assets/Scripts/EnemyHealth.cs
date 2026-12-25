@@ -20,6 +20,9 @@ namespace StarterAssets
         void Awake()
         {
           currentHealth = maxHealth;
+
+          // Attack events fire off screen too, so the bones carrying the weapon colliders must keep moving.
+          if (TryGetComponent(out Animator animator)) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         }
 
         public void TakeDamage(int damage)
