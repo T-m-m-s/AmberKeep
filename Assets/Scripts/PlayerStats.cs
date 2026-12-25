@@ -57,6 +57,7 @@ public class PlayerStats : MonoBehaviour
   private GameObject lastDamageSource;
 
   private bool isDead;
+  public bool IsDead => isDead;
   [SerializeField] private float respawnDelay = 1.5f;
 
   private void Awake()
@@ -334,6 +335,11 @@ public class PlayerStats : MonoBehaviour
   public HitResult ReceiveHit(float damage, Vector3 hitOrigin, GameObject source)
   {
     if (isDead)
+      return HitResult.Ignored;
+
+    // A dead enemy hurts nobody, its spells already in the air included.
+    EnemyHealth owner = source != null ? source.GetComponentInParent<EnemyHealth>() : null;
+    if (owner != null && owner.IsDead)
       return HitResult.Ignored;
 
     if (playerRoll != null && playerRoll.IFramesActive)
