@@ -950,6 +950,8 @@ public static class Phase1Checks
                     {
                         var copy = Object.Instantiate(subject.gameObject, subject.transform.position, subject.transform.rotation);
                         copy.SetActive(true);
+                        // The Prologue boss cannot die: make the copy an ordinary one.
+                        if (copy.GetComponent<PrologueLastStand>()) { var h = copy.GetComponent<EnemyHealth>(); h.OnHealthChanged.RemoveAllListeners(); h.MinHealth = 0; }
                         var anim = copy.GetComponent<Animator>();
                         var boss = copy.GetComponent<BossAI>();
                         var ai = copy.GetComponent<EnemyAI>();
@@ -994,7 +996,7 @@ public static class Phase1Checks
                         }
                         var lost = before - player.currentHealth;
                         var what = $"{subject.name.Split('(')[0]} attack {type} ({(clip ? clip.name : "none")}) killed {(moment < 0f ? "before" : "after")} the event at {first:F2}s: weaponOpenAtKill={open} framesWithOpenWeapon={live}/{frames} damageAfterDeath={lost} inFlightAtKill={flying} destroyed={!copy}";
-                        sb.AppendLine($"{(flying > 0 ? "INFO" : Verdict(!copy && live == 0 && lost == 0f && first > 0f))} {what}");
+                        sb.AppendLine($"{Verdict(!copy && live == 0 && lost == 0f && first > 0f)} {what}");
                         foreach (var p in Object.FindObjectsByType<ProjectileHit>()) Object.Destroy(p.gameObject);
                         foreach (var p in Object.FindObjectsByType<DelayedAoE>()) Object.Destroy(p.gameObject);
                         foreach (var p in Object.FindObjectsByType<InstantAoE>()) Object.Destroy(p.gameObject);
