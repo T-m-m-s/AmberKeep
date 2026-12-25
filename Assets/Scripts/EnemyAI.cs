@@ -65,6 +65,9 @@ public class EnemyAI : MonoBehaviour
         Vector3 playerPosFlat = new Vector3(player.position.x, 0, player.position.z);
         float distanceToPlayer = Vector3.Distance(enemyPosFlat, playerPosFlat);
 
+        // The pause between attacks starts when the swing ends and runs in every state.
+        if (attackTimer > 0 && !IsSwinging()) attackTimer -= Time.deltaTime;
+
         switch (currentState)
         {
             case EnemyState.Patrol:
@@ -78,6 +81,8 @@ public class EnemyAI : MonoBehaviour
                 break;
         }
     }
+
+    bool IsSwinging() => animator != null && (animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).shortNameHash != locomotionState);
 
     void ChangeState(EnemyState newState)
     {
@@ -95,7 +100,6 @@ public class EnemyAI : MonoBehaviour
             if (animator != null) animator.SetFloat("Speed", 0f);
             
             chaseTimer = 0f; 
-            attackTimer = 0f;
         }
         else
         {
@@ -138,15 +142,7 @@ public class EnemyAI : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSmoothSpeed * Time.deltaTime);
         }
 
-        // The pause between attacks starts when the swing ends, not when it is triggered.
-        bool swinging = animator != null && (animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).shortNameHash != locomotionState);
-
-        if (attackTimer > 0 && !swinging)
-        {
-            attackTimer -= Time.deltaTime;
-        }
-
-        if (distance <= attackRange && attackTimer <= 0 && !swinging)
+        if (distance <= attackRange && attackTimer <= 0 && !IsSwinging())
         {
             if (animator != null)
             {
@@ -165,10 +161,6 @@ public class EnemyAI : MonoBehaviour
         }
         else
         {
-            if (chaseTimer > 0f)
-            {
-                attackTimer = 0f; 
-            }
             chaseTimer = 0f;
         }
     }
