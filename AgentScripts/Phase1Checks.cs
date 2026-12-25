@@ -960,7 +960,7 @@ public static class Phase1Checks
     }
 
     // Present, Future or Past. Three enemies of a type around a still player for 60 s: all swing, none flickers
-    // between Chase and Attack, nothing is logged as an error.
+    // between Chase and Attack, the player is hit, nothing is logged as an error.
     public static async Task<string> Group(string type)
     {
         var player = Player();
@@ -1009,7 +1009,7 @@ public static class Phase1Checks
             }
         }
         finally { Time.captureDeltaTime = 0f; Application.logMessageReceived -= log; }
-        var ok = errors == 0 && swings.All(n => n >= 5) && changes.All(n => n <= 6);
+        var ok = errors == 0 && swings.All(n => n >= 5) && changes.All(n => n <= 6) && player.currentHealth < 100000f;
         return $"{Verdict(ok)} 3x {type}: swings=[{string.Join(",", swings)}] stateChanges=[{string.Join(",", changes)}] errors={errors} playerLost={100000f - player.currentHealth} distances=[{string.Join(",", group.Select(e => Flat(e.transform.position, player.transform.position).ToString("F1")))}]";
     }
 
