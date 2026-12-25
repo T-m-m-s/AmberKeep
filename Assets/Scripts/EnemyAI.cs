@@ -38,6 +38,7 @@ public class EnemyAI : MonoBehaviour
     public float maxTimeBetweenAttacks = 3.0f;
 
     private float attackTimer = 0f;
+    private int locomotionState;
 
     void Start()
     {
@@ -56,6 +57,9 @@ public class EnemyAI : MonoBehaviour
     void Update()
     {
         if (player == null) return;
+
+        // The first state the Animator reports is walking/idle; any other one is a swing.
+        if (locomotionState == 0 && animator != null) locomotionState = animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
 
         Vector3 enemyPosFlat = new Vector3(transform.position.x, 0, transform.position.z);
         Vector3 playerPosFlat = new Vector3(player.position.x, 0, player.position.z);
@@ -134,12 +138,15 @@ public class EnemyAI : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSmoothSpeed * Time.deltaTime);
         }
 
-        if (attackTimer > 0)
+        // The pause between attacks starts when the swing ends, not when it is triggered.
+        bool swinging = animator != null && (animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).shortNameHash != locomotionState);
+
+        if (attackTimer > 0 && !swinging)
         {
             attackTimer -= Time.deltaTime;
         }
 
-        if (distance <= attackRange && attackTimer <= 0)
+        if (distance <= attackRange && attackTimer <= 0 && !swinging)
         {
             if (animator != null)
             {
