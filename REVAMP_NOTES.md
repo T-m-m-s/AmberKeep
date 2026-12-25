@@ -8,7 +8,7 @@ Read this first in a new session, then continue from the next approved phase.
 |---|---|
 | 0 Audit | Done and approved, branch `audit` |
 | 0.5 Upgrade to Unity 6.7 LTS | Done on `upgrade-6.7` (6000.7.1f1). Restore point: tag `pre-upgrade` |
-| 1 Foundations | In progress on `revamp`, created from `upgrade-6.7` |
+| 1 Foundations | Done on `revamp` (2026-12-25), waiting for the user's playtest and OK |
 | 2 to 4 | Not started |
 
 ## Decisions
@@ -110,6 +110,41 @@ Levels were opened directly, not played through from Main Menu. No player build 
 - `DefaultVolumeProfile.asset` now has SSR and Surface Cache settings. Adding either renderer feature in Phase 3 turns the effect on at once.
 - Lock-on can target an enemy's weapon collider, because it accepts any collider on the enemy layer. Old bug; fix with 1f.
 
+## Phase 1 results
+
+Nothing has been pushed. Playable build: `Builds/phase-1/AmberKeep.x86_64` (from 0e02b7e, no Pipeline server). It was only started and left at the menu. `Builds/phase-1-test/` contains the Pipeline server: do not share it.
+
+### What changed
+
+- **Damage:** every hit goes through `PlayerStats.ReceiveHit` (dead, i-frames, block, damage). Slams do damage; an area attack or a wing swing hits at most once.
+- **Bosses:** common base `BossAI`. Attacks that never finish recover alone, and Space no longer cancels them.
+- **Roll:** invincible for 0.36 s, from about 0.2 s in, instead of the whole 0.97 s. A roll pressed during a roll is kept. Rolling closes the sword hitbox. A block now has a reaction.
+- **Input:** everything goes through `StarterAssets.inputactions` and `GameInput`, with full gamepad support and menu focus. Space stays jump and the README now says Left Alt rolls. Pad camera speed went from 300 to 180 degrees per second.
+- **Lock-on:** needs line of sight, switches with the mouse wheel or right stick, and moves to the next enemy after a kill.
+- **Saves and menus:** loading restores the bonfire, menus no longer unpause each other, mouse sensitivity works, and Main Menu focuses Load Game when a save exists.
+- **Enemies:** weapons keep moving off screen, root motion is off on regular enemies (it pushed Swordman and Monster out of range so they never attacked), and dead enemies fire no attack events.
+
+### Checks
+
+- `AgentScripts/Phase1Checks*.cs`; each header lists its entries. In the last full run, three entries failed: `Charges 18` (wrong assumption: at 18 m the boss spits), `Matrix-Future` (flaky projectile rows) and `Checks5.Geometry` (once, on a wall with an opening; it then passed twice).
+- `Approach` checks only that the enemy swings, not that it hits. `DeadAttacks` prints INFO, not a verdict, when a spell is already in flight. Tighten both when their fixes land.
+- The final reviewer found nothing serious in either round.
+
+### Open issues
+
+1. Beating the Prologue boss leaves no way forward: only dying to it loads Present. It also drops `shard_past`, although `BossShardDrop` is disabled there; with it, the ending can start as soon as Past loads. Read in the code, not played. Unlikely (999 HP), but possible by blocking.
+2. The Infinian's ground spell still explodes after the boss dies: 100 damage in Past, 200 in Prologue (prefab values), against 150 health. In Past a win can become a death; the boss then respawns, the shard stays. In Prologue that death is what continues the story, so fix it together with issue 1.
+3. Paladin stops at about 3.45 m (`attackRange` 3.5) but reaches 3.14 / 3.32 m: 0 of 16 swings hit a standing player. Amber_warrior also uses 3.5 and reaches 3.65 / 2.78 m: 7 of 11 in the player, 0 of 5 in the editor.
+4. Other Phase 2 items: the skeleton boss charges only from beyond 20 m; the Infinian self area attack misses at 6 m; bosses attack at spawn; Attack_2, Attack_3 and Heavy_2 can be cancelled before their hit.
+5. Phase 3 interface items: pause has only Save And Exit and no Resume button; the selected menu entry is hard to read; Options lists only keyboard and mouse and has no sensitivity slider; long names overflow in the inventory; an empty inventory has no pad focus; `lockOnIcon` is not assigned; the tutorial panel covers the middle of the screen.
+6. Not tested: a real gamepad, audio, a full playthrough, projectiles already in flight when a boss dies, IL2CPP. Nobody has judged game feel.
+7. `ProjectSettings/PackageManager.policy` is obfuscated. Find out what it is before the first push.
+
+### Next steps
+
+1. The user plays Phase 1 and gives an OK.
+2. Fix open issues 1 to 3 first, then start 2a.
+
 ## Plan
 
 Effort: S, M, L. Risk: chance of breaking something that works.
@@ -138,5 +173,5 @@ Effort: S, M, L. Risk: chance of breaking something that works.
 ## Open questions
 
 - Blender is not installed (not on PATH, in pacman or in flatpak). Claude's Blender tools are present but need it. Needed only in Phase 4.
-
-- Should Space roll and jump move to another key, or should the README change?
+- What should happen when the player beats the Prologue boss (see Phase 1 results, open issue 1)?
+- After the playtest: how hard does the game feel (dodge window, slams, bosses attacking at spawn), and are the lock moving on after a kill and the slower pad camera right?
