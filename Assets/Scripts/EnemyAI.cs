@@ -43,6 +43,8 @@ public class EnemyAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
+        // The NavMeshAgent moves the enemy: root motion on top of it pushes a stopping enemy back out of attackRange.
+        if (animator != null) animator.applyRootMotion = false;
 
         if (player == null)
         {
