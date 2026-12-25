@@ -196,11 +196,15 @@ public static class Phase1Checks2
         var enemy = Object.FindObjectsByType<EnemyAI>().OrderBy(e => Vector3.Distance(e.transform.position, player.transform.position)).First();
         enemy.enabled = false;
         player.maxHealth = player.currentHealth = 5000f;
-        Teleport(enemy.transform.position + Vector3.back * 5f + Vector3.up * 0.1f);
-        player.transform.rotation = Quaternion.identity;
+        // Open floor 4 m from the enemy: a spot against a wall makes the game refuse the lock, rightly.
+        var clear = Enumerable.Range(0, 24).Select(i => i * 15f).First(a =>
+            UnityEngine.AI.NavMesh.SamplePosition(enemy.transform.position - Quaternion.Euler(0f, a, 0f) * Vector3.forward * 4f, out var hit, 0.5f, UnityEngine.AI.NavMesh.AllAreas)
+            && !UnityEngine.AI.NavMesh.Raycast(enemy.transform.position, hit.position, out _, UnityEngine.AI.NavMesh.AllAreas));
+        Teleport(enemy.transform.position - Quaternion.Euler(0f, clear, 0f) * Vector3.forward * 4f + Vector3.up * 0.1f);
+        player.transform.rotation = Quaternion.Euler(0f, clear, 0f);
         // Point the camera at the enemy, because lock-on only takes targets on screen.
         var controller = player.GetComponent<ThirdPersonController>();
-        controller.GetType().GetField("_cinemachineTargetYaw", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, 0f);
+        controller.GetType().GetField("_cinemachineTargetYaw", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, clear);
         await Frames(60);
 
         var pause = Find<PauseMenuUI>();
