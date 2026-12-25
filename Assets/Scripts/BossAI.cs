@@ -106,6 +106,7 @@ public abstract class BossAI : MonoBehaviour
         isAttacking = false;
         agent.isStopped = true;
         agent.enabled = false;
+        anim.fireEvents = false; // the attack blending out would re-open a hitbox, or fire a slam or spit
         anim.SetTrigger("Death"); // Parte l'animazione
 
         // 2. Disabilita TUTTI i collider del boss (non solo quello principale)

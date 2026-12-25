@@ -77,7 +77,11 @@ namespace StarterAssets
           if (ai != null) ai.enabled = false;
 
           Animator anim = GetComponent<Animator>();
-          if (anim != null) anim.SetTrigger("Death");
+          if (anim != null)
+          {
+            anim.fireEvents = false; // the attack blending out would re-open the weapon collider
+            anim.SetTrigger("Death");
+          }
 
           Destroy(gameObject, 4f);
         }
