@@ -149,6 +149,25 @@ Nothing has been pushed. Playable build: `Builds/phase-1/AmberKeep.x86_64` (from
 1. The user plays Phase 1 and gives an OK.
 2. Fix open issues 1 to 3 first, then start 2a.
 
+## Mob animation audit (2026-12-25)
+
+Read from the files, not watched. All six mobs are humanoid. Wind-up is the played time from state start to weapon open.
+
+| Mob | Attack 1 | Attack 2 |
+|---|---|---|
+| Skeleton_Swordman | 0.65 s, a 0.87 s clip slowed 2.5 times: replace | 0.55 s: keep |
+| Skeleton_Axe | 1.10 s: keep | 0.48 s: state speed 0.8 gives 0.60 s |
+| Amber_monster | 0.52 s, human clip: try its own `Btl_Atk01` | 0.55 s, human clip: try its own `Btl_Atk02` or `Atk03` |
+| Amber_warrior | 1.23 s: keep | 1.02 s, short reach: try `amber_warrior_attack_1_1` |
+| Paladin | 0.37 s: try the player's `Attack_H_1` with enemy events | 0.55 s: keep |
+| Axe_knight | 0.86 s: keep, but the 1.8 to 2.0 s cooldown is shorter than the attack | 1.36 s: keep |
+
+- Skeleton_Swordman, Amber_monster and Paladin share the same two attack files.
+- No mob has a hit reaction. Amber_monster has unused ones (`Dmg_Hit01`, `Dmg_Hit02`, `Stu01` to `Stu03`); whether they retarget to the others is untested.
+- Four idles do not loop, so they probably freeze after one play.
+- Unused strafe clips: `Assets/Animations/Knight/Movement/Strafe/`.
+- **Licenses:** none is recorded. File paths inside the models name `MIR4` (Amber_monster) and `draugr` (skeletons), which suggests they come from commercial games. Check before any public release. Some clips carry the Mixamo take name.
+
 ## Plan
 
 Effort: S, M, L. Risk: chance of breaking something that works.
