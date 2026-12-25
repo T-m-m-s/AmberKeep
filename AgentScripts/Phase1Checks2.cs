@@ -199,7 +199,7 @@ public static class Phase1Checks2
         // Open floor 4 m from the enemy: a spot against a wall makes the game refuse the lock, rightly.
         var clear = Enumerable.Range(0, 24).Select(i => i * 15f).First(a =>
             UnityEngine.AI.NavMesh.SamplePosition(enemy.transform.position - Quaternion.Euler(0f, a, 0f) * Vector3.forward * 4f, out var hit, 0.5f, UnityEngine.AI.NavMesh.AllAreas)
-            && !UnityEngine.AI.NavMesh.Raycast(enemy.transform.position, hit.position, out _, UnityEngine.AI.NavMesh.AllAreas));
+            && !UnityEngine.AI.NavMesh.Raycast(enemy.transform.position, hit.position, out var wall, UnityEngine.AI.NavMesh.AllAreas));
         Teleport(enemy.transform.position - Quaternion.Euler(0f, clear, 0f) * Vector3.forward * 4f + Vector3.up * 0.1f);
         player.transform.rotation = Quaternion.Euler(0f, clear, 0f);
         // Point the camera at the enemy, because lock-on only takes targets on screen.
