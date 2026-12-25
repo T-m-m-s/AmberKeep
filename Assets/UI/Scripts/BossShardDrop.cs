@@ -10,7 +10,7 @@ public class BossShardDrop : MonoBehaviour
 
     public void DropShard()
     {
-        if (dropped || shardPrefab == null)
+        if (!enabled || dropped || shardPrefab == null)
             return;
 
         dropped = true;
