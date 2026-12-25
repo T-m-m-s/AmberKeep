@@ -18,6 +18,10 @@ Read this first in a new session, then continue from the next approved phase.
 - 2026-12-24: the project stays unlinked from Unity Cloud (`--no-cloud`). The user allowed accepting the Unity Editor Software Terms for 6000.7.1f1 if the editor asks.
 - 2026-12-24: `com.unity.charactercontroller` removed (user left the choice to Claude). It is the DOTS package; nothing used it. The player uses the built-in `CharacterController`.
 - 2026-12-24: the user allowed going on to later phases without waiting for an OK while away. Not covered: pushing, new packages, downloads, deletions. Game feel still needs a playtest.
+- 2026-12-25: the user approved going from Phase 1 straight through Phase 2 and Phase 3. At the end of each phase: back it up, then send a phone notification. Also notify when a decision is needed. Phase 4 is not approved. Pushing, packages, downloads and deletions still need a yes.
+- 2026-12-25: a backup is a git tag (`phase-N`), a `git bundle` of all branches and tags in `~/Documents/AmberKeep-backups/`, and the phase's playable build. It stays on this machine.
+- 2026-12-25, Prologue boss (user's design): it cannot be beaten. At 1 HP it gives the player a permanent +25% max health item, becomes immortal, and kills the player with an arena blast that nothing avoids. The story then goes on to Present.
+- 2026-12-25: a dead enemy's attacks and spells do no damage. Mob attack ranges are to follow the real weapon reach; stock attack animations may be redone.
 - `upgrade-6.7` must branch from `audit`, so the agents, capture scripts and these notes carry forward.
 
 ## Working setup
