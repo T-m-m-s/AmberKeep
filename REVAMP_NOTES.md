@@ -149,6 +149,19 @@ Nothing has been pushed. Playable build: `Builds/phase-1/AmberKeep.x86_64` (from
 1. The user plays Phase 1 and gives an OK.
 2. Fix open issues 1 to 3 first, then start 2a.
 
+## Phase 2 design
+
+One builder task per step, in this order. Every number goes into a balance asset, so the user can change the feel without code.
+
+1. **Balance assets.** One ScriptableObject for the player and one per enemy type and boss: health, damage, ranges, pauses, poise, stamina costs. Start with today's values exactly, and prove that nothing changed. Existing serialized fields keep their names; the asset fills them at Awake.
+2. **Hit feel.** On a sword hit: attacker and target freeze for a moment (Animator speed, not `timeScale`, which the menus depend on), a camera impulse, a spark from the existing effects, and an enemy flinch. Heavy hits get more of each.
+3. **Poise and hurt reactions.** Hits remove poise. At zero the enemy staggers, its attack is cancelled and it takes a riposte. Poise refills after a pause. The player gets a hurt reaction and knockback, is never locked in it by a second hit, and can roll out late in it.
+4. **Block, guard break, parry.** Blocking costs stamina by damage. At zero the guard breaks and the player staggers. A block pressed just before the hit is a parry: no cost, and the enemy staggers. Boss slams and big spells can be blocked at a high cost but not parried.
+5. **Healing.** Animated, with slow walking. The heal arrives late in the animation; a hit or a roll before that cancels it without using the charge.
+6. **Regular enemies.** Line of sight, circling while waiting, one or two attackers at a time, readable wind-ups, and roles: Swordman fast and weak, Axe skeleton slow and heavy, Monster aggressive, Warrior armoured, Paladin patient, Axe knight long reach.
+7. **Bosses.** Second phase at half health, chosen combos instead of random picks, limited turning during attacks, and a rest after big attacks that can be punished. The Prologue boss keeps its last stand.
+8. **Balance pass.** Old and new numbers in a table, then the reviewer, a build and a backup.
+
 ## Mob animation audit (2026-12-25)
 
 Read from the files, not watched. All six mobs are humanoid. Wind-up is the played time from state start to weapon open.
