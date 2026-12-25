@@ -17,6 +17,9 @@ namespace StarterAssets
 
         public bool IsDead => _isDead;
 
+        // Damage cannot push health below this (PrologueLastStand).
+        public int MinHealth { get; set; }
+
         void Awake()
         {
           currentHealth = maxHealth;
@@ -30,7 +33,7 @@ namespace StarterAssets
           if (_isDead) return;
 
           currentHealth -= damage;
-          currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+          currentHealth = Mathf.Clamp(currentHealth, MinHealth, maxHealth);
 
           OnHealthChanged?.Invoke(currentHealth, maxHealth);
 

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a2d104d2fe8598b1b3f28fc0e95c83e, type: 3}
+  m_Name: LordSeal
+  m_EditorClassIdentifier: Assembly-CSharp::CollectibleData
+  itemId: 13
+  itemName: Lord's Broken Seal
+  description: 'The shattered seal of the fortress lord, wrested from one who could not be felled; its fragments still carry his vigor. (Buff: +25% Max Health)'
+  icon: {fileID: 21300000, guid: 517b37ab2754113ec92d8cbdc479dc63, type: 3}
+  effectType: 0
+  effectValue: 0.25
+  hasSecondaryEffect: 0
+  secondaryEffectType: 0
+  secondaryEffectValue: 0.1
