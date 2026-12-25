@@ -316,6 +316,60 @@ public static class Phase1Checks3
         Object.Destroy(image); Object.Destroy(target); Object.Destroy(holder);
     }
 
+    // Any level with that enemy. A real swing against a player who stands, holds block, then rolls in place.
+    public static async Task<string> Swing(string type, int attack)
+    {
+        var enemy = Object.FindObjectsByType<EnemyAI>().First(e => e.name.StartsWith(type));
+        using var rig = new Rig(30);
+        await rig.Start();
+        rig.Home();
+        enemy.gameObject.SetActive(true);
+        enemy.enabled = false;
+        enemy.GetComponent<UnityEngine.AI.NavMeshAgent>().enabled = false;
+        var enemyAnim = enemy.GetComponent<Animator>();
+        enemyAnim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        var weapon = enemy.GetComponentInChildren<EnemyWeaponDamage>(true).GetComponent<Collider>();
+        var spot = rig.home + rig.facing * Vector3.forward * (enemy.attackRange - 0.1f);
+        enemy.transform.SetPositionAndRotation(spot, Quaternion.LookRotation(rig.home - spot));
+        await Seconds(0.5f);
+
+        var sb = new StringBuilder();
+        var contact = 0f;
+        foreach (var mode in new[] { "standing", "blocking", "rolling" })
+        {
+            rig.Home();
+            rig.Refill();
+            rig.Block(mode == "blocking");
+            await Seconds(1f);
+            var before = rig.stats.currentHealth;
+            var id = rig.RollId;
+            var opened = false;
+            var pressed = false;
+            var iframes = false;
+            var touched = -1f;
+            enemyAnim.SetTrigger("Attack" + attack);
+            var start = Time.time;
+            while (Time.time - start < 6f && !(opened && !weapon.enabled))
+            {
+                // The i-frames start about 0.2 s after the press.
+                if (mode == "rolling" && !pressed && Time.time - start >= contact - 0.35f) { pressed = true; rig.Hold(Key.LeftAlt, true); }
+                await Awaitable.FixedUpdateAsync();
+                if (mode == "rolling") rig.Home();
+                opened |= weapon.enabled;
+                iframes |= rig.roll.IFramesActive;
+                if (touched < 0f && rig.stats.currentHealth < before) touched = Time.time - start;
+            }
+            rig.Hold(Key.LeftAlt, false);
+            rig.Block(false);
+            var lost = before - rig.stats.currentHealth;
+            if (mode == "standing") contact = touched;
+            var ok = opened && (mode == "standing" ? lost > 0f : lost == 0f && (mode != "rolling" || rig.RollId != id && iframes));
+            sb.AppendLine($"{Verdict(ok)} {enemy.name} attack{attack} {mode}: lost={lost}" + (mode == "standing" ? $" contactAt={touched:F2}s" : ""));
+            await Seconds(2f);
+        }
+        return sb.ToString();
+    }
+
     // Task 5. Block Layer is layer 2.
     public static async Task<string> Block()
     {

@@ -891,7 +891,7 @@ public static class Phase1Checks
         finally { Time.captureDeltaTime = 0f; }
     }
 
-    // Present, Future or Past. An enemy that runs up to a still player must stop in range and swing.
+    // Present, Future or Past. An enemy that runs up to a still player must stop in range and hit with both attacks.
     public static async Task<string> Approach(string type)
     {
         var player = Player();
@@ -899,6 +899,7 @@ public static class Phase1Checks
             .OrderBy(e => Vector3.Distance(e.transform.position, player.transform.position)).First();
         foreach (var other in Object.FindObjectsByType<EnemyAI>()) if (other != enemy) other.gameObject.SetActive(false);
         var weapon = enemy.GetComponentInChildren<EnemyWeaponDamage>(true).GetComponent<Collider>();
+        var anim = enemy.GetComponent<Animator>();
         enemy.player = player.transform;
         player.maxHealth = player.currentHealth = 5000f;
         var spot = default(NavMeshHit);
@@ -907,23 +908,109 @@ public static class Phase1Checks
         if (!clear) throw new InvalidOperationException($"No clear ground 8 m from {enemy.name}.");
         Place(player, spot.position + Vector3.up * 0.05f, enemy.transform.position - spot.position);
         Time.captureDeltaTime = 1f / 30f;
-        int swings = 0, hits = 0;
+        int swings = 0, hits = 0, attack = 0;
+        var used = new int[2];
+        var landed = new int[2];
         var was = false;
+        var hit = false;
         var last = player.currentHealth;
         try
         {
-            var until = Time.time + 20f;
-            while (Time.time < until)
+            // At least 10 completed swings with both attacks among them.
+            var until = Time.time + 180f;
+            while (Time.time < until && (swings < 10 || used[0] == 0 || used[1] == 0))
             {
                 await Awaitable.FixedUpdateAsync();
-                if (weapon.enabled && !was) swings++;
+                if (weapon.enabled && !was)
+                {
+                    hit = false;
+                    attack = anim.GetCurrentAnimatorClipInfo(0)[0].clip.name.Contains("attack_2") ? 1 : 0;
+                }
+                if (player.currentHealth < last) hit = true;
+                if (!weapon.enabled && was)
+                {
+                    swings++; used[attack]++;
+                    if (hit) { hits++; landed[attack]++; }
+                }
                 was = weapon.enabled;
-                if (player.currentHealth < last) hits++;
                 last = player.currentHealth;
             }
         }
         finally { Time.captureDeltaTime = 0f; }
-        return $"{Verdict(swings >= 2)} {enemy.name} from 8 m: swings={swings} hits={hits} distance={Flat(enemy.transform.position, player.transform.position):F2} attackRange={enemy.attackRange}";
+        var ok = swings >= 10 && used[0] > 0 && used[1] > 0 && hits >= 0.9f * swings;
+        return $"{Verdict(ok)} {enemy.name} from 8 m: swings={swings} hits={hits} attack1={landed[0]}/{used[0]} attack2={landed[1]}/{used[1]} distance={Flat(enemy.transform.position, player.transform.position):F2} attackRange={enemy.attackRange}";
+    }
+
+    // Batch mode draws no game view: render the main camera to a file.
+    static void Shoot(string path)
+    {
+        var camera = Camera.main;
+        var target = new RenderTexture(1280, 720, 24);
+        var image = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+        camera.targetTexture = target;
+        camera.Render();
+        RenderTexture.active = target;
+        image.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+        RenderTexture.active = null;
+        camera.targetTexture = null;
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        File.WriteAllBytes(path, image.EncodeToPNG());
+        Object.Destroy(target);
+        Object.Destroy(image);
+    }
+
+    // Present, Future or Past. Three enemies of a type around a still player for 60 s: all swing, none flickers
+    // between Chase and Attack, nothing is logged as an error.
+    public static async Task<string> Group(string type)
+    {
+        var player = Player();
+        var enemy = Object.FindObjectsByType<EnemyAI>().Where(e => e.name.StartsWith(type) && Mathf.Abs(e.transform.position.y) < 1f)
+            .OrderBy(e => Vector3.Distance(e.transform.position, player.transform.position)).First();
+        foreach (var other in Object.FindObjectsByType<EnemyAI>()) if (other != enemy) other.gameObject.SetActive(false);
+        player.maxHealth = player.currentHealth = 100000f;
+        var centre = enemy.transform.position;
+        Place(player, centre + Vector3.up * 0.05f);
+        var group = new[] { enemy, Object.Instantiate(enemy), Object.Instantiate(enemy) };
+        // Clear straight ground to the player, so nobody starts behind a wall.
+        var spots = new List<Vector3>();
+        for (var i = 0; i < 24 && spots.Count < 3; i++)
+            if (NavMesh.SamplePosition(centre + Quaternion.Euler(0f, i * 15f, 0f) * Vector3.forward * 5f, out var spot, 0.5f, NavMesh.AllAreas)
+                && !NavMesh.Raycast(centre, spot.position, out _, NavMesh.AllAreas) && spots.All(o => Flat(o, spot.position) > 2.5f)) spots.Add(spot.position);
+        if (spots.Count < 3) throw new InvalidOperationException("No open ground around the player.");
+        for (var i = 0; i < 3; i++)
+        {
+            group[i].player = player.transform;
+            group[i].GetComponent<NavMeshAgent>().Warp(spots[i]);
+        }
+        var errors = 0;
+        Application.LogCallback log = (message, trace, kind) => { if (kind != LogType.Log && kind != LogType.Warning) errors++; };
+        Application.logMessageReceived += log;
+        var states = group.Select(e => e.currentState).ToArray();
+        var changes = new int[3];
+        var swings = new int[3];
+        var open = new bool[3];
+        var shot = false;
+        Time.captureDeltaTime = 1f / 30f;
+        try
+        {
+            var until = Time.time + 60f;
+            while (Time.time < until)
+            {
+                await Awaitable.FixedUpdateAsync();
+                if (!shot && swings.Sum() >= 4) { Shoot($"Screenshots/phase1/mob-attacks/group-{type}.png"); shot = true; }
+                for (var i = 0; i < 3; i++)
+                {
+                    if (group[i].currentState != states[i]) changes[i]++;
+                    states[i] = group[i].currentState;
+                    var now = group[i].GetComponentInChildren<EnemyWeaponDamage>(true).GetComponent<Collider>().enabled;
+                    if (now && !open[i]) swings[i]++;
+                    open[i] = now;
+                }
+            }
+        }
+        finally { Time.captureDeltaTime = 0f; Application.logMessageReceived -= log; }
+        var ok = errors == 0 && swings.All(n => n >= 5) && changes.All(n => n <= 6);
+        return $"{Verdict(ok)} 3x {type}: swings=[{string.Join(",", swings)}] stateChanges=[{string.Join(",", changes)}] errors={errors} playerLost={100000f - player.currentHealth} distances=[{string.Join(",", group.Select(e => Flat(e.transform.position, player.transform.position).ToString("F1")))}]";
     }
 
     // Any level. Copies of the boss and of one enemy per type die just before and just after each attack's first
