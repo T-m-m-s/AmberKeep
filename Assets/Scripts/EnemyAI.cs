@@ -157,7 +157,7 @@ public class EnemyAI : MonoBehaviour
         if (distance > attackRange)
         {
             chaseTimer += Time.deltaTime;
-            if (chaseTimer >= chaseDelay) ChangeState(EnemyState.Chase);
+            if (chaseTimer >= chaseDelay && !IsSwinging()) ChangeState(EnemyState.Chase);
         }
         else
         {
