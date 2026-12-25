@@ -8,8 +8,8 @@ Read this first in a new session, then continue from the next approved phase.
 |---|---|
 | 0 Audit | Done and approved, branch `audit` |
 | 0.5 Upgrade to Unity 6.7 LTS | Done on `upgrade-6.7` (6000.7.1f1). Restore point: tag `pre-upgrade` |
-| 1 Foundations | Done on `revamp` (2026-12-25), waiting for the user's playtest and OK |
-| 2 to 4 | Not started |
+| 1 Foundations | Done on `revamp` (2026-12-25), tag `phase-1`, waiting for the playtest |
+| 2 to 4 | Not started. Paused before Phase 2 at the user's request (usage) |
 
 ## Decisions
 
@@ -116,7 +116,7 @@ Levels were opened directly, not played through from Main Menu. No player build 
 
 ## Phase 1 results
 
-Nothing has been pushed. Playable build: `Builds/phase-1/AmberKeep.x86_64` (from 0e02b7e, no Pipeline server). It was only started and left at the menu. `Builds/phase-1-test/` contains the Pipeline server: do not share it.
+Nothing has been pushed. Playable build: `Builds/phase-1b/AmberKeep.x86_64` (from e43af5c, no Pipeline server). It was only started and left at the menu; the same code was tested in `Builds/phase-1b-test/`. The `-test` builds contain the Pipeline server: do not share them. `Builds/phase-1/` is the older build from 0e02b7e.
 
 ### What changed
 
@@ -126,28 +126,31 @@ Nothing has been pushed. Playable build: `Builds/phase-1/AmberKeep.x86_64` (from
 - **Input:** everything goes through `StarterAssets.inputactions` and `GameInput`, with full gamepad support and menu focus. Space stays jump and the README now says Left Alt rolls. Pad camera speed went from 300 to 180 degrees per second.
 - **Lock-on:** needs line of sight, switches with the mouse wheel or right stick, and moves to the next enemy after a kill.
 - **Saves and menus:** loading restores the bonfire, menus no longer unpause each other, mouse sensitivity works, and Main Menu focuses Load Game when a save exists.
-- **Enemies:** weapons keep moving off screen, root motion is off on regular enemies (it pushed Swordman and Monster out of range so they never attacked), and dead enemies fire no attack events.
+- **Enemies:** weapons keep moving off screen, root motion is off on regular enemies (it pushed Swordman and Monster out of range so they never attacked), and dead enemies fire no attack events or damage, spells already in the air included.
+- **Prologue boss:** at 1 HP the player gets Lord's Broken Seal (+25% max health), the boss becomes immortal and a full-arena blast kills the player (`PrologueLastStand.cs`). Quitting during the 3 s charge without Save And Exit loses the reward until the boss is at 1 HP again.
+- **Mob attacks:** all six hit from where they stop. `attackRange` old to new: Swordman 2.5 to 2.1, Warrior 3.5 to 2.7, Axe_knight 3.5 to 3.2, Paladin 3.5 to 2.3; Skeleton_Axe 2.5 and Monster 3 kept. New first attack for Swordman, Paladin and Monster, new second attack for Warrior. The pause counts from the end of the swing, so mobs attack about half as often (18.5 to 22 per minute before for most, 9 to 12 now). Idles loop.
 
 ### Checks
 
-- `AgentScripts/Phase1Checks*.cs`; each header lists its entries. In the last full run, three entries failed: `Charges 18` (wrong assumption: at 18 m the boss spits), `Matrix-Future` (flaky projectile rows) and `Checks5.Geometry` (once, on a wall with an opening; it then passed twice).
-- `Approach` checks only that the enemy swings, not that it hits. `DeadAttacks` prints INFO, not a verdict, when a spell is already in flight. Tighten both when their fixes land.
-- The final reviewer found nothing serious in either round.
+- `AgentScripts/Phase1Checks*.cs`; each header lists its entries. Final run on e43af5c in the test player: every entry passed. `Approach` needs 90% hits and both attacks; for Amber_warrior it can pick one without clear ground and throw, then pick another.
+- Frame rate at spawn / in the arena: Prologue 47/60 (51 before, one sample each, so it may be noise), Present 60/60, Future 60/60, Past 45/60.
+- The reviewer found nothing serious in any round. The fixes for its last findings (walls, skipped pause, sliding, floating lunge) were tested but not reviewed again.
 
 ### Open issues
 
-1. Beating the Prologue boss leaves no way forward: only dying to it loads Present. It also drops `shard_past`, although `BossShardDrop` is disabled there; with it, the ending can start as soon as Past loads. Read in the code, not played. Unlikely (999 HP), but possible by blocking.
-2. The Infinian's ground spell still explodes after the boss dies: 100 damage in Past, 200 in Prologue (prefab values), against 150 health. In Past a win can become a death; the boss then respawns, the shard stays. In Prologue that death is what continues the story, so fix it together with issue 1.
-3. Paladin stops at about 3.45 m (`attackRange` 3.5) but reaches 3.14 / 3.32 m: 0 of 16 swings hit a standing player. Amber_warrior also uses 3.5 and reaches 3.65 / 2.78 m: 7 of 11 in the player, 0 of 5 in the editor.
+1. Amber_warrior cannot hit a player closer than about 1.7 m. Phase 2: use its old second attack (1.0 to 2.4 m) up close.
+2. The Amber_warrior slam looks slightly off balance, with one foot off the ground.
+3. A spell that outlives its owner's body (5 s) would do damage again. No spell does today; remember it for Phase 2.
 4. Other Phase 2 items: the skeleton boss charges only from beyond 20 m; the Infinian self area attack misses at 6 m; bosses attack at spawn; Attack_2, Attack_3 and Heavy_2 can be cancelled before their hit.
-5. Phase 3 interface items: pause has only Save And Exit and no Resume button; the selected menu entry is hard to read; Options lists only keyboard and mouse and has no sensitivity slider; long names overflow in the inventory; an empty inventory has no pad focus; `lockOnIcon` is not assigned; the tutorial panel covers the middle of the screen.
-6. Not tested: a real gamepad, audio, a full playthrough, projectiles already in flight when a boss dies, IL2CPP. Nobody has judged game feel.
+5. Phase 3 interface items: the last-stand blast is a plain pink screen; its reward shares the Seal icon and its name wraps; pause has only Save And Exit and no Resume button; the selected menu entry is hard to read; Options lists only keyboard and mouse and has no sensitivity slider; long names overflow in the inventory; an empty inventory has no pad focus; `lockOnIcon` is not assigned; the tutorial panel covers the middle of the screen.
+6. Not tested: a real gamepad, audio, a full playthrough, IL2CPP. Nobody has judged game feel.
 7. `ProjectSettings/PackageManager.policy` is obfuscated. Find out what it is before the first push.
 
 ### Next steps
 
-1. The user plays Phase 1 and gives an OK.
-2. Fix open issues 1 to 3 first, then start 2a.
+1. **Paused on 2026-12-25 before Phase 2, at the user's request, to save usage.** Wait for their word.
+2. The user plays Phase 1.
+3. Then start with step 1 of the Phase 2 design below.
 
 ## Phase 2 design
 
@@ -209,5 +212,4 @@ Effort: S, M, L. Risk: chance of breaking something that works.
 ## Open questions
 
 - Blender is not installed (not on PATH, in pacman or in flatpak). Claude's Blender tools are present but need it. Needed only in Phase 4.
-- What should happen when the player beats the Prologue boss (see Phase 1 results, open issue 1)?
-- After the playtest: how hard does the game feel (dodge window, slams, bosses attacking at spawn), and are the lock moving on after a kill and the slower pad camera right?
+- After the playtest: are mobs too passive now that they attack half as often, how hard does the game feel (dodge window, slams, bosses attacking at spawn), and are the lock moving on after a kill and the slower pad camera right?
